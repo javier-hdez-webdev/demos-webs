@@ -1,90 +1,43 @@
 ---
-import ContactButtons from '../components/ContactButtons.astro';
 import Footer from '../components/Footer.astro';
 import Gallery from '../components/Gallery.astro';
+import Hero from '../components/Hero.astro';
 import Hours from '../components/Hours.astro';
-import MapEmbed from '../components/MapEmbed.astro';
+import Location from '../components/Location.astro';
 import Services from '../components/Services.astro';
-import SocialLinks from '../components/SocialLinks.astro';
-import { hasItems, type Demo } from '../lib/demo';
+import SiteHeader from '../components/SiteHeader.astro';
+import Social from '../components/Social.astro';
+import StickyCta from '../components/StickyCta.astro';
+import type { Demo } from '../lib/demo';
+import '../styles/themes/belleza.css';
 
 interface Props {
   demo: Demo;
 }
 
 const { demo } = Astro.props;
-const hero = hasItems(demo.imagenes) ? demo.imagenes[0] : undefined;
+const lede = demo.descripcion ?? `Un rato para ti, sin prisas. Pide tu cita y déjate cuidar en ${demo.municipio}.`;
+const canBook = Boolean(demo.telefono || demo.whatsapp);
 ---
 
-<header class="hero wrap">
-  <p class="kicker">{demo.municipio}</p>
-  <h1>{demo.nombre}</h1>
-  <p class="lede">Un espacio para cuidarte, con calma, en {demo.municipio}.</p>
-  {hero && (
-    <figure>
-      <img
-        src={hero.url}
-        alt={`${demo.nombre}, foto de ${hero.autor}`}
-        width="1600"
-        height="1067"
-      />
-    </figure>
-  )}
-  <ContactButtons demo={demo} />
-</header>
+<SiteHeader demo={demo} />
+<Hero demo={demo} kicker={`Belleza · ${demo.municipio}`} lede={lede} callLabel="Pedir cita" waLabel="Cita por WhatsApp" />
 
 <main>
-  <Services demo={demo} />
-  <Hours demo={demo} />
-  <Gallery demo={demo} />
-  <MapEmbed demo={demo} />
-  <SocialLinks demo={demo} />
+  <section class="intro-quote" aria-label="Presentación">
+    <div class="wrap" data-reveal>
+      <p class="quote">
+        Tu estilo, <em>tu momento</em>.
+      </p>
+      {canBook && <p class="quote-sub">Escríbenos o llámanos y buscamos el hueco que mejor te venga.</p>}
+    </div>
+  </section>
+  <Services demo={demo} eyebrow="Servicios" title="Lo que hacemos por ti" />
+  <Gallery demo={demo} eyebrow="Inspiración" title="Nuestro rincón" />
+  <Hours demo={demo} eyebrow="Horario" title="Cuándo puedes venir" />
+  <Location demo={demo} eyebrow="Visítanos" title="Dónde estamos" />
+  <Social demo={demo} eyebrow="Redes" title="Más trabajos, en redes" />
 </main>
 
 <Footer demo={demo} />
-
-<style>
-  .hero {
-    padding: 3.25rem 0 1rem;
-    text-align: center;
-  }
-
-  .kicker {
-    margin: 0 0 0.6rem;
-    color: var(--accent-2);
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    font-size: 0.72rem;
-    font-weight: 600;
-  }
-
-  h1 {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: clamp(2.6rem, 11vw, 4.2rem);
-    font-weight: 600;
-    line-height: 0.95;
-  }
-
-  .lede {
-    margin: 1rem auto 1.75rem;
-    max-width: 24rem;
-    color: var(--muted);
-  }
-
-  figure {
-    margin: 0 0 1.75rem;
-    overflow: hidden;
-    border-radius: 1.5rem 1.5rem 0.4rem 1.5rem;
-  }
-
-  img {
-    width: 100%;
-    height: 22rem;
-    object-fit: cover;
-  }
-
-  :global([data-theme='belleza'] .hero .btn-row) {
-    justify-content: center;
-  }
-</style>
+<StickyCta demo={demo} />

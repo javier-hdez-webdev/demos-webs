@@ -1,86 +1,65 @@
 ---
-import ContactButtons from '../components/ContactButtons.astro';
 import Footer from '../components/Footer.astro';
 import Gallery from '../components/Gallery.astro';
+import Hero from '../components/Hero.astro';
 import Hours from '../components/Hours.astro';
-import MapEmbed from '../components/MapEmbed.astro';
+import Icon from '../components/Icon.astro';
+import Location from '../components/Location.astro';
 import Services from '../components/Services.astro';
-import SocialLinks from '../components/SocialLinks.astro';
-import { hasItems, type Demo } from '../lib/demo';
+import SiteHeader from '../components/SiteHeader.astro';
+import Social from '../components/Social.astro';
+import StickyCta from '../components/StickyCta.astro';
+import type { Demo } from '../lib/demo';
+import { ui } from '../lib/icons';
+import '../styles/themes/salud.css';
 
 interface Props {
   demo: Demo;
 }
 
 const { demo } = Astro.props;
-const hero = hasItems(demo.imagenes) ? demo.imagenes[0] : undefined;
+const lede = demo.descripcion ?? `Te escuchamos y te atendemos con calma, cerca de ti en ${demo.municipio}.`;
+const canBook = Boolean(demo.telefono || demo.whatsapp);
+const via = [demo.telefono && 'por teléfono', demo.whatsapp && 'por WhatsApp'].filter(Boolean).join(' o ');
+const pasos = [
+  { icon: demo.telefono ? ui.phone : ui.whatsapp, title: 'Contacta', text: `Escríbenos o llámanos ${via}.` },
+  { icon: ui.calendar, title: 'Elige el día', text: 'Buscamos juntos la hora que mejor te encaje.' },
+  { icon: ui.pin, title: 'Te esperamos', text: `Ven a vernos en ${demo.municipio}.` },
+];
 ---
 
-<header class="hero wrap">
-  <div class="panel">
-    <p class="kicker">{demo.municipio}</p>
-    <h1>{demo.nombre}</h1>
-    <p class="lede">Te atendemos con tiempo y cercanía, en {demo.municipio}.</p>
-    <ContactButtons demo={demo} />
-  </div>
-  {hero && (
-    <img
-      src={hero.url}
-      alt={`${demo.nombre}, foto de ${hero.autor}`}
-      width="1600"
-      height="1067"
-    />
-  )}
-</header>
+<SiteHeader demo={demo} />
+<Hero demo={demo} kicker={`Clínica · ${demo.municipio}`} lede={lede} callLabel="Pedir cita" waLabel="Escríbenos" />
 
 <main>
-  <Services demo={demo} />
-  <Hours demo={demo} />
-  <Gallery demo={demo} />
-  <MapEmbed demo={demo} />
-  <SocialLinks demo={demo} />
+  <Services demo={demo} eyebrow="Tratamientos" title="Cómo podemos ayudarte" />
+  {
+    canBook && (
+      <section class="section steps" aria-labelledby="pasos-title">
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">Pedir cita</p>
+            <h2 id="pasos-title" class="section-title">Así de fácil</h2>
+          </div>
+          <ol class="steps-list">
+            {pasos.map((paso, index) => (
+              <li class="step" data-reveal style={`--i:${index}`}>
+                <span class="step-num">{index + 1}</span>
+                <Icon svg={paso.icon} class="step-icon" />
+                <h3>{paso.title}</h3>
+                <p>{paso.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    )
+  }
+  <Hours demo={demo} eyebrow="Horario" title="Horario de consulta" />
+  <Gallery demo={demo} eyebrow="La clínica" title="Un espacio para ti" />
+  <Location demo={demo} eyebrow="Ubicación" title="Dónde estamos" />
+  <Social demo={demo} eyebrow="Redes" title="Síguenos" />
 </main>
 
 <Footer demo={demo} />
-
-<style>
-  .hero {
-    padding: 1.5rem 0 0.5rem;
-    display: grid;
-    gap: 1rem;
-  }
-
-  .panel {
-    background: var(--bg-elev);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 1.6rem 1.25rem 1.5rem;
-  }
-
-  .kicker {
-    margin: 0 0 0.4rem;
-    color: var(--accent);
-    font-weight: 700;
-    font-size: 0.82rem;
-  }
-
-  h1 {
-    margin: 0 0 0.7rem;
-    font-family: var(--font-display);
-    font-size: clamp(2.2rem, 9vw, 3.3rem);
-    line-height: 1.05;
-    font-weight: 400;
-  }
-
-  .lede {
-    margin: 0 0 1.25rem;
-    color: var(--muted);
-  }
-
-  img {
-    width: 100%;
-    height: 16rem;
-    object-fit: cover;
-    border-radius: var(--radius);
-  }
-</style>
+<StickyCta demo={demo} />

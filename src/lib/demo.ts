@@ -16,22 +16,27 @@ export type Imagen = {
   url: string;
   autor: string;
   enlace: string;
+  alt?: string;
 };
+
+export type Servicio = string | { nombre: string; descripcion?: string };
 
 export type Demo = {
   slug: string;
   nombre: string;
   sector: Sector;
   municipio: string;
+  descripcion?: string;
   direccion?: string;
   telefono?: string;
   whatsapp?: string;
   horario?: HorarioItem[];
-  servicios?: string[];
+  servicios?: Servicio[];
   redes?: Redes;
   lat?: number;
   lon?: number;
   imagenes?: Imagen[];
+  galeria?: Imagen[];
 };
 
 export function hasItems<T>(items?: T[] | null): items is T[] {
@@ -115,4 +120,104 @@ export async function resolveMap(demo: Demo): Promise<{ embed: string; browse: s
   } catch {
     return null;
   }
+}
+
+export function heroImage(demo: Demo): Imagen | undefined {
+  return hasItems(demo.imagenes) ? demo.imagenes[0] : undefined;
+}
+
+export function galleryImages(demo: Demo): Imagen[] {
+  if (hasItems(demo.galeria)) return demo.galeria;
+  return hasItems(demo.imagenes) ? demo.imagenes.slice(1) : [];
+}
+
+// Todas las fotos usadas en la página, sin repetir, para los créditos.
+export function allImages(demo: Demo): Imagen[] {
+  const seen = new Set<string>();
+  return [...(demo.imagenes ?? []), ...(demo.galeria ?? [])].filter((imagen) => {
+    if (seen.has(imagen.url)) return false;
+    seen.add(imagen.url);
+    return true;
+  });
+}
+
+// Cambia el ancho pedido a Unsplash para servir tamaños razonables.
+export function sized(url: string, width: number): string {
+  try {
+    const parsed = new URL(url);
+    if (!parsed.hostname.endsWith('unsplash.com')) return url;
+    parsed.searchParams.set('w', String(width));
+    parsed.searchParams.set('auto', 'format');
+    parsed.searchParams.set('fit', 'crop');
+    if (!parsed.searchParams.has('q')) parsed.searchParams.set('q', '80');
+    return parsed.toString();
+  } catch {
+    return url;
+  }
+}
+
+export function srcset(url: string, widths = [480, 800, 1200, 1600]): string {
+  return widths.map((width) => `${sized(url, width)} ${width}w`).join(', ');
+}
+
+export type ServicioNormalizado = { nombre: string; descripcion?: string };
+
+export function normalizeServicios(servicios?: Servicio[]): ServicioNormalizado[] {
+  return (servicios ?? []).map((servicio) =>
+    typeof servicio === 'string' ? { nombre: servicio } : servicio,
+  );
+}
+
+function fold(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
+
+const DIAS: Array<[RegExp, number]> = [
+  [/\blun(es)?\b|\blu\b|\bl\b/, 0],
+  [/\bmar(tes)?\b|\bma\b|\bm\b/, 1],
+  [/\bmie(rcoles)?\b|\bmi\b|\bx\b/, 2],
+  [/\bjue(ves)?\b|\bju\b|\bj\b/, 3],
+  [/\bvie(rnes)?\b|\bvi\b|\bv\b/, 4],
+  [/\bsab(ados?)?\b|\bsa\b|\bs\b/, 5],
+  [/\bdom(ingos?)?\b|\bdo\b|\bd\b/, 6],
+];
+
+// Convierte «Lunes a jueves», «Viernes y sábado», «L-V»… en índices 0 (lunes) a 6 (domingo).
+export function parseDias(dia: string): number[] {
+  const text = fold(dia);
+  if (/todos los dias|diario|cada dia|lunes a domingo/.test(text)) return [0, 1, 2, 3, 4, 5, 6];
+
+  const tokens = text.split(/(\s+a\s+|\s*[-–—]\s*|\s*,\s*|\s+y\s+|\s+)/);
+  const days: number[] = [];
+  let pendingRange = false;
+  for (const token of tokens) {
+    if (/^(\s+a\s+|\s*[-–—]\s*)$/.test(token)) {
+      pendingRange = days.length > 0;
+      continue;
+    }
+    const match = DIAS.find(([pattern]) => pattern.test(token.trim()));
+    if (!match) continue;
+    const index = match[1];
+    if (pendingRange) {
+      const start = days[days.length - 1];
+      for (let d = start + 1; d <= index; d++) days.push(d);
+      pendingRange = false;
+    } else {
+      days.push(index);
+    }
+  }
+  return [...new Set(days)];
+}
+
+export function mapsDirections(demo: Demo): string | undefined {
+  if (typeof demo.lat === 'number' && typeof demo.lon === 'number') {
+    return `https://www.google.com/maps/dir/?api=1&destination=${demo.lat},${demo.lon}`;
+  }
+  if (demo.direccion) {
+    return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${demo.direccion}, ${demo.municipio}`)}`;
+  }
+  return undefined;
 }

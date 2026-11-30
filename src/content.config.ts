@@ -2,6 +2,22 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+// Fotos: solo Unsplash, siempre con autor y enlace a su perfil para el crédito.
+const imagen = z.object({
+  url: z.string().url(),
+  autor: z.string(),
+  enlace: z.string().url(),
+  alt: z.string().optional(),
+});
+
+const servicio = z.union([
+  z.string(),
+  z.object({
+    nombre: z.string(),
+    descripcion: z.string().optional(),
+  }),
+]);
+
 const demos = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/demos' }),
   schema: z.object({
@@ -9,6 +25,8 @@ const demos = defineCollection({
     nombre: z.string(),
     sector: z.enum(['hosteleria', 'belleza', 'talleres', 'salud']),
     municipio: z.string(),
+    // Frase propia del negocio para el hero. Si falta, se usa una genérica del sector.
+    descripcion: z.string().optional(),
     direccion: z.string().optional(),
     telefono: z.string().optional(),
     whatsapp: z.string().optional(),
@@ -20,7 +38,7 @@ const demos = defineCollection({
         }),
       )
       .optional(),
-    servicios: z.array(z.string()).optional(),
+    servicios: z.array(servicio).optional(),
     redes: z
       .object({
         instagram: z.string().url().optional(),
@@ -31,15 +49,10 @@ const demos = defineCollection({
       .optional(),
     lat: z.number().optional(),
     lon: z.number().optional(),
-    imagenes: z
-      .array(
-        z.object({
-          url: z.string().url(),
-          autor: z.string(),
-          enlace: z.string().url(),
-        }),
-      )
-      .optional(),
+    // La primera es la foto del hero.
+    imagenes: z.array(imagen).optional(),
+    // Galería opcional. Si falta, se usan las imágenes a partir de la segunda.
+    galeria: z.array(imagen).optional(),
   }),
 });
 

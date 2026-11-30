@@ -7,9 +7,18 @@
   "telefono": "600000000",
   "whatsapp": "600000000",
   "horario": [
-    { "dia": "Lunes a jueves", "horas": "8:00 – 00:00" },
-    { "dia": "Viernes y sábado", "horas": "8:00 – 1:30" },
-    { "dia": "Domingo", "horas": "9:00 – 16:00" }
+    {
+      "dia": "Lunes a jueves",
+      "horas": "8:00 – 00:00"
+    },
+    {
+      "dia": "Viernes y sábado",
+      "horas": "8:00 – 1:30"
+    },
+    {
+      "dia": "Domingo",
+      "horas": "9:00 – 16:00"
+    }
   ],
   "servicios": [
     "Desayunos",
@@ -30,17 +39,70 @@
     {
       "url": "https://images.unsplash.com/photo-1468072114808-903e572b8ead?auto=format&fit=crop&w=1600&q=80",
       "autor": "Eaters Collective",
-      "enlace": "https://unsplash.com/@eaterscollective"
+      "enlace": "https://unsplash.com/@eaterscollective",
+      "alt": "Mesa de bar con tapas y bebidas"
     },
     {
       "url": "https://images.unsplash.com/photo-1440713017205-02904f447e26?auto=format&fit=crop&w=1600&q=80",
       "autor": "Felipe Benoit Photography",
-      "enlace": "https://unsplash.com/@felipegraphy"
+      "enlace": "https://unsplash.com/@felipegraphy",
+      "alt": "Interior de un bar con barra y taburetes"
     },
     {
       "url": "https://images.unsplash.com/photo-1455750252915-5218bdcc0816?auto=format&fit=crop&w=1600&q=80",
       "autor": "Alice Donovan Rouse",
-      "enlace": "https://unsplash.com/@alicekat"
+      "enlace": "https://unsplash.com/@alicekat",
+      "alt": "Café y desayuno en la barra"
+    }
+  ],
+  "galeria": [
+    {
+      "url": "https://images.unsplash.com/photo-1656423521731-9665583f100c?auto=format&fit=crop&w=1600&q=80",
+      "autor": "CHUTTERSNAP",
+      "enlace": "https://unsplash.com/@chuttersnap",
+      "alt": "Mesa llena de tapas y bebidas"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1565599837634-134bc3aadce8?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Nacho Carretero Molero",
+      "enlace": "https://unsplash.com/@carreteromolero",
+      "alt": "Ración de patatas con salsa"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1625418277638-6db2d521a78c?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Veronika Hradilová",
+      "enlace": "https://unsplash.com/@vrsh",
+      "alt": "Pizarra con el menú del día"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1763647872237-c76e660cf38b?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Christopher Chung",
+      "enlace": "https://unsplash.com/@christopher_chung_photography",
+      "alt": "Café con leche y cruasanes"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1625938144755-652e08e359b7?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Farhad Ibrahimzade",
+      "enlace": "https://unsplash.com/@ferhadd",
+      "alt": "Tostas con verduras"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1590426556824-5d005c1d0ece?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Alexandre Trouvé",
+      "enlace": "https://unsplash.com/@alexandretrouve",
+      "alt": "Pan tostado en plato blanco"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1440713017205-02904f447e26?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Felipe Benoit Photography",
+      "enlace": "https://unsplash.com/@felipegraphy",
+      "alt": "Interior de un bar con barra y taburetes"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1455750252915-5218bdcc0816?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Alice Donovan Rouse",
+      "enlace": "https://unsplash.com/@alicekat",
+      "alt": "Café y desayuno en la barra"
     }
   ]
 }

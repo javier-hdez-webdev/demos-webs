@@ -1,0 +1,85 @@
+{
+  "slug": "ejemplo-taller",
+  "nombre": "Taller de Ejemplo",
+  "sector": "talleres",
+  "municipio": "Lorca",
+  "direccion": "Calle de Ejemplo, 21",
+  "telefono": "600000000",
+  "whatsapp": "600000000",
+  "horario": [
+    {
+      "dia": "Lunes a viernes",
+      "horas": "8:00 – 14:00 · 16:00 – 19:30"
+    },
+    {
+      "dia": "Sábado",
+      "horas": "9:00 – 13:00"
+    },
+    {
+      "dia": "Domingo",
+      "horas": "Cerrado"
+    }
+  ],
+  "servicios": [
+    "Mecánica general",
+    "Cambio de aceite y filtros",
+    "Frenos",
+    "Neumáticos",
+    "Pre-ITV",
+    "Diagnosis electrónica",
+    "Aire acondicionado",
+    "Batería y electricidad"
+  ],
+  "redes": {
+    "instagram": "https://instagram.com/tallerdeejemplo",
+    "facebook": "https://facebook.com/tallerdeejemplo"
+  },
+  "lat": 37.6772,
+  "lon": -1.7008,
+  "imagenes": [
+    {
+      "url": "https://images.unsplash.com/photo-1771340012319-0b4fca008b54?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Dextar Studio",
+      "enlace": "https://unsplash.com/@dextarstudio",
+      "alt": "Coche en el elevador de un taller"
+    }
+  ],
+  "galeria": [
+    {
+      "url": "https://images.unsplash.com/photo-1615906655593-ad0386982a0f?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Sten Rademaker",
+      "enlace": "https://unsplash.com/@stenrademaker",
+      "alt": "Mecánico trabajando en el motor"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1771340012378-3c86cb649193?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Dextar Studio",
+      "enlace": "https://unsplash.com/@dextarstudio",
+      "alt": "Revisión del motor con el capó abierto"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1615906655593-ad0386982a0f?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Sten Rademaker",
+      "enlace": "https://unsplash.com/@stenrademaker",
+      "alt": "Manos trabajando en el motor"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1632733711679-529326f6db12?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Maxim Hopman",
+      "enlace": "https://unsplash.com/@nampoh",
+      "alt": "Reparación del motor de un coche"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1637640125496-31852f042a60?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Isabela Kronemberger",
+      "enlace": "https://unsplash.com/@kronemberger",
+      "alt": "Caja de llaves y herramientas"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Christian Buehner",
+      "enlace": "https://unsplash.com/@christianbuehner",
+      "alt": "Manos con grasa y llave inglesa"
+    }
+  ]
+}

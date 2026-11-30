@@ -1,0 +1,66 @@
+---
+import Icon from './Icon.astro';
+import { formatPhone, mapsDirections, resolveMap, telHref, type Demo } from '../lib/demo';
+import { ui } from '../lib/icons';
+
+interface Props {
+  demo: Demo;
+  eyebrow: string;
+  title: string;
+}
+
+const { demo, eyebrow, title } = Astro.props;
+const map = await resolveMap(demo);
+const directions = mapsDirections(demo);
+---
+
+{
+  map && (
+    <section class="section location" id="donde" aria-labelledby="donde-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">{eyebrow}</p>
+          <h2 id="donde-title" class="section-title">{title}</h2>
+        </div>
+        <div class="location-layout">
+          <div class="location-card" data-reveal>
+            <p class="location-line">
+              <Icon svg={ui.pin} class="location-icon" />
+              <span>
+                {demo.direccion && <strong>{demo.direccion}</strong>}
+                <span class="location-town">{demo.municipio}</span>
+              </span>
+            </p>
+            {
+              demo.telefono && (
+                <p class="location-line">
+                  <Icon svg={ui.phone} class="location-icon" />
+                  <a href={telHref(demo.telefono)}>{formatPhone(demo.telefono)}</a>
+                </p>
+              )
+            }
+            <div class="location-actions">
+              {directions && (
+                <a class="btn btn-primary btn-small" href={directions} rel="noopener noreferrer">
+                  <Icon svg={ui.route} />
+                  <span>Cómo llegar</span>
+                </a>
+              )}
+              <a class="text-link" href={map.browse} rel="noopener noreferrer">
+                Ver en OpenStreetMap
+              </a>
+            </div>
+          </div>
+          <div class="map-frame" data-reveal>
+            <iframe
+              title={`Mapa de ${demo.nombre}`}
+              src={map.embed}
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

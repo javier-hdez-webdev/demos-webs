@@ -1,0 +1,96 @@
+{
+  "slug": "ejemplo-clinica",
+  "nombre": "Clínica de Ejemplo",
+  "sector": "salud",
+  "municipio": "Molina de Segura",
+  "direccion": "Calle de Ejemplo, 3",
+  "telefono": "600000000",
+  "whatsapp": "600000000",
+  "descripcion": "Fisioterapia cercana en Molina de Segura. Te escuchamos, vemos qué necesitas y te acompañamos en la recuperación.",
+  "horario": [
+    {
+      "dia": "Lunes a jueves",
+      "horas": "9:00 – 14:00 · 16:00 – 21:00"
+    },
+    {
+      "dia": "Viernes",
+      "horas": "9:00 – 15:00"
+    },
+    {
+      "dia": "Sábado y domingo",
+      "horas": "Cerrado"
+    }
+  ],
+  "servicios": [
+    {
+      "nombre": "Fisioterapia",
+      "descripcion": "Para dolores de espalda, cuello y articulaciones."
+    },
+    {
+      "nombre": "Masaje terapéutico",
+      "descripcion": "Para soltar contracturas y tensión acumulada."
+    },
+    {
+      "nombre": "Fisioterapia deportiva",
+      "descripcion": "Para volver a entrenar con buenas sensaciones."
+    },
+    {
+      "nombre": "Rehabilitación de lesiones",
+      "descripcion": "Te acompañamos paso a paso tras una lesión."
+    },
+    {
+      "nombre": "Pilates terapéutico",
+      "descripcion": "Para mejorar la postura y fortalecer."
+    },
+    {
+      "nombre": "Punción seca",
+      "descripcion": "Para puntos de dolor muscular concretos."
+    }
+  ],
+  "redes": {
+    "instagram": "https://instagram.com/clinicadeejemplo",
+    "facebook": "https://facebook.com/clinicadeejemplo"
+  },
+  "lat": 38.0545,
+  "lon": -1.2076,
+  "imagenes": [
+    {
+      "url": "https://images.unsplash.com/photo-1706353399656-210cca727a33?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Marc Zeman",
+      "enlace": "https://unsplash.com/@der_zeman",
+      "alt": "Fisioterapeuta tratando la espalda de una paciente"
+    }
+  ],
+  "galeria": [
+    {
+      "url": "https://images.unsplash.com/photo-1649751361457-01d3a696c7e6?auto=format&fit=crop&w=1600&q=80",
+      "autor": "yury kirillov",
+      "enlace": "https://unsplash.com/@relievemassage",
+      "alt": "Valoración de la pierna de un paciente"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1645005513713-9e2b92a687d3?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Sincerely Media",
+      "enlace": "https://unsplash.com/@sincerelymedia",
+      "alt": "Ejercicios con mancuernas"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1645005512968-0c1fe99f0093?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Sincerely Media",
+      "enlace": "https://unsplash.com/@sincerelymedia",
+      "alt": "Masaje en el hombro"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1772122028843-9139d23af4fb?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Julius Toltesi",
+      "enlace": "https://unsplash.com/@julius_toltesi",
+      "alt": "Tratamiento con ultrasonido en el brazo"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1768507423533-b87b62769758?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Julius Toltesi",
+      "enlace": "https://unsplash.com/@julius_toltesi",
+      "alt": "Ajuste de la espalda y el cuello"
+    }
+  ]
+}

@@ -8,11 +8,11 @@ Las páginas llevan `noindex` y no se enlazan desde la portada.
 
 1. Crea un fichero `src/content/demos/<slug>.json`. El `slug` del fichero y el campo `slug` deben coincidir (por ejemplo, `bar-lucia.json` con `"slug": "bar-lucia"`).
 2. Rellena al menos estos campos: `slug`, `nombre`, `sector` (`hosteleria`, `belleza`, `talleres` o `salud`) y `municipio`.
-3. El resto es opcional: `direccion`, `telefono`, `whatsapp`, `horario` (lista de `dia` y `horas`), `servicios`, `redes` (`instagram`, `facebook`, `tiktok`, `web`), `lat`, `lon` e `imagenes` (`url` de `images.unsplash.com`, `autor` y `enlace` al perfil del autor).
+3. El resto es opcional: `descripcion` (frase del hero; si falta se usa una genérica del sector), `direccion`, `telefono`, `whatsapp`, `horario` (lista de `dia` y `horas`; el día de hoy se resalta solo), `servicios` (textos o `{ "nombre", "descripcion" }`; el icono se elige por palabras clave), `redes` (`instagram`, `facebook`, `tiktok`, `web`), `lat`, `lon`, `imagenes` (la primera es la foto del hero) y `galeria`. Cada foto lleva `url` de `images.unsplash.com`, `autor`, `enlace` al perfil del autor y, si quieres, `alt`. Si falta `galeria`, se usan las `imagenes` a partir de la segunda.
 4. Las secciones sin datos no se pintan. No hace falta rellenar lo que no exista.
 5. Haz commit y push a `main` y publica con `npm run publish:pages`. La demo queda en `https://javier-hdez-webdev.github.io/demos-webs/<slug>/`.
 
-Puedes mirar `src/content/demos/ejemplo-bar.json` como referencia. Esa demo es ficticia, solo sirve de ejemplo.
+Puedes mirar los `src/content/demos/ejemplo-*.json` como referencia (uno por sector: `ejemplo-bar`, `ejemplo-peluqueria`, `ejemplo-taller` y `ejemplo-clinica`). Son ficticios, solo sirven de ejemplo.
 
 En local: `npm install` y `npm run dev`.
 

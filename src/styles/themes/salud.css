@@ -1,0 +1,179 @@
+/* Salud: clínica clara. Blanco, menta y verde azulado. Plus Jakarta Sans + Nunito Sans. */
+[data-theme='salud'] {
+  --bg: #ffffff;
+  --surface: #f0f7f6;
+  --ink: #0d2b36;
+  --muted: #55707a;
+  --line: rgb(13 43 54 / 0.1);
+  --accent: #0e8577;
+  --accent-ink: #ffffff;
+  --accent-2: #0d2b36;
+  --mint: #dff2ee;
+  --radius: 1.5rem;
+  --radius-sm: 0.9rem;
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Nunito Sans', system-ui, sans-serif;
+  --shadow: 0 1px 2px rgb(13 43 54 / 0.05), 0 18px 40px -20px rgb(13 43 54 / 0.28);
+}
+
+[data-theme='salud'] h1,
+[data-theme='salud'] h2 {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+[data-theme='salud'] h3,
+[data-theme='salud'] .brand {
+  font-weight: 700;
+}
+
+[data-theme='salud'] .hero {
+  border-radius: 0 0 2rem 2rem;
+  max-height: 52rem;
+}
+
+[data-theme='salud'] .hero-shade {
+  background:
+    linear-gradient(200deg, rgb(13 43 54 / 0.15) 0%, rgb(13 43 54 / 0.5) 45%, rgb(9 52 58 / 0.92) 100%);
+}
+
+[data-theme='salud'] .hero-title {
+  font-size: clamp(2.8rem, 12vw, 5.8rem);
+}
+
+[data-theme='salud'] .hero-kicker {
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.16);
+  border: 1px solid rgb(255 255 255 / 0.3);
+  backdrop-filter: blur(8px);
+  letter-spacing: 0.1em;
+}
+
+[data-theme='salud'] .hero-kicker::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: #6ee7d3;
+  box-shadow: 0 0 0 4px rgb(110 231 211 / 0.25);
+}
+
+[data-theme='salud'] .btn-primary {
+  background: #fff;
+  color: var(--accent-2);
+  box-shadow: 0 12px 30px -14px rgb(0 0 0 / 0.5);
+}
+
+[data-theme='salud'] .location .btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+[data-theme='salud'] .eyebrow {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--mint);
+  letter-spacing: 0.1em;
+}
+
+/* Servicios */
+[data-theme='salud'] .service-card {
+  flex-direction: column;
+  align-items: flex-start;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+}
+
+[data-theme='salud'] .service-icon {
+  border-radius: 999px;
+  background: var(--mint);
+  color: var(--accent);
+}
+
+/* Pasos para pedir cita */
+[data-theme='salud'] .steps {
+  background: var(--surface);
+}
+
+[data-theme='salud'] .steps-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-theme='salud'] .step {
+  position: relative;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+[data-theme='salud'] .step-num {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.3rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--mint);
+}
+
+[data-theme='salud'] .step-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.65rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  margin-bottom: 1rem;
+}
+
+[data-theme='salud'] .step h3 {
+  font-size: 1.25rem;
+}
+
+[data-theme='salud'] .step p {
+  margin-top: 0.35rem;
+  color: var(--muted);
+}
+
+/* Horario */
+[data-theme='salud'] .hours-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+[data-theme='salud'] .today-badge {
+  background: var(--accent);
+}
+
+[data-theme='salud'] .hours-row.is-today {
+  background: var(--mint);
+}
+
+[data-theme='salud'] .gallery-button {
+  border-radius: var(--radius);
+}
+
+[data-theme='salud'] .location-card {
+  background: var(--surface);
+}
+
+[data-theme='salud'] .social {
+  background: var(--surface);
+}
+
+[data-theme='salud'] .site-footer {
+  background: var(--surface);
+  border-top: 0;
+}

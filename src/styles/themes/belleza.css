@@ -1,0 +1,230 @@
+/* Belleza: editorial suave. Rosa empolvado, malva y dorado. Cormorant Garamond + Outfit. */
+[data-theme='belleza'] {
+  --bg: #fbf6f3;
+  --surface: #f4e8e3;
+  --ink: #2c2226;
+  --muted: #7b6a70;
+  --line: rgb(44 34 38 / 0.12);
+  --accent: #9e4f63;
+  --accent-ink: #fff;
+  --accent-2: #2c2226;
+  --gold: #b48a52;
+  --radius: 1.4rem;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Outfit', system-ui, sans-serif;
+  font-weight: 300;
+}
+
+[data-theme='belleza'] strong,
+[data-theme='belleza'] .hours-day,
+[data-theme='belleza'] .btn,
+[data-theme='belleza'] .sticky-btn {
+  font-weight: 500;
+}
+
+[data-theme='belleza'] h1,
+[data-theme='belleza'] h2,
+[data-theme='belleza'] h3 {
+  font-weight: 600;
+}
+
+[data-theme='belleza'] .hero {
+  align-items: center;
+  text-align: center;
+}
+
+[data-theme='belleza'] .hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: 8rem 5rem;
+}
+
+[data-theme='belleza'] .hero-shade {
+  background:
+    radial-gradient(ellipse at 50% 50%, rgb(70 30 45 / 0.5), rgb(70 30 45 / 0.15) 75%),
+    linear-gradient(180deg, rgb(44 24 32 / 0.45) 0%, rgb(44 24 32 / 0.1) 35%, rgb(44 24 32 / 0.7) 100%);
+}
+
+[data-theme='belleza'] .hero-title {
+  font-size: clamp(3.4rem, 15vw, 7.5rem);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+
+[data-theme='belleza'] .hero-kicker {
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  font-size: 0.74rem;
+}
+
+[data-theme='belleza'] .hero-kicker::before,
+[data-theme='belleza'] .hero-kicker::after {
+  content: '';
+  width: 1.8rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+[data-theme='belleza'] .hero-actions,
+[data-theme='belleza'] .hero-place {
+  justify-content: center;
+}
+
+[data-theme='belleza'] .btn {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.82rem;
+}
+
+[data-theme='belleza'] .btn-primary {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: none;
+}
+
+[data-theme='belleza'] .location .btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+[data-theme='belleza'] .eyebrow {
+  color: var(--gold);
+  font-weight: 500;
+  letter-spacing: 0.3em;
+}
+
+[data-theme='belleza'] .section-head {
+  text-align: center;
+  margin-inline: auto;
+}
+
+[data-theme='belleza'] .section-title {
+  font-size: clamp(2.6rem, 9vw, 4.2rem);
+  font-weight: 500;
+}
+
+/* Frase de presentación */
+[data-theme='belleza'] .intro-quote {
+  padding-block: clamp(4rem, 12vw, 7rem) 0;
+  text-align: center;
+}
+
+[data-theme='belleza'] .quote {
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 9vw, 4rem);
+  line-height: 1.05;
+  font-weight: 500;
+}
+
+[data-theme='belleza'] .quote em {
+  color: var(--accent);
+}
+
+[data-theme='belleza'] .quote-sub {
+  max-width: 28rem;
+  margin: 1.1rem auto 0;
+  color: var(--muted);
+}
+
+/* Servicios numerados */
+[data-theme='belleza'] .service-grid {
+  counter-reset: servicio;
+}
+
+[data-theme='belleza'] .service-card {
+  position: relative;
+  counter-increment: servicio;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.4rem;
+  padding: 1.6rem 1.4rem 1.4rem;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+[data-theme='belleza'] .service-card::after {
+  content: counter(servicio, decimal-leading-zero);
+  position: absolute;
+  top: 1.3rem;
+  right: 1.4rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-style: italic;
+  color: var(--gold);
+}
+
+[data-theme='belleza'] .service-icon {
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+[data-theme='belleza'] .service-name {
+  font-size: 1.65rem;
+}
+
+/* Galería con arcos */
+[data-theme='belleza'] .gallery-grid {
+  grid-auto-rows: 11rem;
+}
+
+[data-theme='belleza'] .gallery-button {
+  border-radius: 999px 999px var(--radius) var(--radius);
+}
+
+[data-theme='belleza'] .gallery-item:first-child .gallery-button {
+  border-radius: 14rem 14rem var(--radius) var(--radius);
+}
+
+/* Horario */
+[data-theme='belleza'] .hours {
+  background: var(--surface);
+}
+
+[data-theme='belleza'] .hours-layout {
+  display: block;
+}
+
+[data-theme='belleza'] .hours-card {
+  max-width: 34rem;
+  margin-inline: auto;
+  background: #fff;
+}
+
+[data-theme='belleza'] .hours-icon {
+  background: var(--gold);
+}
+
+[data-theme='belleza'] .hours-time {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+[data-theme='belleza'] .location-card,
+[data-theme='belleza'] .social-link {
+  background: #fff;
+}
+
+[data-theme='belleza'] .social-inner {
+  justify-items: center;
+  text-align: center;
+  grid-template-columns: 1fr;
+}
+
+[data-theme='belleza'] .social-list {
+  justify-content: center;
+}
+
+[data-theme='belleza'] .site-footer {
+  text-align: center;
+}
+
+[data-theme='belleza'] .footer-brand {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}

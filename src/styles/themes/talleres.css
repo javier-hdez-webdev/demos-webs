@@ -1,0 +1,235 @@
+/* Talleres: industrial. Asfalto, acero y amarillo de seguridad. Barlow Condensed + IBM Plex Sans. */
+[data-theme='talleres'] {
+  --bg: #0f1216;
+  --surface: #1a1f26;
+  --ink: #eef1f4;
+  --muted: #9aa5b1;
+  --line: rgb(255 255 255 / 0.1);
+  --accent: #facc15;
+  --accent-ink: #111317;
+  --accent-2: #0b0d10;
+  --hero-ink: #ffffff;
+  --radius: 0.5rem;
+  --radius-sm: 0.35rem;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+[data-theme='talleres'] h1,
+[data-theme='talleres'] h2,
+[data-theme='talleres'] h3,
+[data-theme='talleres'] .brand {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+}
+
+[data-theme='talleres'] .hero-shade {
+  background:
+    linear-gradient(90deg, rgb(11 13 16 / 0.85) 0%, rgb(11 13 16 / 0.35) 100%),
+    linear-gradient(180deg, rgb(11 13 16 / 0.4) 0%, rgb(11 13 16 / 0) 40%, rgb(11 13 16 / 0.9) 100%);
+}
+
+[data-theme='talleres'] .hero-title {
+  font-size: clamp(3.6rem, 17vw, 8rem);
+  line-height: 0.88;
+}
+
+[data-theme='talleres'] .hero-kicker {
+  color: var(--accent);
+}
+
+[data-theme='talleres'] .hero-kicker::before {
+  content: '';
+  width: 2rem;
+  height: 3px;
+  background: var(--accent);
+}
+
+[data-theme='talleres'] .hero-copy {
+  padding-bottom: 4.5rem;
+}
+
+[data-theme='talleres'] .hazard {
+  position: absolute;
+  inset: auto 0 0;
+  height: 14px;
+  background: repeating-linear-gradient(-45deg, var(--accent) 0 18px, #111317 18px 36px);
+  z-index: 1;
+}
+
+[data-theme='talleres'] .btn {
+  border-radius: var(--radius-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+
+[data-theme='talleres'] .btn-primary {
+  box-shadow: 0 10px 30px -12px rgb(250 204 21 / 0.7);
+}
+
+[data-theme='talleres'] .btn-secondary {
+  border-radius: var(--radius-sm);
+}
+
+[data-theme='talleres'] .topbar-cta,
+[data-theme='talleres'] .social-link,
+[data-theme='talleres'] .sticky-btn {
+  border-radius: var(--radius-sm);
+}
+
+[data-theme='talleres'] .section-title {
+  font-size: clamp(2.8rem, 11vw, 4.6rem);
+  line-height: 0.92;
+}
+
+[data-theme='talleres'] .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+[data-theme='talleres'] .eyebrow::before {
+  content: '';
+  width: 0.65rem;
+  height: 0.65rem;
+  background: var(--accent);
+}
+
+/* Servicios */
+[data-theme='talleres'] .service-card {
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+}
+
+[data-theme='talleres'] .service-icon {
+  border-radius: var(--radius-sm);
+}
+
+[data-theme='talleres'] .service-name {
+  font-size: 1.55rem;
+  letter-spacing: 0.02em;
+}
+
+/* Franja de teléfono */
+[data-theme='talleres'] .phone-band {
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding-block: 2.6rem;
+}
+
+[data-theme='talleres'] .phone-band-inner {
+  display: grid;
+  gap: 0.4rem;
+}
+
+@media (min-width: 48rem) {
+  [data-theme='talleres'] .phone-band-inner {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+}
+
+[data-theme='talleres'] .phone-band-text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+}
+
+[data-theme='talleres'] .phone-band-number {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.6rem, 13vw, 4.5rem);
+  line-height: 1;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme='talleres'] .phone-band-number .icon {
+  width: 0.7em;
+  height: 0.7em;
+}
+
+/* Horario */
+[data-theme='talleres'] .hours {
+  background: repeating-linear-gradient(0deg, transparent 0 39px, rgb(255 255 255 / 0.03) 39px 40px), var(--bg);
+}
+
+[data-theme='talleres'] .hours-time {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: 0.02em;
+}
+
+[data-theme='talleres'] .hours-row.is-today {
+  background: rgb(250 204 21 / 0.14);
+}
+
+[data-theme='talleres'] .today-badge {
+  border-radius: 0.2rem;
+}
+
+/* Galería */
+[data-theme='talleres'] .gallery-button img {
+  filter: grayscale(0.55) contrast(1.05);
+  transition:
+    transform 0.6s var(--ease),
+    filter 0.6s;
+}
+
+[data-theme='talleres'] .gallery-button:hover img {
+  filter: none;
+}
+
+[data-theme='talleres'] .location {
+  background: var(--accent-2);
+}
+
+[data-theme='talleres'] .map-frame iframe {
+  filter: grayscale(0.4) contrast(1.05);
+}
+
+[data-theme='talleres'] .social-link {
+  background: var(--surface);
+}
+
+[data-theme='talleres'] .social-link:hover {
+  color: var(--accent-ink);
+}
+
+[data-theme='talleres'] .sticky-cta {
+  background: rgb(15 18 22 / 0.92);
+}
+
+[data-theme='talleres'] .site-footer {
+  background: var(--accent-2);
+}
+
+@media (max-width: 47.99rem) {
+  [data-theme='talleres'] .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+  }
+
+  [data-theme='talleres'] .service-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+    padding: 1rem;
+    min-width: 0;
+  }
+
+  [data-theme='talleres'] .service-name {
+    font-size: 1.2rem;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+}

@@ -1,0 +1,10 @@
+---
+interface Props {
+  svg: string;
+  class?: string;
+}
+
+const { svg, class: className } = Astro.props;
+---
+
+<span class:list={['icon', className]} aria-hidden="true" set:html={svg} />

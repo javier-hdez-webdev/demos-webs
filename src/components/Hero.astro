@@ -1,0 +1,77 @@
+---
+import Icon from './Icon.astro';
+import { heroImage, mapsDirections, sized, srcset, telHref, waHref, type Demo } from '../lib/demo';
+import { ui } from '../lib/icons';
+
+interface Props {
+  demo: Demo;
+  kicker: string;
+  lede: string;
+  callLabel?: string;
+  waLabel?: string;
+}
+
+const { demo, kicker, lede, callLabel = 'Llamar', waLabel = 'WhatsApp' } = Astro.props;
+const hero = heroImage(demo);
+const directions = mapsDirections(demo);
+---
+
+<header class:list={['hero', hero ? 'hero-photo' : 'hero-plain']}>
+  {
+    hero && (
+      <div class="hero-media">
+        <img
+          src={sized(hero.url, 1600)}
+          srcset={srcset(hero.url, [640, 960, 1280, 1920])}
+          sizes="100vw"
+          alt={hero.alt ?? `${demo.nombre}, foto de ${hero.autor}`}
+          width="1600"
+          height="1067"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+    )
+  }
+  <div class="hero-shade" aria-hidden="true"></div>
+  <slot name="decor" />
+  <div class="wrap hero-copy">
+    <p class="hero-kicker">{kicker}</p>
+    <h1 class="hero-title">{demo.nombre}</h1>
+    <p class="hero-lede">{lede}</p>
+    <div class="hero-actions">
+      {
+        demo.telefono && (
+          <a class="btn btn-primary" href={telHref(demo.telefono)}>
+            <Icon svg={ui.phone} />
+            <span>{callLabel}</span>
+          </a>
+        )
+      }
+      {
+        demo.whatsapp && (
+          <a class="btn btn-secondary" href={waHref(demo.whatsapp)} rel="noopener noreferrer">
+            <Icon svg={ui.whatsapp} />
+            <span>{waLabel}</span>
+          </a>
+        )
+      }
+      {
+        !demo.telefono && !demo.whatsapp && directions && (
+          <a class="btn btn-primary" href={directions} rel="noopener noreferrer">
+            <Icon svg={ui.route} />
+            <span>Cómo llegar</span>
+          </a>
+        )
+      }
+    </div>
+    {
+      (demo.direccion || demo.municipio) && (
+        <p class="hero-place">
+          <Icon svg={ui.pin} />
+          <span>{[demo.direccion, demo.municipio].filter(Boolean).join(', ')}</span>
+        </p>
+      )
+    }
+  </div>
+</header>

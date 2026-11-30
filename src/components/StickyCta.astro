@@ -1,0 +1,44 @@
+---
+import Icon from './Icon.astro';
+import { telHref, waHref, type Demo } from '../lib/demo';
+import { ui } from '../lib/icons';
+
+interface Props {
+  demo: Demo;
+}
+
+const { demo } = Astro.props;
+const show = Boolean(demo.telefono || demo.whatsapp);
+---
+
+{
+  show && (
+    <>
+      <nav class:list={['sticky-cta', demo.telefono && demo.whatsapp && 'has-both']} aria-label="Contacto rápido">
+        {demo.telefono && (
+          <a class="sticky-btn sticky-call" href={telHref(demo.telefono)}>
+            <Icon svg={ui.phone} />
+            <span>Llamar</span>
+          </a>
+        )}
+        {demo.whatsapp && (
+          <a class="sticky-btn sticky-wa" href={waHref(demo.whatsapp)} rel="noopener noreferrer">
+            <Icon svg={ui.whatsapp} />
+            <span>WhatsApp</span>
+          </a>
+        )}
+      </nav>
+    </>
+  )
+}
+
+<script>
+  const bar = document.querySelector<HTMLElement>('.sticky-cta');
+  const heroActions = document.querySelector('.hero-actions');
+  if (bar && heroActions && 'IntersectionObserver' in window) {
+    // Mientras se ven los botones del hero, la barra no hace falta.
+    new IntersectionObserver(([entry]) => {
+      bar.classList.toggle('is-hidden', entry.isIntersecting);
+    }).observe(heroActions);
+  }
+</script>
