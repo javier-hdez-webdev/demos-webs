@@ -1,0 +1,37 @@
+---
+import { resolveMap, type Demo } from '../lib/demo';
+
+interface Props {
+  demo: Demo;
+}
+
+const { demo } = Astro.props;
+const map = await resolveMap(demo);
+const lugar = [demo.direccion, demo.municipio].filter(Boolean).join(', ');
+---
+
+{
+  map && (
+    <section class="section wrap" aria-labelledby="mapa-title">
+      <h2 id="mapa-title" class="section-title">Dónde estamos</h2>
+      {lugar && <p class="lugar">{lugar}</p>}
+      <iframe
+        class="map-frame"
+        title={`Mapa de ${demo.nombre}`}
+        src={map.embed}
+        loading="eager"
+        referrerpolicy="no-referrer-when-downgrade"
+      />
+      <a class="map-link" href={map.browse} rel="noopener noreferrer">
+        Ver en OpenStreetMap
+      </a>
+    </section>
+  )
+}
+
+<style>
+  .lugar {
+    margin: -0.4rem 0 1rem;
+    color: var(--muted);
+  }
+</style>

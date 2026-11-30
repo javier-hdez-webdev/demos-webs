@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", "Times New Roman", serif;
+  --font-body: "Source Sans 3", "Segoe UI", sans-serif;
+}
+
+:root {
+  --bg: #f6f3ee;
+  --bg-elev: #fffdf9;
+  --ink: #1b1916;
+  --muted: #5c564e;
+  --accent: #8a3b24;
+  --accent-2: #2f4a3c;
+  --line: #d8d0c6;
+  --hero-ink: #fffdf9;
+  --font-display: "Fraunces", "Times New Roman", serif;
+  --font-body: "Source Sans 3", "Segoe UI", sans-serif;
+  --radius: 1rem;
+  --shadow: 0 16px 40px rgb(27 25 22 / 0.08);
+}
+
+[data-theme="hosteleria"] {
+  --bg: #f3ebe0;
+  --bg-elev: #fff8f0;
+  --ink: #1c1410;
+  --muted: #5c4e44;
+  --accent: #9c3b24;
+  --accent-2: #3f4a2e;
+  --line: #d9cbb8;
+  --hero-ink: #fff8f0;
+  --font-display: "Fraunces", "Times New Roman", serif;
+  --font-body: "Source Sans 3", "Segoe UI", sans-serif;
+  --radius: 0.35rem;
+}
+
+[data-theme="belleza"] {
+  --bg: #fbf7f4;
+  --bg-elev: #ffffff;
+  --ink: #2a2422;
+  --muted: #6d615c;
+  --accent: #9a5b55;
+  --accent-2: #b0894f;
+  --line: #e8dcd6;
+  --hero-ink: #2a2422;
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-body: "Outfit", "Segoe UI", sans-serif;
+  --radius: 1.5rem;
+}
+
+[data-theme="talleres"] {
+  --bg: #f3f1ec;
+  --bg-elev: #fffcf6;
+  --ink: #1a1a18;
+  --muted: #4f534f;
+  --accent: #d97706;
+  --accent-2: #2c3238;
+  --line: #d4d0c8;
+  --hero-ink: #fffcf6;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --radius: 0.15rem;
+}
+
+[data-theme="salud"] {
+  --bg: #f4f8f8;
+  --bg-elev: #ffffff;
+  --ink: #16323b;
+  --muted: #4a646c;
+  --accent: #1f6f73;
+  --accent-2: #2f5d50;
+  --line: #d5e3e3;
+  --hero-ink: #16323b;
+  --font-display: "DM Serif Display", "Times New Roman", serif;
+  --font-body: "Nunito Sans", "Segoe UI", sans-serif;
+  --radius: 1.15rem;
+}
+
+[data-theme="home"] {
+  --bg: #f7f5f1;
+  --bg-elev: #ffffff;
+  --ink: #1c1b19;
+  --muted: #5a564f;
+  --accent: #1c1b19;
+  --line: #ddd8cf;
+  --font-display: "Source Sans 3", "Segoe UI", sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.55;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: min(40rem, calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: 3rem;
+}
+
+.section + .section {
+  border-top: 1px solid var(--line);
+}
+
+.section-title {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-size: 1.65rem;
+  line-height: 1.15;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.7rem 1.15rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: var(--bg-elev);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.map-frame {
+  width: 100%;
+  height: 15.5rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+}
+
+.map-link {
+  display: inline-block;
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.site-footer {
+  padding: 2rem 0 2.25rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.site-footer p {
+  margin: 0 0 0.65rem;
+}
+
+.site-footer a {
+  color: var(--ink);
+  text-underline-offset: 2px;
+}
+
+.credits {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.credits li + li {
+  margin-top: 0.2rem;
+}

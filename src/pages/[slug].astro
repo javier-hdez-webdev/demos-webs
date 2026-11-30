@@ -1,0 +1,34 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Belleza from '../templates/Belleza.astro';
+import Hosteleria from '../templates/Hosteleria.astro';
+import Salud from '../templates/Salud.astro';
+import Talleres from '../templates/Talleres.astro';
+
+export async function getStaticPaths() {
+  const demos = await getCollection('demos');
+  return demos.map((demo) => ({
+    params: { slug: demo.data.slug },
+    props: { demo },
+  }));
+}
+
+interface Props {
+  demo: CollectionEntry<'demos'>;
+}
+
+const { demo } = Astro.props;
+const templates = {
+  hosteleria: Hosteleria,
+  belleza: Belleza,
+  talleres: Talleres,
+  salud: Salud,
+} as const;
+const Template = templates[demo.data.sector];
+const description = `${demo.data.nombre}, en ${demo.data.municipio}.`;
+---
+
+<Base title={`${demo.data.nombre} · ${demo.data.municipio}`} description={description} theme={demo.data.sector}>
+  <Template demo={demo.data} />
+</Base>

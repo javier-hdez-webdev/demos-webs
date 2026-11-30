@@ -1,0 +1,46 @@
+{
+  "slug": "ejemplo-bar",
+  "nombre": "Bar de Ejemplo",
+  "sector": "hosteleria",
+  "municipio": "Murcia",
+  "direccion": "Calle de Ejemplo, 12",
+  "telefono": "600000000",
+  "whatsapp": "600000000",
+  "horario": [
+    { "dia": "Lunes a jueves", "horas": "8:00 – 00:00" },
+    { "dia": "Viernes y sábado", "horas": "8:00 – 1:30" },
+    { "dia": "Domingo", "horas": "9:00 – 16:00" }
+  ],
+  "servicios": [
+    "Desayunos",
+    "Cañas y vinos",
+    "Tapas y raciones",
+    "Menú del día",
+    "Terraza"
+  ],
+  "redes": {
+    "instagram": "https://instagram.com/bardeejemplo",
+    "facebook": "https://facebook.com/bardeejemplo",
+    "tiktok": "https://www.tiktok.com/@bardeejemplo",
+    "web": "https://www.bardeejemplo.example"
+  },
+  "lat": 37.9861,
+  "lon": -1.1303,
+  "imagenes": [
+    {
+      "url": "https://images.unsplash.com/photo-1468072114808-903e572b8ead?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Eaters Collective",
+      "enlace": "https://unsplash.com/@eaterscollective"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1440713017205-02904f447e26?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Felipe Benoit Photography",
+      "enlace": "https://unsplash.com/@felipegraphy"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1455750252915-5218bdcc0816?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Alice Donovan Rouse",
+      "enlace": "https://unsplash.com/@alicekat"
+    }
+  ]
+}

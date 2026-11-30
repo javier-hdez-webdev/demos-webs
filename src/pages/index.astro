@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base title="Demos" theme="home">
+  <main class="home wrap">
+    <h1>Demos</h1>
+    <p>Página de apoyo para demos web. Esta portada no incluye un listado.</p>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .home {
+    padding: 4.5rem 0 3rem;
+    min-height: 50vh;
+  }
+
+  h1 {
+    margin: 0 0 0.8rem;
+    font-size: 2rem;
+    letter-spacing: -0.03em;
+  }
+
+  p {
+    margin: 0;
+    color: var(--muted);
+    max-width: 22rem;
+  }
+
+  :global([data-theme='home'] .site-footer) {
+    padding-bottom: 2rem;
+  }
+</style>

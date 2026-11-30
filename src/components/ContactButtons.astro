@@ -1,0 +1,27 @@
+---
+import { telHref, waHref, formatPhone, type Demo } from '../lib/demo';
+
+interface Props {
+  demo: Demo;
+  class?: string;
+}
+
+const { demo, class: className } = Astro.props;
+---
+
+{
+  (demo.telefono || demo.whatsapp) && (
+    <div class:list={['btn-row', className]}>
+      {demo.telefono && (
+        <a class="btn btn-primary" href={telHref(demo.telefono)}>
+          Llamar {formatPhone(demo.telefono)}
+        </a>
+      )}
+      {demo.whatsapp && (
+        <a class="btn btn-secondary" href={waHref(demo.whatsapp)}>
+          WhatsApp
+        </a>
+      )}
+    </div>
+  )
+}

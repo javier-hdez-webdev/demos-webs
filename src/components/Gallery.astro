@@ -1,0 +1,50 @@
+---
+import { hasItems, type Demo } from '../lib/demo';
+
+interface Props {
+  demo: Demo;
+}
+
+const { demo } = Astro.props;
+const extras = hasItems(demo.imagenes) ? demo.imagenes.slice(1) : [];
+---
+
+{
+  extras.length > 0 && (
+    <section class="section wrap" aria-labelledby="fotos-title">
+      <h2 id="fotos-title" class="section-title">Fotos</h2>
+      <div class="gallery">
+        {extras.map((imagen) => (
+          <figure>
+            <img
+              src={imagen.url}
+              alt={`${demo.nombre}, foto de ${imagen.autor}`}
+              width="800"
+              height="533"
+              loading="lazy"
+            />
+          </figure>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .gallery {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  figure {
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+
+  img {
+    width: 100%;
+    height: 14rem;
+    object-fit: cover;
+  }
+</style>

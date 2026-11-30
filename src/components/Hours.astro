@@ -1,0 +1,50 @@
+---
+import { hasItems, type Demo } from '../lib/demo';
+
+interface Props {
+  demo: Demo;
+}
+
+const { demo } = Astro.props;
+---
+
+{
+  hasItems(demo.horario) && (
+    <section class="section wrap" aria-labelledby="horario-title">
+      <h2 id="horario-title" class="section-title">Horario</h2>
+      <dl class="hours">
+        {demo.horario.map((item) => (
+          <div class="hours-row">
+            <dt>{item.dia}</dt>
+            <dd>{item.horas}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )
+}
+
+<style>
+  .hours {
+    margin: 0;
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .hours-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: baseline;
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+    text-align: right;
+    color: var(--muted);
+  }
+</style>

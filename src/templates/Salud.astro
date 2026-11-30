@@ -1,0 +1,86 @@
+---
+import ContactButtons from '../components/ContactButtons.astro';
+import Footer from '../components/Footer.astro';
+import Gallery from '../components/Gallery.astro';
+import Hours from '../components/Hours.astro';
+import MapEmbed from '../components/MapEmbed.astro';
+import Services from '../components/Services.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import { hasItems, type Demo } from '../lib/demo';
+
+interface Props {
+  demo: Demo;
+}
+
+const { demo } = Astro.props;
+const hero = hasItems(demo.imagenes) ? demo.imagenes[0] : undefined;
+---
+
+<header class="hero wrap">
+  <div class="panel">
+    <p class="kicker">{demo.municipio}</p>
+    <h1>{demo.nombre}</h1>
+    <p class="lede">Te atendemos con tiempo y cercanía, en {demo.municipio}.</p>
+    <ContactButtons demo={demo} />
+  </div>
+  {hero && (
+    <img
+      src={hero.url}
+      alt={`${demo.nombre}, foto de ${hero.autor}`}
+      width="1600"
+      height="1067"
+    />
+  )}
+</header>
+
+<main>
+  <Services demo={demo} />
+  <Hours demo={demo} />
+  <Gallery demo={demo} />
+  <MapEmbed demo={demo} />
+  <SocialLinks demo={demo} />
+</main>
+
+<Footer demo={demo} />
+
+<style>
+  .hero {
+    padding: 1.5rem 0 0.5rem;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .panel {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.6rem 1.25rem 1.5rem;
+  }
+
+  .kicker {
+    margin: 0 0 0.4rem;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.82rem;
+  }
+
+  h1 {
+    margin: 0 0 0.7rem;
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 9vw, 3.3rem);
+    line-height: 1.05;
+    font-weight: 400;
+  }
+
+  .lede {
+    margin: 0 0 1.25rem;
+    color: var(--muted);
+  }
+
+  img {
+    width: 100%;
+    height: 16rem;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+</style>

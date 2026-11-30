@@ -1,0 +1,27 @@
+---
+import { hasItems, type Demo } from '../lib/demo';
+
+interface Props {
+  demo?: Demo;
+}
+
+const { demo } = Astro.props;
+const imagenes = demo && hasItems(demo.imagenes) ? demo.imagenes : [];
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>demo preparada por Javier, sin compromiso</p>
+    {
+      imagenes.length > 0 && (
+        <ul class="credits">
+          {imagenes.map((imagen) => (
+            <li>
+              Foto de <a href={imagen.enlace} rel="noopener noreferrer">{imagen.autor}</a> en Unsplash
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</footer>

@@ -1,0 +1,110 @@
+---
+import ContactButtons from '../components/ContactButtons.astro';
+import Footer from '../components/Footer.astro';
+import Gallery from '../components/Gallery.astro';
+import Hours from '../components/Hours.astro';
+import MapEmbed from '../components/MapEmbed.astro';
+import Services from '../components/Services.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import { hasItems, type Demo } from '../lib/demo';
+
+interface Props {
+  demo: Demo;
+}
+
+const { demo } = Astro.props;
+const hero = hasItems(demo.imagenes) ? demo.imagenes[0] : undefined;
+---
+
+<header class="hero">
+  <div class="stripe"></div>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="kicker">{demo.municipio}</p>
+      <h1>{demo.nombre}</h1>
+      <p class="lede">Trabajo claro, trato directo. Si nos necesitas en {demo.municipio}, aquí estamos.</p>
+      <ContactButtons demo={demo} />
+    </div>
+    {hero && (
+      <img
+        src={hero.url}
+        alt={`${demo.nombre}, foto de ${hero.autor}`}
+        width="1600"
+        height="1067"
+      />
+    )}
+  </div>
+</header>
+
+<main>
+  <Services demo={demo} />
+  <Hours demo={demo} />
+  <Gallery demo={demo} />
+  <MapEmbed demo={demo} />
+  <SocialLinks demo={demo} />
+</main>
+
+<Footer demo={demo} />
+
+<style>
+  .hero {
+    background: var(--accent-2);
+    color: var(--hero-ink);
+  }
+
+  .stripe {
+    height: 0.55rem;
+    background: var(--accent);
+  }
+
+  .hero-grid {
+    display: grid;
+  }
+
+  .hero-copy {
+    padding: 2rem 1.25rem 2.25rem;
+    width: min(40rem, calc(100% - 2.5rem));
+    margin-inline: auto;
+    box-sizing: content-box;
+  }
+
+  .kicker {
+    margin: 0 0 0.45rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+  }
+
+  h1 {
+    margin: 0 0 0.7rem;
+    font-family: var(--font-display);
+    font-size: clamp(2.7rem, 12vw, 4.2rem);
+    line-height: 0.9;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+
+  .lede {
+    margin: 0 0 1.25rem;
+    max-width: 28rem;
+    font-size: 1.05rem;
+  }
+
+  img {
+    width: 100%;
+    height: 16.5rem;
+    object-fit: cover;
+  }
+
+  :global([data-theme='talleres'] .hero .btn-primary) {
+    background: var(--accent);
+    color: #1a1a18;
+  }
+
+  :global([data-theme='talleres'] .hero .btn-secondary) {
+    background: transparent;
+    color: var(--hero-ink);
+    box-shadow: inset 0 0 0 2px rgb(255 252 246 / 0.45);
+  }
+</style>
