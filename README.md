@@ -10,8 +10,18 @@ Las páginas llevan `noindex` y no se enlazan desde la portada.
 2. Rellena al menos estos campos: `slug`, `nombre`, `sector` (`hosteleria`, `belleza`, `talleres` o `salud`) y `municipio`.
 3. El resto es opcional: `direccion`, `telefono`, `whatsapp`, `horario` (lista de `dia` y `horas`), `servicios`, `redes` (`instagram`, `facebook`, `tiktok`, `web`), `lat`, `lon` e `imagenes` (`url` de `images.unsplash.com`, `autor` y `enlace` al perfil del autor).
 4. Las secciones sin datos no se pintan. No hace falta rellenar lo que no exista.
-5. Haz push a `main`. La Action de GitHub Pages publica la demo en `https://javier-hdez-webdev.github.io/demos-webs/<slug>/`.
+5. Haz commit y push a `main` y publica con `npm run publish:pages`. La demo queda en `https://javier-hdez-webdev.github.io/demos-webs/<slug>/`.
 
 Puedes mirar `src/content/demos/ejemplo-bar.json` como referencia. Esa demo es ficticia, solo sirve de ejemplo.
 
 En local: `npm install` y `npm run dev`.
+
+## Cómo publicar
+
+El sitio se publica desde la rama `gh-pages`, no con GitHub Actions. En el repositorio, en Settings → Pages, la fuente debe ser «Deploy from a branch», rama `gh-pages` y carpeta `/` (raíz).
+
+1. `npm install`
+2. Deja el token en el entorno, por ejemplo `export GITHUB_DEMOS_TOKEN=...`. Tiene que ser un fine-grained token con acceso a este repo. No lo escribas en ficheros del repo, ni en `.git/config`, ni en la URL del remoto.
+3. `npm run publish:pages`
+
+El script construye el sitio, copia `dist/` a la rama `gh-pages` (con un `.nojekyll` para que Pages sirva las carpetas que empiezan por `_`) y hace push. El remoto se queda en `https://github.com/javier-hdez-webdev/demos-webs.git`, sin credenciales. `gh-pages` es solo de despliegue; no hagas force-push a `main`.
