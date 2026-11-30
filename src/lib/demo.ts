@@ -221,3 +221,82 @@ export function mapsDirections(demo: Demo): string | undefined {
   }
   return undefined;
 }
+
+// «a, b y c»
+export function listaNatural(items: string[]): string {
+  if (items.length <= 1) return items.join('');
+  return `${items.slice(0, -1).join(', ')} y ${items[items.length - 1]}`;
+}
+
+export function lugar(demo: Demo): string {
+  return [demo.direccion, demo.municipio].filter(Boolean).join(', ');
+}
+
+// Frase del hero hecha solo con datos reales: servicios y dirección.
+export function ledeFromData(demo: Demo, fallback: string): string {
+  if (demo.descripcion) return demo.descripcion;
+  const nombres = normalizeServicios(demo.servicios).map((s, i) =>
+    i === 0 || /^[A-ZÁÉÍÓÚÑ]{2}/.test(s.nombre) ? s.nombre : s.nombre.charAt(0).toLowerCase() + s.nombre.slice(1),
+  );
+  if (nombres.length === 0) return fallback;
+  const donde = demo.direccion ? `En ${demo.direccion}, ${demo.municipio}.` : `En ${demo.municipio}.`;
+  return `${listaNatural(nombres)}. ${donde}`;
+}
+
+export type Seccion = { id: string; label: string; num: string };
+
+// Numera solo las secciones que se pintan.
+export function numerar(items: Array<{ id: string; label: string; show: boolean }>): Record<string, Seccion> & { list: Seccion[] } {
+  const list: Seccion[] = [];
+  for (const item of items) {
+    if (!item.show) continue;
+    list.push({ id: item.id, label: item.label, num: String(list.length + 1).padStart(2, '0') });
+  }
+  const out = Object.fromEntries(list.map((s) => [s.id, s])) as Record<string, Seccion> & { list: Seccion[] };
+  out.list = list;
+  return out;
+}
+
+// URL de Unsplash recortada a una proporción concreta (dirección de arte por foto).
+export function cropped(url: string, width: number, ratio?: number, focus?: { x: number; y: number }): string {
+  try {
+    const parsed = new URL(url);
+    if (!parsed.hostname.endsWith('unsplash.com')) return url;
+    parsed.searchParams.set('w', String(width));
+    parsed.searchParams.set('auto', 'format');
+    parsed.searchParams.set('fit', 'crop');
+    parsed.searchParams.set('q', '80');
+    if (ratio) parsed.searchParams.set('h', String(Math.round(width / ratio)));
+    if (focus) {
+      parsed.searchParams.set('crop', 'focalpoint');
+      parsed.searchParams.set('fp-x', String(focus.x));
+      parsed.searchParams.set('fp-y', String(focus.y));
+    } else {
+      parsed.searchParams.delete('crop');
+    }
+    return parsed.toString();
+  } catch {
+    return url;
+  }
+}
+
+const CONECTORES = new Set(['de', 'del', 'la', 'el', 'los', 'las', 'y', '&', 'en']);
+
+// Parte el nombre en palabras y marca los conectores para ponerlos en cursiva.
+export function tituloPartes(nombre: string): Array<{ text: string; soft: boolean }> {
+  return nombre.split(/\s+/).map((text) => ({ text, soft: CONECTORES.has(text.toLowerCase()) }));
+}
+
+export function redesLinks(demo: Demo): Array<{ label: string; href: string }> {
+  const r = demo.redes ?? {};
+  return [
+    { label: 'Instagram', href: r.instagram },
+    { label: 'Facebook', href: r.facebook },
+    { label: 'TikTok', href: r.tiktok },
+    { label: 'Web', href: r.web },
+  ].filter((l): l is { label: string; href: string } => Boolean(l.href));
+}
+
+export function horasSlots(horas: string): string[] {
+  return horas.split(/\s*[·|]\s*|\s*,\s*|\s+y\s+/).filter(Boolean);
+}

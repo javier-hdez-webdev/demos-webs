@@ -1,16 +1,36 @@
 ---
-import Footer from '../components/Footer.astro';
-import Gallery from '../components/Gallery.astro';
-import Hero from '../components/Hero.astro';
-import Hours from '../components/Hours.astro';
+// Talleres: ficha técnica. Negro, acero y un rojo señal. Archivo expandida + IBM Plex Mono.
+// Referencias: BR Cartronics (Welcome Digital), GreatWater Garages (alanah—timbrook).
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import { ArrowUpRight } from 'lucide-static';
 import Icon from '../components/Icon.astro';
-import Location from '../components/Location.astro';
-import Services from '../components/Services.astro';
-import SiteHeader from '../components/SiteHeader.astro';
-import Social from '../components/Social.astro';
-import StickyCta from '../components/StickyCta.astro';
-import { formatPhone, telHref, type Demo } from '../lib/demo';
-import { ui } from '../lib/icons';
+import Button from '../components/ui/Button.astro';
+import Badge from '../components/ui/Badge.astro';
+import Header from '../components/shared/Header.astro';
+import Picture from '../components/shared/Picture.astro';
+import MapFrame from '../components/shared/MapFrame.astro';
+import TodayScript from '../components/shared/TodayScript.astro';
+import FooterNote from '../components/shared/FooterNote.astro';
+import StickyCta from '../components/shared/StickyCta.astro';
+import {
+  formatPhone,
+  galleryImages,
+  hasItems,
+  hasMap,
+  heroImage,
+  horasSlots,
+  lugar,
+  mapsDirections,
+  normalizeServicios,
+  numerar,
+  parseDias,
+  redesLinks,
+  telHref,
+  waHref,
+  type Demo,
+} from '../lib/demo';
 import '../styles/themes/talleres.css';
 
 interface Props {
@@ -18,35 +38,217 @@ interface Props {
 }
 
 const { demo } = Astro.props;
-const lede =
-  demo.descripcion ?? `Tu coche, en buenas manos. Cuéntanos qué le pasa y te decimos cuándo puedes traerlo. Estamos en ${demo.municipio}.`;
+const hero = heroImage(demo);
+const fotos = galleryImages(demo).slice(0, 3);
+const servicios = normalizeServicios(demo.servicios);
+const redes = redesLinks(demo);
+const directions = mapsDirections(demo);
+const lede = demo.descripcion ?? `Mecánica para el día a día en ${demo.municipio}. Nos cuentas qué le pasa al coche y te decimos cuándo traerlo.`;
+const s = numerar([
+  { id: 'servicios', label: 'Servicios', show: servicios.length > 0 },
+  { id: 'taller', label: 'Taller', show: fotos.length > 0 },
+  { id: 'horario', label: 'Horario', show: hasItems(demo.horario) },
+  { id: 'ubicacion', label: 'Ubicación', show: hasMap(demo) },
+]);
 ---
 
-<SiteHeader demo={demo} />
-<Hero demo={demo} kicker={`Taller mecánico · ${demo.municipio}`} lede={lede} callLabel="Llamar al taller">
-  <div slot="decor" class="hazard" aria-hidden="true"></div>
-</Hero>
+<Header demo={demo} secciones={s.list} />
 
-<main>
-  <Services demo={demo} eyebrow="Servicios" title="Qué hacemos" intro="Cuéntanos qué necesitas y lo vemos." />
+<main id="inicio">
+  <section class="tal-hero">
+    {
+      hero && (
+        <div class="tal-hero-media">
+          <Picture imagen={hero} sizes="100vw" eager fallbackAlt={demo.nombre} />
+        </div>
+      )
+    }
+    <div class="tal-hero-copy">
+      <p class="tal-mono">[ Taller mecánico — {demo.municipio} ]</p>
+      <h1 class="tal-title">{demo.nombre}</h1>
+      <p class="tal-lede">{lede}</p>
+      {
+        (demo.telefono || demo.whatsapp) && (
+          <div class="tal-cta" data-hero-cta>
+            {demo.telefono && <Button href={telHref(demo.telefono)} size="lg">Llamar al taller</Button>}
+            {demo.whatsapp && (
+              <Button href={waHref(demo.whatsapp)} variant="outline" size="lg" external>
+                WhatsApp
+              </Button>
+            )}
+          </div>
+        )
+      }
+    </div>
+    <dl class="tal-spec">
+      <div>
+        <dt>Ubicación</dt>
+        <dd>{demo.municipio}</dd>
+      </div>
+      {
+        demo.telefono && (
+          <div>
+            <dt>Teléfono</dt>
+            <dd>{formatPhone(demo.telefono)}</dd>
+          </div>
+        )
+      }
+      {
+        hasItems(demo.horario) && (
+          <div class="tal-spec-today" data-today-wrap hidden>
+            <dt>Hoy</dt>
+            <dd data-today-hours />
+          </div>
+        )
+      }
+    </dl>
+  </section>
+
+  {
+    s.servicios && (
+      <section class="tal-sec" id="servicios">
+        <header class="tal-head">
+          <p class="tal-mono">{s.servicios.num} / Servicios</p>
+          <h2 class="tal-h2">Qué hacemos</h2>
+        </header>
+        <ol class="tal-list">
+          {servicios.map((item, i) => (
+            <li class="tal-row">
+              <span class="tal-code">S-{String(i + 1).padStart(2, '0')}</span>
+              <span class="tal-row-name">{item.nombre}</span>
+              {item.descripcion && <span class="tal-row-desc">{item.descripcion}</span>}
+            </li>
+          ))}
+        </ol>
+      </section>
+    )
+  }
+
   {
     demo.telefono && (
-      <section class="phone-band" aria-label="Teléfono del taller">
-        <div class="wrap phone-band-inner" data-reveal>
-          <p class="phone-band-text">¿Algo raro en el coche?</p>
-          <a class="phone-band-number" href={telHref(demo.telefono)}>
-            <Icon svg={ui.phone} />
-            <span>{formatPhone(demo.telefono)}</span>
-          </a>
+      <section class="tal-call" aria-label="Llamar al taller">
+        <p class="tal-mono">¿Qué le pasa al coche?</p>
+        <a class="tal-call-number" href={telHref(demo.telefono)}>
+          {formatPhone(demo.telefono)}
+          <Icon svg={ArrowUpRight} />
+        </a>
+        <p class="tal-call-text">Llámanos, nos lo cuentas y lo vemos.</p>
+      </section>
+    )
+  }
+
+  {
+    s.taller && (
+      <section class="tal-sec" id="taller">
+        <header class="tal-head">
+          <p class="tal-mono">{s.taller.num} / Taller</p>
+          <h2 class="tal-h2">Manos a la obra</h2>
+        </header>
+        <div class:list={['tal-pics', `tal-pics-${fotos.length}`]}>
+          {fotos.map((foto, i) => (
+            <figure class:list={['tal-pic', `tal-pic-${i + 1}`]}>
+              <div class="tal-pic-frame zoom" data-reveal>
+                <Picture imagen={foto} ratio={i === 0 ? 16 / 10 : 1} sizes="(min-width: 64rem) 50vw, 100vw" fallbackAlt={`Foto de ${foto.autor}`} />
+              </div>
+              <figcaption class="tal-mono">
+                Fig. {String(i + 1).padStart(2, '0')}
+                {foto.alt && ` — ${foto.alt}`}
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </section>
     )
   }
-  <Hours demo={demo} eyebrow="Horario" title="Cuándo estamos" />
-  <Gallery demo={demo} eyebrow="El taller" title="Manos a la obra" />
-  <Location demo={demo} eyebrow="Ubicación" title="Dónde estamos" />
-  <Social demo={demo} eyebrow="Redes" title="Síguenos" />
+
+  {
+    s.horario && (
+      <section class="tal-sec tal-horario" id="horario">
+        <header class="tal-head">
+          <p class="tal-mono">{s.horario.num} / Horario</p>
+          <h2 class="tal-h2">Cuándo estamos</h2>
+        </header>
+        <table class="tal-table">
+          <caption class="visually-hidden">Horario de {demo.nombre}</caption>
+          <tbody>
+            {demo.horario!.map((h) => (
+              <tr data-days={parseDias(h.dia).join(',')} data-hours={h.horas}>
+                <th scope="row">
+                  {h.dia}
+                  <Badge variant="default" class="today">Hoy</Badge>
+                </th>
+                <td>
+                  {horasSlots(h.horas).map((t) => (
+                    <span>{t}</span>
+                  ))}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    )
+  }
+
+  {
+    s.ubicacion && (
+      <section class="tal-sec" id="ubicacion">
+        <header class="tal-head">
+          <p class="tal-mono">{s.ubicacion.num} / Ubicación</p>
+          <h2 class="tal-h2">Dónde estamos</h2>
+        </header>
+        <div class="tal-loc">
+          <MapFrame demo={demo} class="tal-map" />
+          <div class="tal-loc-copy">
+            <address>{lugar(demo)}</address>
+            {directions && (
+              <a class="u-link tal-arrow" href={directions} rel="noopener noreferrer">
+                Cómo llegar <Icon svg={ArrowUpRight} />
+              </a>
+            )}
+          </div>
+        </div>
+      </section>
+    )
+  }
 </main>
 
-<Footer demo={demo} />
+<footer class="site-footer tal-footer">
+  <div class="tal-footer-grid">
+    <div>
+      <p class="tal-mono">Dirección</p>
+      <p>{lugar(demo)}</p>
+    </div>
+    {
+      demo.telefono && (
+        <div>
+          <p class="tal-mono">Teléfono</p>
+          <p>
+            <a class="u-link" href={telHref(demo.telefono)}>
+              {formatPhone(demo.telefono)}
+            </a>
+          </p>
+        </div>
+      )
+    }
+    {
+      redes.length > 0 && (
+        <div>
+          <p class="tal-mono">Redes</p>
+          {redes.map((r) => (
+            <p>
+              <a class="u-link" href={r.href} rel="noopener noreferrer">
+                {r.label}
+              </a>
+            </p>
+          ))}
+        </div>
+      )
+    }
+  </div>
+  <p class="tal-footer-mark" aria-hidden="true">{demo.nombre}</p>
+  <FooterNote demo={demo} />
+</footer>
+
 <StickyCta demo={demo} />
+<TodayScript />

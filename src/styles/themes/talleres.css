@@ -1,235 +1,518 @@
-/* Talleres: industrial. Asfalto, acero y amarillo de seguridad. Barlow Condensed + IBM Plex Sans. */
+/*
+ * Talleres: negro, acero, blanco roto y un rojo señal. Archivo (ancho expandido) + IBM Plex Mono.
+ * Estética de ficha técnica: códigos, corchetes, tablas con filetes. Nada grita salvo el rojo.
+ */
 [data-theme='talleres'] {
-  --bg: #0f1216;
-  --surface: #1a1f26;
-  --ink: #eef1f4;
-  --muted: #9aa5b1;
-  --line: rgb(255 255 255 / 0.1);
-  --accent: #facc15;
-  --accent-ink: #111317;
-  --accent-2: #0b0d10;
-  --hero-ink: #ffffff;
-  --radius: 0.5rem;
-  --radius-sm: 0.35rem;
-  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --background: #0e0e0e;
+  --foreground: #ededea;
+  --muted-foreground: #8d8d88;
+  --border: rgb(237 237 234 / 0.14);
+  --primary: #e0301e;
+  --primary-foreground: #ffffff;
+  --accent: #e0301e;
+  --radius: 2px;
+  --font-display: 'Archivo Variable', 'Arial Black', sans-serif;
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
   color-scheme: dark;
+  font-variation-settings: 'wdth' 100;
 }
 
-[data-theme='talleres'] h1,
-[data-theme='talleres'] h2,
-[data-theme='talleres'] h3,
-[data-theme='talleres'] .brand {
+[data-theme='talleres'] .site-header {
+  color: #fff;
+}
+
+[data-theme='talleres'] .wordmark {
   font-weight: 800;
+  font-variation-settings: 'wdth' 125;
   text-transform: uppercase;
-  letter-spacing: 0.005em;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
 }
 
-[data-theme='talleres'] .hero-shade {
-  background:
-    linear-gradient(90deg, rgb(11 13 16 / 0.85) 0%, rgb(11 13 16 / 0.35) 100%),
-    linear-gradient(180deg, rgb(11 13 16 / 0.4) 0%, rgb(11 13 16 / 0) 40%, rgb(11 13 16 / 0.9) 100%);
+[data-theme='talleres'] .menu-trigger,
+[data-theme='talleres'] .nav-link,
+[data-theme='talleres'] .header-call {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
 }
 
-[data-theme='talleres'] .hero-title {
-  font-size: clamp(3.6rem, 17vw, 8rem);
-  line-height: 0.88;
-}
-
-[data-theme='talleres'] .hero-kicker {
-  color: var(--accent);
-}
-
-[data-theme='talleres'] .hero-kicker::before {
-  content: '';
-  width: 2rem;
-  height: 3px;
-  background: var(--accent);
-}
-
-[data-theme='talleres'] .hero-copy {
-  padding-bottom: 4.5rem;
-}
-
-[data-theme='talleres'] .hazard {
-  position: absolute;
-  inset: auto 0 0;
-  height: 14px;
-  background: repeating-linear-gradient(-45deg, var(--accent) 0 18px, #111317 18px 36px);
-  z-index: 1;
+[data-theme='talleres'] .sheet-link {
+  font-weight: 800;
+  font-variation-settings: 'wdth' 125;
+  text-transform: uppercase;
+  font-size: 1.6rem;
 }
 
 [data-theme='talleres'] .btn {
-  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
 }
 
-[data-theme='talleres'] .btn-primary {
-  box-shadow: 0 10px 30px -12px rgb(250 204 21 / 0.7);
+[data-theme='talleres'] .btn-outline {
+  border-color: rgb(255 255 255 / 0.4);
+  color: #fff;
 }
 
-[data-theme='talleres'] .btn-secondary {
-  border-radius: var(--radius-sm);
+.tal-mono {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
 }
 
-[data-theme='talleres'] .topbar-cta,
-[data-theme='talleres'] .social-link,
-[data-theme='talleres'] .sticky-btn {
-  border-radius: var(--radius-sm);
+/* Hero */
+.tal-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: end;
+  min-height: 100svh;
+  color: #fff;
 }
 
-[data-theme='talleres'] .section-title {
-  font-size: clamp(2.8rem, 11vw, 4.6rem);
-  line-height: 0.92;
+.tal-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #000;
 }
 
-[data-theme='talleres'] .eyebrow {
-  display: inline-flex;
-  align-items: center;
+.tal-hero-media .pic {
+  opacity: 0.55;
+  filter: grayscale(0.35) contrast(1.1);
+}
+
+.tal-hero-copy {
+  display: grid;
+  gap: 1.25rem;
+  padding: 7rem var(--gutter) 2rem;
+}
+
+.tal-hero-copy .tal-mono {
+  color: rgb(255 255 255 / 0.75);
+}
+
+.tal-title {
+  font-weight: 800;
+  font-variation-settings: 'wdth' 125;
+  text-transform: uppercase;
+  font-size: clamp(2.9rem, 13.5vw, 9.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+}
+
+.tal-lede {
+  max-width: 34ch;
+  font-size: 1.05rem;
+  color: rgb(255 255 255 / 0.82);
+}
+
+.tal-cta {
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.6rem;
 }
 
-[data-theme='talleres'] .eyebrow::before {
-  content: '';
-  width: 0.65rem;
-  height: 0.65rem;
-  background: var(--accent);
+.tal-cta .btn {
+  flex: 1 1 10rem;
 }
 
-/* Servicios */
-[data-theme='talleres'] .service-card {
-  border-left: 4px solid var(--accent);
-  border-radius: var(--radius-sm);
-}
-
-[data-theme='talleres'] .service-icon {
-  border-radius: var(--radius-sm);
-}
-
-[data-theme='talleres'] .service-name {
-  font-size: 1.55rem;
-  letter-spacing: 0.02em;
-}
-
-/* Franja de teléfono */
-[data-theme='talleres'] .phone-band {
-  background: var(--accent);
-  color: var(--accent-ink);
-  padding-block: 2.6rem;
-}
-
-[data-theme='talleres'] .phone-band-inner {
+.tal-spec {
   display: grid;
-  gap: 0.4rem;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+  background: rgb(14 14 14 / 0.6);
 }
 
-@media (min-width: 48rem) {
-  [data-theme='talleres'] .phone-band-inner {
-    grid-template-columns: 1fr auto;
-    align-items: center;
+.tal-spec > div {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.9rem var(--gutter);
+}
+
+.tal-spec > div + div {
+  border-left: 1px solid rgb(255 255 255 / 0.2);
+  padding-left: 1rem;
+}
+
+.tal-spec > .tal-spec-today {
+  grid-column: 1 / -1;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 1rem;
+  border-left: 0;
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+  padding-left: var(--gutter);
+}
+
+.tal-spec dd {
+  white-space: nowrap;
+}
+
+@media (min-width: 64rem) {
+  .tal-spec {
+    grid-template-columns: 1fr 1fr 2fr;
+  }
+
+  .tal-spec > .tal-spec-today {
+    grid-column: auto;
+    grid-template-columns: 1fr;
+    border-top: 0;
+    border-left: 1px solid rgb(255 255 255 / 0.2);
+    padding-left: 1rem;
   }
 }
 
-[data-theme='talleres'] .phone-band-text {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.5rem;
+.tal-spec dt {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
   text-transform: uppercase;
+  color: rgb(255 255 255 / 0.55);
 }
 
-[data-theme='talleres'] .phone-band-number {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(2.6rem, 13vw, 4.5rem);
-  line-height: 1;
-  text-decoration: none;
+.tal-spec dd {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
   font-variant-numeric: tabular-nums;
 }
 
-[data-theme='talleres'] .phone-band-number .icon {
-  width: 0.7em;
-  height: 0.7em;
+@media (min-width: 64rem) {
+  .tal-hero-copy {
+    grid-template-columns: 7fr 5fr;
+    column-gap: 3rem;
+    align-items: end;
+    padding-bottom: 3rem;
+  }
+
+  .tal-hero-copy .tal-mono,
+  .tal-title {
+    grid-column: 1 / -1;
+  }
+
+  .tal-title {
+    font-size: clamp(5rem, 9.5vw, 10rem);
+  }
+}
+
+/* Secciones */
+.tal-sec {
+  padding: clamp(5rem, 14vw, 8rem) var(--gutter) 0;
+}
+
+.tal-head {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 2.25rem;
+}
+
+.tal-h2 {
+  font-weight: 800;
+  font-variation-settings: 'wdth' 125;
+  text-transform: uppercase;
+  font-size: clamp(2.2rem, 10vw, 5.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 64rem) {
+  .tal-sec {
+    display: grid;
+    grid-template-columns: 4fr 8fr;
+    column-gap: 3rem;
+  }
+
+  .tal-head {
+    align-content: start;
+  }
+
+  .tal-h2 {
+    font-size: clamp(2.5rem, 4.2vw, 4.5rem);
+  }
+}
+
+/* Lista técnica de servicios */
+.tal-list {
+  border-top: 1px solid var(--foreground);
+  counter-reset: s;
+}
+
+.tal-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.75rem 1fr;
+  align-items: baseline;
+  padding: 1.05rem 0;
+  border-bottom: 1px solid var(--border);
+  transition: padding 0.4s var(--ease-out);
+}
+
+.tal-code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted-foreground);
+  transition: color 0.2s;
+}
+
+.tal-row-name {
+  font-weight: 600;
+  font-variation-settings: 'wdth' 112;
+  font-size: clamp(1.2rem, 4.8vw, 1.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.tal-row-desc {
+  grid-column: 2;
+  margin-top: 0.3rem;
+  color: var(--muted-foreground);
+}
+
+@media (hover: hover) {
+  .tal-row:hover {
+    padding-left: 0.5rem;
+  }
+
+  .tal-row:hover .tal-code {
+    color: var(--accent);
+  }
+}
+
+/* Franja de llamada: el único bloque claro */
+.tal-call {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: clamp(5rem, 14vw, 8rem);
+  padding: 3rem var(--gutter);
+  background: var(--foreground);
+  color: var(--background);
+}
+
+.tal-call .tal-mono {
+  color: #5b5b57;
+}
+
+.tal-call-number {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 800;
+  font-variation-settings: 'wdth' 110;
+  font-size: clamp(2rem, 10.5vw, 7rem);
+  line-height: 0.95;
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.2s;
+}
+
+.tal-call-number .icon {
+  width: 0.6em;
+  height: 0.6em;
+  color: var(--accent);
+}
+
+.tal-call-number:hover {
+  color: var(--accent);
+}
+
+.tal-call-text {
+  color: #4a4a47;
+}
+
+/* Fotos */
+.tal-pics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem 0.75rem;
+}
+
+.tal-pic {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+}
+
+.tal-pic-1 {
+  grid-column: 1 / -1;
+}
+
+.tal-pic-1 .tal-pic-frame {
+  aspect-ratio: 16 / 10;
+}
+
+.tal-pic-2 .tal-pic-frame,
+.tal-pic-3 .tal-pic-frame {
+  aspect-ratio: 1;
+}
+
+.tal-pic-3 {
+  margin-top: 3rem;
+}
+
+.tal-pic .pic {
+  filter: grayscale(1) contrast(1.08);
+  transition:
+    filter 0.6s,
+    transform 0.9s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .tal-pic:hover .pic {
+    filter: grayscale(0.2) contrast(1.05);
+  }
 }
 
 /* Horario */
-[data-theme='talleres'] .hours {
-  background: repeating-linear-gradient(0deg, transparent 0 39px, rgb(255 255 255 / 0.03) 39px 40px), var(--bg);
+.tal-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1px solid var(--foreground);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
 }
 
-[data-theme='talleres'] .hours-time {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.35rem;
-  letter-spacing: 0.02em;
+.tal-table th,
+.tal-table td {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+  font-weight: 400;
+  vertical-align: top;
 }
 
-[data-theme='talleres'] .hours-row.is-today {
-  background: rgb(250 204 21 / 0.14);
+.tal-table th {
+  text-align: left;
+  text-transform: uppercase;
+  font-size: 0.78rem;
 }
 
-[data-theme='talleres'] .today-badge {
-  border-radius: 0.2rem;
+.tal-table td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
-/* Galería */
-[data-theme='talleres'] .gallery-button img {
-  filter: grayscale(0.55) contrast(1.05);
-  transition:
-    transform 0.6s var(--ease),
-    filter 0.6s;
+.tal-table td span {
+  display: block;
 }
 
-[data-theme='talleres'] .gallery-button:hover img {
-  filter: none;
+.tal-table .today {
+  display: none;
+  margin-left: 0.5rem;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
 }
 
-[data-theme='talleres'] .location {
-  background: var(--accent-2);
+.tal-table tr.is-today th,
+.tal-table tr.is-today td {
+  color: #fff;
 }
 
-[data-theme='talleres'] .map-frame iframe {
-  filter: grayscale(0.4) contrast(1.05);
+.tal-table tr.is-today th {
+  box-shadow: inset 3px 0 0 var(--accent);
+  padding-left: 0.75rem;
 }
 
-[data-theme='talleres'] .social-link {
-  background: var(--surface);
+.tal-table tr.is-today .today {
+  display: inline-flex;
 }
 
-[data-theme='talleres'] .social-link:hover {
-  color: var(--accent-ink);
+/* Ubicación */
+.tal-loc {
+  display: grid;
+  gap: 1.25rem;
 }
 
-[data-theme='talleres'] .sticky-cta {
-  background: rgb(15 18 22 / 0.92);
+.tal-map {
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--border);
 }
 
-[data-theme='talleres'] .site-footer {
-  background: var(--accent-2);
+.tal-map iframe {
+  height: 100%;
+  filter: grayscale(1) invert(0.92) contrast(0.85);
 }
 
-@media (max-width: 47.99rem) {
-  [data-theme='talleres'] .service-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.7rem;
+.tal-loc-copy {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+}
+
+.tal-loc-copy address {
+  font-style: normal;
+  font-weight: 600;
+  font-variation-settings: 'wdth' 112;
+  font-size: 1.3rem;
+}
+
+.tal-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+/* Pie */
+.tal-footer {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: clamp(5rem, 14vw, 8rem);
+  padding: 3rem var(--gutter) 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.tal-footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem 1.5rem;
+}
+
+.tal-footer-grid > div {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+}
+
+.tal-footer-grid > div:first-child {
+  grid-column: 1 / -1;
+}
+
+.tal-footer-mark {
+  font-weight: 800;
+  font-variation-settings: 'wdth' 125;
+  text-transform: uppercase;
+  font-size: clamp(2.2rem, 12.5vw, 11rem);
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+  color: #262624;
+}
+
+@media (min-width: 64rem) {
+  .tal-footer-grid {
+    grid-template-columns: repeat(4, 1fr);
   }
 
-  [data-theme='talleres'] .service-card {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.8rem;
-    padding: 1rem;
-    min-width: 0;
+  .tal-footer-grid > div:first-child {
+    grid-column: auto;
   }
+}
 
-  [data-theme='talleres'] .service-name {
-    font-size: 1.2rem;
-    overflow-wrap: break-word;
-    hyphens: auto;
-  }
+[data-theme='talleres'] .sticky-btn {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+[data-theme='talleres'] .sticky-secondary {
+  background: #1a1a1a;
 }

@@ -1,188 +1,466 @@
-/* Hostelería: taberna cálida. Crema, terracota y madera oscura. Fraunces + Source Sans 3. */
+/*
+ * Hostelería: papel, tinta y un rojo tomate. Instrument Serif + Inter Tight.
+ * Mucho aire, filetes finos, numeración de secciones y pies de foto «fig.».
+ */
 [data-theme='hosteleria'] {
-  --bg: #f8f2e9;
-  --surface: #efe3d1;
-  --ink: #2a1a12;
-  --muted: #6f5a4a;
-  --line: rgb(42 26 18 / 0.12);
-  --accent: #c2410c;
-  --accent-ink: #fff8f0;
-  --accent-2: #2a1a12;
-  --olive: #66702f;
-  --radius: 1.1rem;
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-body: 'Source Sans 3', system-ui, sans-serif;
+  --background: #f2ebe0;
+  --foreground: #1c1814;
+  --muted-foreground: #6d6359;
+  --border: rgb(28 24 20 / 0.16);
+  --primary: #1c1814;
+  --primary-foreground: #f2ebe0;
+  --accent: #a8321f;
+  --radius: 999px;
+  --font-display: 'Instrument Serif', 'Times New Roman', serif;
+  --font-sans: 'Inter Tight Variable', system-ui, sans-serif;
+  --font-mono: 'Inter Tight Variable', system-ui, sans-serif;
+  font-size: 1rem;
+  letter-spacing: -0.005em;
 }
 
-[data-theme='hosteleria'] .hero-shade {
-  background:
-    linear-gradient(180deg, rgb(24 14 9 / 0.55) 0%, rgb(24 14 9 / 0.05) 30%, rgb(24 14 9 / 0.35) 55%, rgb(24 14 9 / 0.92) 100%);
+[data-theme='hosteleria'] .site-header {
+  color: var(--foreground);
 }
 
-[data-theme='hosteleria'] .hero-title {
-  font-weight: 800;
-  font-variation-settings: 'opsz' 144;
+[data-theme='hosteleria'] .wordmark {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: -0.01em;
 }
 
-[data-theme='hosteleria'] .hero-kicker {
-  padding: 0.35rem 0.8rem;
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--accent-ink);
-  letter-spacing: 0.12em;
+[data-theme='hosteleria'] .menu-trigger {
+  border-color: var(--border);
 }
 
-[data-theme='hosteleria'] .section-title {
-  font-weight: 700;
+[data-theme='hosteleria'] .sheet-link {
+  font-size: 2.4rem;
 }
 
-[data-theme='hosteleria'] .section-title,
-[data-theme='hosteleria'] .service-name {
-  font-variation-settings: 'opsz' 96;
+/* Hero */
+.hos-hero {
+  display: grid;
+  gap: 1.5rem;
+  padding: 5.5rem var(--gutter) 0;
 }
 
-/* Cinta con los servicios */
-[data-theme='hosteleria'] .ribbon {
-  overflow: hidden;
-  background: var(--accent);
-  color: var(--accent-ink);
-  padding-block: 0.95rem;
-  transform: rotate(-1.2deg) scale(1.02);
-  margin-top: -0.9rem;
-  position: relative;
-  z-index: 2;
-  box-shadow: 0 12px 30px -16px rgb(0 0 0 / 0.5);
+.hos-kicker,
+.hos-footer-label,
+.hos-facts dt {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
 }
 
-[data-theme='hosteleria'] .ribbon-track {
+.hos-title {
+  font-family: var(--font-display);
+  font-size: clamp(4.6rem, 24vw, 15.5rem);
+  line-height: 0.82;
+  letter-spacing: -0.035em;
+  margin-left: -0.04em;
+}
+
+.hos-title span,
+.hos-title em {
+  display: inline;
+}
+
+.hos-title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hos-hero-fig {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.hos-hero-frame {
+  aspect-ratio: 4 / 5;
+}
+
+.hos-cap {
   display: flex;
-  width: max-content;
-  gap: 2.2rem;
+  gap: 1rem;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
 }
 
-[data-theme='hosteleria'] .ribbon-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 2.2rem;
+.hos-cap span:first-child {
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 1.35rem;
-  font-weight: 500;
-  white-space: nowrap;
+  font-size: 0.95rem;
+  line-height: 1;
+  color: var(--foreground);
+  flex: none;
 }
 
-[data-theme='hosteleria'] .ribbon-item::after {
-  content: '✦';
-  font-style: normal;
-  font-size: 0.9rem;
-  opacity: 0.7;
+.hos-hero-side {
+  display: grid;
+  gap: 1.75rem;
+  padding-bottom: 1rem;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  [data-theme='hosteleria'] .ribbon-track {
-    animation: ribbon 40s linear infinite;
+.hos-lede {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 6.4vw, 2.3rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  max-width: 28ch;
+}
+
+.hos-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.hos-cta .btn {
+  flex: 1 1 9rem;
+}
+
+.hos-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--border);
+}
+
+.hos-facts > div {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.9rem 0;
+}
+
+.hos-facts > div + div {
+  padding-left: 1rem;
+  border-left: 1px solid var(--border);
+}
+
+.hos-facts dd {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 64rem) {
+  .hos-hero {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.5rem;
+    row-gap: 2rem;
+    padding-top: 7rem;
+  }
+
+  .hos-kicker {
+    grid-column: 1 / -1;
+  }
+
+  .hos-title {
+    grid-column: 1 / -1;
+    font-size: clamp(7rem, 15vw, 15.5rem);
+  }
+
+  .hos-hero-fig {
+    grid-column: 7 / -1;
+    grid-row: 3 / span 2;
+  }
+
+  .hos-hero-side {
+    grid-column: 1 / 6;
+    grid-row: 3;
+    align-self: start;
   }
 }
 
-@keyframes ribbon {
-  to {
-    transform: translateX(-50%);
-  }
+/* Secciones */
+.hos-sec {
+  padding: clamp(5rem, 14vw, 9rem) var(--gutter) 0;
 }
 
-/* Servicios */
-[data-theme='hosteleria'] .service-card {
-  background: #fffaf3;
-  border: 1px solid var(--line);
-  padding: 1.1rem 1.25rem;
+.hos-head {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--foreground);
 }
 
-[data-theme='hosteleria'] .service-icon {
-  border-radius: 999px;
-}
-
-[data-theme='hosteleria'] .service-card:nth-child(3n + 2) .service-icon {
-  background: var(--olive);
-}
-
-[data-theme='hosteleria'] .service-card:nth-child(3n) .service-icon {
-  background: var(--accent-2);
-}
-
-/* Horario como pizarra */
-[data-theme='hosteleria'] .hours {
-  background: var(--accent-2);
-  color: #f8f2e9;
-  --line: rgb(248 242 233 / 0.14);
-  --muted: rgb(248 242 233 / 0.72);
-}
-
-[data-theme='hosteleria'] .hours .eyebrow {
-  color: #f0a072;
-}
-
-[data-theme='hosteleria'] .hours-card {
-  background: rgb(255 255 255 / 0.05);
-  border: 1px solid rgb(255 255 255 / 0.12);
-}
-
-[data-theme='hosteleria'] .hours-time {
+.hos-num {
   font-family: var(--font-display);
-  font-size: 1.15rem;
-}
-
-[data-theme='hosteleria'] .hours-row.is-today {
-  background: rgb(194 65 12 / 0.35);
-}
-
-/* Galería */
-[data-theme='hosteleria'] .gallery-button {
-  border-radius: 0.8rem;
-}
-
-/* Dónde estamos */
-[data-theme='hosteleria'] .location-card {
-  background: #fffaf3;
-  border: 1px solid var(--line);
-}
-
-[data-theme='hosteleria'] .social {
-  padding-top: 0;
-}
-
-[data-theme='hosteleria'] .social-link {
-  background: #fffaf3;
-}
-
-[data-theme='hosteleria'] .site-footer {
-  background: var(--accent-2);
-  color: rgb(248 242 233 / 0.7);
-  border-top: 0;
-}
-
-[data-theme='hosteleria'] .footer-brand {
-  color: #f8f2e9;
-  font-family: var(--font-display);
+  font-style: italic;
   font-size: 1.1rem;
+  color: var(--accent);
 }
 
-@media (max-width: 47.99rem) {
-  [data-theme='hosteleria'] .service-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.7rem;
+.hos-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 11vw, 5.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+
+/* Carta */
+.carta-list {
+  display: grid;
+}
+
+.carta-item {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+  align-items: baseline;
+  padding: 1.05rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.carta-i {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--muted-foreground);
+}
+
+.carta-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 7.5vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  transition:
+    color 0.3s,
+    transform 0.5s var(--ease-out);
+}
+
+.carta-desc {
+  grid-column: 2;
+  margin-top: 0.4rem;
+  color: var(--muted-foreground);
+}
+
+@media (hover: hover) {
+  .carta-item:hover .carta-name {
+    color: var(--accent);
+    transform: translateX(0.4rem);
+  }
+}
+
+@media (min-width: 64rem) {
+  .hos-carta .carta-list {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 4rem;
+    margin-left: calc(100% / 12 * 3);
+  }
+}
+
+/* El sitio */
+.sitio-grid {
+  display: grid;
+  gap: 2.5rem 1rem;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.sitio-fig {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.sitio-fig-1 {
+  grid-column: 1 / -1;
+}
+
+.sitio-fig-1 .sitio-frame {
+  aspect-ratio: 3 / 2;
+}
+
+.sitio-fig-2 {
+  grid-column: 1 / 5;
+}
+
+.sitio-fig-2 .sitio-frame {
+  aspect-ratio: 4 / 5;
+}
+
+.sitio-fig-3 {
+  grid-column: 3 / -1;
+}
+
+.sitio-fig-3 .sitio-frame {
+  aspect-ratio: 1;
+}
+
+@media (min-width: 64rem) {
+  .sitio-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.5rem;
   }
 
-  [data-theme='hosteleria'] .service-card {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.8rem;
-    padding: 1rem;
-    min-width: 0;
+  .sitio-fig-1 {
+    grid-column: 1 / 9;
   }
 
-  [data-theme='hosteleria'] .service-name {
-    font-size: 1.08rem;
-    overflow-wrap: break-word;
-    hyphens: auto;
+  .sitio-fig-2 {
+    grid-column: 9 / -1;
+    margin-top: 12rem;
   }
+
+  .sitio-fig-3 {
+    grid-column: 4 / 8;
+  }
+}
+
+/* Horario */
+.hos-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.hos-table th,
+.hos-table td {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+  font-weight: 400;
+  vertical-align: baseline;
+}
+
+.hos-table th {
+  text-align: left;
+}
+
+.hos-table td {
+  text-align: right;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.hos-table td span {
+  display: block;
+}
+
+.hos-table .today {
+  display: none;
+  margin-left: 0.5rem;
+  vertical-align: 0.15em;
+}
+
+.hos-table tr.is-today th,
+.hos-table tr.is-today td {
+  color: var(--accent);
+}
+
+.hos-table tr.is-today .today {
+  display: inline-flex;
+}
+
+@media (min-width: 64rem) {
+  .hos-table {
+    width: calc(100% / 12 * 7);
+    margin-left: auto;
+  }
+}
+
+/* Dónde */
+.donde-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.donde-addr {
+  display: grid;
+  font-style: normal;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 9vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.donde-town {
+  font-style: italic;
+  color: var(--muted-foreground);
+}
+
+.donde-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+}
+
+.donde-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.donde-map {
+  aspect-ratio: 4 / 3;
+}
+
+.donde-map iframe {
+  height: 100%;
+  filter: grayscale(1) sepia(0.25) contrast(0.95);
+}
+
+@media (min-width: 64rem) {
+  .donde-grid {
+    grid-template-columns: 5fr 7fr;
+    column-gap: 3rem;
+  }
+
+  .donde-map {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* Pie */
+.hos-footer {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: clamp(5rem, 14vw, 9rem);
+  padding: 3rem var(--gutter) 2rem;
+  background: var(--foreground);
+  color: var(--background);
+  --border: rgb(242 235 224 / 0.18);
+  --muted-foreground: rgb(242 235 224 / 0.6);
+}
+
+.hos-footer-mark {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 17vw, 13rem);
+  line-height: 0.85;
+  letter-spacing: -0.035em;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.hos-footer-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem 1.5rem;
+}
+
+.hos-footer-cols > div {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+}
+
+.hos-footer-cols > div:first-child {
+  grid-column: 1 / -1;
+}
+
+.hos-footer-label {
+  margin-bottom: 0.3rem;
+}
+
+@media (min-width: 64rem) {
+  .hos-footer-cols {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .hos-footer-cols > div:first-child {
+    grid-column: auto;
+  }
+}
+
+[data-theme='hosteleria'] .sticky-primary {
+  background: var(--foreground);
 }

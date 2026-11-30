@@ -1,0 +1,21 @@
+---
+// Marca la fila de horario de hoy (hora de Madrid) y rellena los huecos [data-today-hours].
+---
+
+<script>
+  const names = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const short = new Intl.DateTimeFormat('en-GB', { weekday: 'short', timeZone: 'Europe/Madrid' }).format(new Date());
+  const today = names.indexOf(short);
+  let horas = '';
+  document.querySelectorAll<HTMLElement>('[data-days]').forEach((row) => {
+    const days = (row.dataset.days ?? '').split(',').filter(Boolean).map(Number);
+    if (!days.includes(today)) return;
+    row.classList.add('is-today');
+    horas ||= row.dataset.hours ?? '';
+  });
+  document.querySelectorAll<HTMLElement>('[data-today-hours]').forEach((slot) => {
+    if (!horas) return;
+    slot.textContent = horas;
+    slot.closest<HTMLElement>('[data-today-wrap]')?.removeAttribute('hidden');
+  });
+</script>

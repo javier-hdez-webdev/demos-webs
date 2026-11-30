@@ -1,0 +1,10 @@
+---
+interface Props {
+  variant?: 'default' | 'outline';
+  class?: string;
+}
+
+const { variant = 'outline', class: className } = Astro.props;
+---
+
+<span class:list={['badge', `badge-${variant}`, className]} data-slot="badge"><slot /></span>

@@ -1,0 +1,49 @@
+---
+import { Menu } from 'lucide-static';
+import Icon from '../Icon.astro';
+import Sheet from '../ui/Sheet.astro';
+import { formatPhone, telHref, waHref, type Demo, type Seccion } from '../../lib/demo';
+
+interface Props {
+  demo: Demo;
+  secciones: Seccion[];
+  class?: string;
+  menuLabel?: string;
+}
+
+const { demo, secciones, class: className, menuLabel = 'Menú' } = Astro.props;
+const sheetId = 'menu-movil';
+---
+
+<header class:list={['site-header', className]}>
+  <div class="header-inner">
+    <a class="wordmark" href="#inicio">{demo.nombre}</a>
+    <nav class="header-nav" aria-label="Secciones">
+      {secciones.map((s) => <a class="nav-link" href={`#${s.id}`}>{s.label}</a>)}
+    </nav>
+    <div class="header-actions">
+      {demo.telefono && <a class="header-call" href={telHref(demo.telefono)}>{formatPhone(demo.telefono)}</a>}
+      <button type="button" class="menu-trigger" data-sheet-open={sheetId} aria-haspopup="dialog" aria-expanded="false">
+        <span>{menuLabel}</span>
+        <Icon svg={Menu} />
+      </button>
+    </div>
+  </div>
+</header>
+
+<Sheet id={sheetId} title={demo.nombre}>
+  <nav class="sheet-nav" aria-label="Secciones">
+    {
+      secciones.map((s) => (
+        <a class="sheet-link" href={`#${s.id}`}>
+          <span class="sheet-num">{s.num}</span>
+          <span>{s.label}</span>
+        </a>
+      ))
+    }
+  </nav>
+  <div class="sheet-contact">
+    {demo.telefono && <a class="btn btn-default btn-size-lg" href={telHref(demo.telefono)}>Llamar · {formatPhone(demo.telefono)}</a>}
+    {demo.whatsapp && <a class="btn btn-outline btn-size-lg" href={waHref(demo.whatsapp)} rel="noopener noreferrer">Escribir por WhatsApp</a>}
+  </div>
+</Sheet>

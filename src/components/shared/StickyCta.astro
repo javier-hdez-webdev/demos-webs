@@ -1,0 +1,39 @@
+---
+import { telHref, waHref, type Demo } from '../../lib/demo';
+
+interface Props {
+  demo: Demo;
+  callLabel?: string;
+}
+
+const { demo, callLabel = 'Llamar' } = Astro.props;
+---
+
+{
+  (demo.telefono || demo.whatsapp) && (
+    <nav class:list={['sticky-cta', 'is-hidden', demo.telefono && demo.whatsapp && 'has-both']} aria-label="Contacto rápido">
+      {demo.telefono && (
+        <a class="sticky-btn sticky-primary" href={telHref(demo.telefono)}>
+          {callLabel}
+        </a>
+      )}
+      {demo.whatsapp && (
+        <a class="sticky-btn sticky-secondary" href={waHref(demo.whatsapp)} rel="noopener noreferrer">
+          WhatsApp
+        </a>
+      )}
+    </nav>
+  )
+}
+
+<script>
+  const bar = document.querySelector<HTMLElement>('.sticky-cta');
+  const hero = document.querySelector('[data-hero-cta]');
+  if (bar) {
+    if (hero && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => bar.classList.toggle('is-hidden', entry.isIntersecting)).observe(hero);
+    } else {
+      bar.classList.remove('is-hidden');
+    }
+  }
+</script>

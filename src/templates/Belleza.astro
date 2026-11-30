@@ -1,14 +1,39 @@
 ---
-import Footer from '../components/Footer.astro';
-import Gallery from '../components/Gallery.astro';
-import Hero from '../components/Hero.astro';
-import Hours from '../components/Hours.astro';
-import Location from '../components/Location.astro';
-import Services from '../components/Services.astro';
-import SiteHeader from '../components/SiteHeader.astro';
-import Social from '../components/Social.astro';
-import StickyCta from '../components/StickyCta.astro';
-import type { Demo } from '../lib/demo';
+// Belleza: atelier sobrio. Foto primero, Bodoni de alto contraste, índice de servicios y preguntas en acordeón.
+// Referencias: SHHH (Hypersand Studio), Studio One Salon (iSea).
+import '@fontsource-variable/bodoni-moda/opsz.css';
+import '@fontsource-variable/bodoni-moda/opsz-italic.css';
+import '@fontsource-variable/hanken-grotesk/wght.css';
+import { ArrowUpRight } from 'lucide-static';
+import Icon from '../components/Icon.astro';
+import Button from '../components/ui/Button.astro';
+import Accordion from '../components/ui/Accordion.astro';
+import AccordionItem from '../components/ui/AccordionItem.astro';
+import Separator from '../components/ui/Separator.astro';
+import Header from '../components/shared/Header.astro';
+import Picture from '../components/shared/Picture.astro';
+import MapFrame from '../components/shared/MapFrame.astro';
+import TodayScript from '../components/shared/TodayScript.astro';
+import FooterNote from '../components/shared/FooterNote.astro';
+import StickyCta from '../components/shared/StickyCta.astro';
+import {
+  formatPhone,
+  galleryImages,
+  hasItems,
+  hasMap,
+  heroImage,
+  horasSlots,
+  lugar,
+  mapsDirections,
+  normalizeServicios,
+  numerar,
+  parseDias,
+  redesLinks,
+  telHref,
+  tituloPartes,
+  waHref,
+  type Demo,
+} from '../lib/demo';
 import '../styles/themes/belleza.css';
 
 interface Props {
@@ -16,28 +41,209 @@ interface Props {
 }
 
 const { demo } = Astro.props;
-const lede = demo.descripcion ?? `Un rato para ti, sin prisas. Pide tu cita y déjate cuidar en ${demo.municipio}.`;
+const hero = heroImage(demo);
+const fotos = galleryImages(demo).slice(0, 3);
+const servicios = normalizeServicios(demo.servicios);
+const redes = redesLinks(demo);
+const directions = mapsDirections(demo);
+const lede = demo.descripcion ?? 'Un rato para ti, sin prisas. Cuéntanos qué te apetece y lo vemos con calma.';
 const canBook = Boolean(demo.telefono || demo.whatsapp);
+const via = [demo.telefono && `llámanos al ${formatPhone(demo.telefono)}`, demo.whatsapp && 'escríbenos por WhatsApp']
+  .filter(Boolean)
+  .join(' o ');
+const s = numerar([
+  { id: 'servicios', label: 'Servicios', show: servicios.length > 0 },
+  { id: 'estudio', label: 'El salón', show: fotos.length > 0 },
+  { id: 'cita', label: 'Cita', show: canBook || hasItems(demo.horario) || Boolean(demo.direccion) },
+  { id: 'visitanos', label: 'Visítanos', show: hasMap(demo) },
+]);
 ---
 
-<SiteHeader demo={demo} />
-<Hero demo={demo} kicker={`Belleza · ${demo.municipio}`} lede={lede} callLabel="Pedir cita" waLabel="Cita por WhatsApp" />
+<Header demo={demo} secciones={s.list} />
 
-<main>
-  <section class="intro-quote" aria-label="Presentación">
-    <div class="wrap" data-reveal>
-      <p class="quote">
-        Tu estilo, <em>tu momento</em>.
-      </p>
-      {canBook && <p class="quote-sub">Escríbenos o llámanos y buscamos el hueco que mejor te venga.</p>}
+<main id="inicio">
+  <section class="bel-hero">
+    {
+      hero && (
+        <div class="bel-hero-media" data-reveal>
+          <Picture imagen={hero} ratio={3 / 4} focus={{ x: 0.5, y: 0.4 }} sizes="(min-width: 64rem) 55vw, 100vw" eager fallbackAlt={demo.nombre} />
+        </div>
+      )
+    }
+    <div class="bel-hero-copy">
+      <p class="bel-label">Salón · {demo.municipio}</p>
+      <h1 class="bel-title">
+        {tituloPartes(demo.nombre).map((p) => (p.soft ? <em>{p.text} </em> : <span>{p.text} </span>))}
+      </h1>
+      <div class="bel-hero-foot">
+        <p class="bel-lede">{lede}</p>
+        {
+          canBook && (
+            <div class="bel-cta" data-hero-cta>
+              {demo.telefono && <Button href={telHref(demo.telefono)} size="lg">Pedir cita</Button>}
+              {demo.whatsapp && (
+                <Button href={waHref(demo.whatsapp)} variant="link" external>
+                  o escríbenos por WhatsApp
+                </Button>
+              )}
+            </div>
+          )
+        }
+      </div>
     </div>
   </section>
-  <Services demo={demo} eyebrow="Servicios" title="Lo que hacemos por ti" />
-  <Gallery demo={demo} eyebrow="Inspiración" title="Nuestro rincón" />
-  <Hours demo={demo} eyebrow="Horario" title="Cuándo puedes venir" />
-  <Location demo={demo} eyebrow="Visítanos" title="Dónde estamos" />
-  <Social demo={demo} eyebrow="Redes" title="Más trabajos, en redes" />
+
+  {
+    s.servicios && (
+      <section class="bel-sec bel-servicios" id="servicios">
+        <header class="bel-head">
+          <span class="bel-num">({s.servicios.num})</span>
+          <h2 class="bel-h2">Servicios</h2>
+        </header>
+        <ol class="bel-index">
+          {servicios.map((item, i) => (
+            <li class="bel-index-item">
+              <span class="bel-index-n">{String(i + 1).padStart(2, '0')}</span>
+              <span class="bel-index-name">{item.nombre}</span>
+              {item.descripcion && <span class="bel-index-desc">{item.descripcion}</span>}
+            </li>
+          ))}
+        </ol>
+      </section>
+    )
+  }
+
+  {
+    s.estudio && (
+      <section class="bel-sec bel-estudio" id="estudio">
+        <header class="bel-head">
+          <span class="bel-num">({s.estudio.num})</span>
+          <h2 class="bel-h2">El salón</h2>
+        </header>
+        <div class:list={['bel-pics', `bel-pics-${fotos.length}`]}>
+          {fotos.map((foto, i) => (
+            <figure class:list={['bel-pic', `bel-pic-${i + 1}`]}>
+              <div class="bel-pic-frame zoom" data-reveal>
+                <Picture imagen={foto} ratio={i === 0 ? 4 / 5 : i === 1 ? 1 : 3 / 4} sizes="(min-width: 64rem) 40vw, 80vw" fallbackAlt={`Foto de ${foto.autor}`} />
+              </div>
+              {foto.alt && <figcaption>{foto.alt}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    s.cita && (
+      <section class="bel-sec bel-cita" id="cita">
+        <header class="bel-head">
+          <span class="bel-num">({s.cita.num})</span>
+          <h2 class="bel-h2">Cita</h2>
+        </header>
+        <div class="bel-cita-grid">
+          <p class="bel-cita-intro">Lo que más nos preguntáis, en corto.</p>
+          <Accordion class="bel-accordion">
+            {canBook && (
+              <AccordionItem name="faq" open>
+                <span slot="trigger">¿Cómo pido cita?</span>
+                <p>
+                  Muy fácil: {via}. Te buscamos el hueco que mejor te venga.
+                </p>
+              </AccordionItem>
+            )}
+            {hasItems(demo.horario) && (
+              <AccordionItem name="faq">
+                <span slot="trigger">¿Qué horario tenéis?</span>
+                <dl class="bel-hours">
+                  {demo.horario!.map((h) => (
+                    <div class="bel-hours-row" data-days={parseDias(h.dia).join(',')} data-hours={h.horas}>
+                      <dt>
+                        {h.dia} <span class="bel-today">hoy</span>
+                      </dt>
+                      <dd>
+                        {horasSlots(h.horas).map((t) => (
+                          <span>{t}</span>
+                        ))}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </AccordionItem>
+            )}
+            {demo.direccion && (
+              <AccordionItem name="faq">
+                <span slot="trigger">¿Dónde estáis?</span>
+                <p>
+                  En {lugar(demo)}.{' '}
+                  {directions && (
+                    <a class="u-link bel-inline" href={directions} rel="noopener noreferrer">
+                      Ver cómo llegar
+                    </a>
+                  )}
+                </p>
+              </AccordionItem>
+            )}
+          </Accordion>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    s.visitanos && (
+      <section class="bel-sec bel-visit" id="visitanos">
+        <header class="bel-head">
+          <span class="bel-num">({s.visitanos.num})</span>
+          <h2 class="bel-h2">Visítanos</h2>
+        </header>
+        <div class="bel-visit-grid">
+          <MapFrame demo={demo} class="bel-map" />
+          <div class="bel-visit-copy">
+            <address>
+              {demo.direccion && <span>{demo.direccion}</span>}
+              <span>{demo.municipio}</span>
+            </address>
+            {directions && (
+              <a class="u-link bel-arrow" href={directions} rel="noopener noreferrer">
+                Cómo llegar <Icon svg={ArrowUpRight} />
+              </a>
+            )}
+          </div>
+        </div>
+      </section>
+    )
+  }
 </main>
 
-<Footer demo={demo} />
-<StickyCta demo={demo} />
+<footer class="site-footer bel-footer">
+  <div class="bel-footer-top">
+    <p class="bel-footer-mark">{demo.nombre}</p>
+    {canBook && demo.telefono && (
+      <a class="bel-footer-call u-link" href={telHref(demo.telefono)}>
+        {formatPhone(demo.telefono)}
+      </a>
+    )}
+  </div>
+  <Separator />
+  <div class="bel-footer-row">
+    <p>{lugar(demo)}</p>
+    {
+      redes.length > 0 && (
+        <ul class="bel-footer-social">
+          {redes.map((r) => (
+            <li>
+              <a class="u-link" href={r.href} rel="noopener noreferrer">
+                {r.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+  <FooterNote demo={demo} />
+</footer>
+
+<StickyCta demo={demo} callLabel="Pedir cita" />
+<TodayScript />

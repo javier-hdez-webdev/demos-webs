@@ -25,3 +25,14 @@ El sitio se publica desde la rama `gh-pages`, no con GitHub Actions. En el repos
 3. `npm run publish:pages`
 
 El script construye el sitio, copia `dist/` a la rama `gh-pages` (con un `.nojekyll` para que Pages sirva las carpetas que empiezan por `_`) y hace push. El remoto se queda en `https://github.com/javier-hdez-webdev/demos-webs.git`, sin credenciales. `gh-pages` es solo de despliegue; no hagas force-push a `main`.
+
+## Diseño
+
+Cada sector tiene su propia plantilla en `src/templates/`, con estilos en `src/styles/themes/` y fuentes autoalojadas con @fontsource:
+
+- Hostelería: Instrument Serif + Inter Tight. Una carta tipo menú impreso, sin precios inventados.
+- Belleza: Bodoni Moda + Hanken Grotesk. Un índice de servicios y preguntas en acordeón.
+- Talleres: Archivo (ancho expandido) + IBM Plex Mono. Estética de ficha técnica.
+- Salud: Newsreader + Geist. Los tratamientos van en acordeón.
+
+Las primitivas de `src/components/ui/` (Button, Badge, Separator, Accordion, Sheet) siguen la API y los tokens de shadcn/ui, pero son HTML estático: no hay React y el JS es mínimo.

@@ -41,10 +41,10 @@
   "lon": -0.9862,
   "imagenes": [
     {
-      "url": "https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=1600&q=80",
-      "autor": "Baylee Gramling",
-      "enlace": "https://unsplash.com/@bayleejadegramling",
-      "alt": "Peinado con rizador"
+      "url": "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Element5 Digital",
+      "enlace": "https://unsplash.com/@element5digital",
+      "alt": "Melena larga frente a una pared rosa"
     }
   ],
   "galeria": [
@@ -52,31 +52,19 @@
       "url": "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1600&q=80",
       "autor": "Guilherme Petri",
       "enlace": "https://unsplash.com/@guipetri",
-      "alt": "Sillones de peluquería frente a un gran espejo"
+      "alt": "Los tocadores del salón"
     },
     {
-      "url": "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1600&q=80",
-      "autor": "Adam Winger",
-      "enlace": "https://unsplash.com/@awcreativeut",
-      "alt": "Secado del pelo con secador"
-    },
-    {
-      "url": "https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?auto=format&fit=crop&w=1600&q=80",
-      "autor": "Lindsay Cash",
-      "enlace": "https://unsplash.com/@lindsayrc81",
-      "alt": "Corte de pelo en el salón"
-    },
-    {
-      "url": "https://images.unsplash.com/photo-1612887390768-fb02affea7a6?auto=format&fit=crop&w=1600&q=80",
-      "autor": "Jodene Isakowitz",
-      "enlace": "https://unsplash.com/@jojobean24",
-      "alt": "Manicura en tono rosa"
+      "url": "https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Baylee Gramling",
+      "enlace": "https://unsplash.com/@bayleejadegramling",
+      "alt": "Ondas con tenacilla"
     },
     {
       "url": "https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=1600&q=80",
       "autor": "Greg Trowman",
       "enlace": "https://unsplash.com/@gregtrow",
-      "alt": "Puestos del salón con espejos redondos"
+      "alt": "Espejos redondos y sillones negros"
     }
   ]
 }

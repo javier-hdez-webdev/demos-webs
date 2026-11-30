@@ -1,16 +1,38 @@
 ---
-import Footer from '../components/Footer.astro';
-import Gallery from '../components/Gallery.astro';
-import Hero from '../components/Hero.astro';
-import Hours from '../components/Hours.astro';
+// Salud: consulta tranquila. Blanco cálido, verde bosque, Newsreader ligera + Geist.
+// Referencias: Physiokatsarou (Manos Kantilas), Physio Peristeri (20A DSGN).
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
+import '@fontsource-variable/geist/wght.css';
+import { ArrowUpRight } from 'lucide-static';
 import Icon from '../components/Icon.astro';
-import Location from '../components/Location.astro';
-import Services from '../components/Services.astro';
-import SiteHeader from '../components/SiteHeader.astro';
-import Social from '../components/Social.astro';
-import StickyCta from '../components/StickyCta.astro';
-import type { Demo } from '../lib/demo';
-import { ui } from '../lib/icons';
+import Button from '../components/ui/Button.astro';
+import Badge from '../components/ui/Badge.astro';
+import Accordion from '../components/ui/Accordion.astro';
+import AccordionItem from '../components/ui/AccordionItem.astro';
+import Header from '../components/shared/Header.astro';
+import Picture from '../components/shared/Picture.astro';
+import MapFrame from '../components/shared/MapFrame.astro';
+import TodayScript from '../components/shared/TodayScript.astro';
+import FooterNote from '../components/shared/FooterNote.astro';
+import StickyCta from '../components/shared/StickyCta.astro';
+import {
+  formatPhone,
+  galleryImages,
+  hasItems,
+  hasMap,
+  heroImage,
+  horasSlots,
+  lugar,
+  mapsDirections,
+  normalizeServicios,
+  numerar,
+  parseDias,
+  redesLinks,
+  telHref,
+  waHref,
+  type Demo,
+} from '../lib/demo';
 import '../styles/themes/salud.css';
 
 interface Props {
@@ -18,48 +40,238 @@ interface Props {
 }
 
 const { demo } = Astro.props;
-const lede = demo.descripcion ?? `Te escuchamos y te atendemos con calma, cerca de ti en ${demo.municipio}.`;
+const hero = heroImage(demo);
+const fotos = galleryImages(demo).slice(0, 2);
+const servicios = normalizeServicios(demo.servicios);
+const conDescripcion = servicios.some((x) => x.descripcion);
+const redes = redesLinks(demo);
+const directions = mapsDirections(demo);
+const lede = demo.descripcion ?? `Te escuchamos y te atendemos con calma, en ${demo.municipio}.`;
 const canBook = Boolean(demo.telefono || demo.whatsapp);
-const via = [demo.telefono && 'por teléfono', demo.whatsapp && 'por WhatsApp'].filter(Boolean).join(' o ');
-const pasos = [
-  { icon: demo.telefono ? ui.phone : ui.whatsapp, title: 'Contacta', text: `Escríbenos o llámanos ${via}.` },
-  { icon: ui.calendar, title: 'Elige el día', text: 'Buscamos juntos la hora que mejor te encaje.' },
-  { icon: ui.pin, title: 'Te esperamos', text: `Ven a vernos en ${demo.municipio}.` },
-];
+const s = numerar([
+  { id: 'tratamientos', label: 'Tratamientos', show: servicios.length > 0 },
+  { id: 'consulta', label: 'La consulta', show: fotos.length > 0 },
+  { id: 'cita', label: 'Pedir cita', show: canBook || hasItems(demo.horario) },
+  { id: 'donde', label: 'Dónde', show: hasMap(demo) },
+]);
 ---
 
-<SiteHeader demo={demo} />
-<Hero demo={demo} kicker={`Clínica · ${demo.municipio}`} lede={lede} callLabel="Pedir cita" waLabel="Escríbenos" />
+<Header demo={demo} secciones={s.list} />
 
-<main>
-  <Services demo={demo} eyebrow="Tratamientos" title="Cómo podemos ayudarte" />
-  {
-    canBook && (
-      <section class="section steps" aria-labelledby="pasos-title">
-        <div class="wrap">
-          <div class="section-head" data-reveal>
-            <p class="eyebrow">Pedir cita</p>
-            <h2 id="pasos-title" class="section-title">Así de fácil</h2>
+<main id="inicio">
+  <section class="sal-hero">
+    <div class="sal-hero-copy">
+      <Badge class="sal-badge">Clínica en {demo.municipio}</Badge>
+      <h1 class="sal-title">{demo.nombre}</h1>
+      <p class="sal-lede">{lede}</p>
+      {
+        canBook && (
+          <div class="sal-cta" data-hero-cta>
+            {demo.telefono && <Button href={telHref(demo.telefono)} size="lg">Pedir cita</Button>}
+            {demo.whatsapp && (
+              <Button href={waHref(demo.whatsapp)} variant="outline" size="lg" external>
+                Escríbenos
+              </Button>
+            )}
           </div>
-          <ol class="steps-list">
-            {pasos.map((paso, index) => (
-              <li class="step" data-reveal style={`--i:${index}`}>
-                <span class="step-num">{index + 1}</span>
-                <Icon svg={paso.icon} class="step-icon" />
-                <h3>{paso.title}</h3>
-                <p>{paso.text}</p>
+        )
+      }
+      <dl class="sal-facts">
+        {
+          hasItems(demo.horario) && (
+            <div data-today-wrap hidden>
+              <dt>Hoy</dt>
+              <dd data-today-hours />
+            </div>
+          )
+        }
+        {
+          demo.telefono && (
+            <div>
+              <dt>Teléfono</dt>
+              <dd>{formatPhone(demo.telefono)}</dd>
+            </div>
+          )
+        }
+        {
+          demo.direccion && (
+            <div>
+              <dt>Dirección</dt>
+              <dd>{demo.direccion}</dd>
+            </div>
+          )
+        }
+      </dl>
+    </div>
+    {
+      hero && (
+        <div class="sal-hero-media" data-reveal>
+          <Picture imagen={hero} ratio={4 / 5} focus={{ x: 0.45, y: 0.4 }} sizes="(min-width: 64rem) 45vw, 100vw" eager fallbackAlt={demo.nombre} />
+        </div>
+      )
+    }
+  </section>
+
+  {
+    s.tratamientos && (
+      <section class="sal-sec sal-trat" id="tratamientos">
+        <header class="sal-head">
+          <p class="sal-num">{s.tratamientos.num}</p>
+          <h2 class="sal-h2">
+            Cómo te <em>ayudamos</em>
+          </h2>
+        </header>
+        {conDescripcion ? (
+          <Accordion class="sal-accordion">
+            {servicios.map((item, i) => (
+              <AccordionItem name="tratamientos" open={i === 0}>
+                <span slot="trigger" class="sal-trigger">
+                  <span class="sal-trigger-n">{String(i + 1).padStart(2, '0')}</span>
+                  <span>{item.nombre}</span>
+                </span>
+                {item.descripcion && <p>{item.descripcion}</p>}
+              </AccordionItem>
+            ))}
+          </Accordion>
+        ) : (
+          <ol class="sal-list">
+            {servicios.map((item, i) => (
+              <li>
+                <span class="sal-trigger-n">{String(i + 1).padStart(2, '0')}</span>
+                <span>{item.nombre}</span>
               </li>
             ))}
           </ol>
+        )}
+      </section>
+    )
+  }
+
+  {
+    s.consulta && (
+      <section class="sal-sec sal-consulta" id="consulta">
+        <header class="sal-head">
+          <p class="sal-num">{s.consulta.num}</p>
+          <h2 class="sal-h2">
+            La <em>consulta</em>
+          </h2>
+        </header>
+        <div class="sal-pics">
+          {fotos.map((foto, i) => (
+            <figure class:list={['sal-pic', `sal-pic-${i + 1}`]}>
+              <div class="sal-pic-frame zoom" data-reveal>
+                <Picture imagen={foto} ratio={i === 0 ? 3 / 2 : 4 / 5} sizes="(min-width: 64rem) 50vw, 100vw" fallbackAlt={`Foto de ${foto.autor}`} />
+              </div>
+              {foto.alt && <figcaption>{foto.alt}</figcaption>}
+            </figure>
+          ))}
         </div>
       </section>
     )
   }
-  <Hours demo={demo} eyebrow="Horario" title="Horario de consulta" />
-  <Gallery demo={demo} eyebrow="La clínica" title="Un espacio para ti" />
-  <Location demo={demo} eyebrow="Ubicación" title="Dónde estamos" />
-  <Social demo={demo} eyebrow="Redes" title="Síguenos" />
+
+  {
+    s.cita && (
+      <section class="sal-sec sal-cita" id="cita">
+        <div class="sal-cita-card">
+          <header class="sal-head">
+            <p class="sal-num">{s.cita.num}</p>
+            <h2 class="sal-h2">
+              Pide tu <em>cita</em>
+            </h2>
+          </header>
+          <div class="sal-cita-grid">
+            {canBook && (
+              <div class="sal-cita-contact">
+                {demo.telefono && (
+                  <a class="sal-phone" href={telHref(demo.telefono)}>
+                    {formatPhone(demo.telefono)}
+                  </a>
+                )}
+                <p class="sal-cita-text">Llámanos o escríbenos y buscamos juntos el día y la hora.</p>
+                {demo.whatsapp && (
+                  <a class="u-link sal-arrow" href={waHref(demo.whatsapp)} rel="noopener noreferrer">
+                    Escribir por WhatsApp <Icon svg={ArrowUpRight} />
+                  </a>
+                )}
+              </div>
+            )}
+            {hasItems(demo.horario) && (
+              <dl class="sal-hours">
+                {demo.horario!.map((h) => (
+                  <div class="sal-hours-row" data-days={parseDias(h.dia).join(',')} data-hours={h.horas}>
+                    <dt>
+                      {h.dia}
+                      <Badge variant="default" class="today">hoy</Badge>
+                    </dt>
+                    <dd>
+                      {horasSlots(h.horas).map((t) => (
+                        <span>{t}</span>
+                      ))}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    s.donde && (
+      <section class="sal-sec sal-donde" id="donde">
+        <header class="sal-head">
+          <p class="sal-num">{s.donde.num}</p>
+          <h2 class="sal-h2">
+            Dónde <em>estamos</em>
+          </h2>
+        </header>
+        <div class="sal-loc">
+          <div class="sal-loc-copy">
+            <address>
+              {demo.direccion && <span>{demo.direccion}</span>}
+              <span>{demo.municipio}</span>
+            </address>
+            {directions && (
+              <a class="u-link sal-arrow" href={directions} rel="noopener noreferrer">
+                Cómo llegar <Icon svg={ArrowUpRight} />
+              </a>
+            )}
+          </div>
+          <MapFrame demo={demo} class="sal-map" />
+        </div>
+      </section>
+    )
+  }
 </main>
 
-<Footer demo={demo} />
-<StickyCta demo={demo} />
+<footer class="site-footer sal-footer">
+  <div class="sal-footer-grid">
+    <p class="sal-footer-mark">{demo.nombre}</p>
+    <div>
+      <p class="sal-footer-label">Contacto</p>
+      {demo.telefono && <p><a class="u-link" href={telHref(demo.telefono)}>{formatPhone(demo.telefono)}</a></p>}
+      <p>{lugar(demo)}</p>
+    </div>
+    {
+      redes.length > 0 && (
+        <div>
+          <p class="sal-footer-label">Redes</p>
+          {redes.map((r) => (
+            <p>
+              <a class="u-link" href={r.href} rel="noopener noreferrer">
+                {r.label}
+              </a>
+            </p>
+          ))}
+        </div>
+      )
+    }
+  </div>
+  <FooterNote demo={demo} />
+</footer>
+
+<StickyCta demo={demo} callLabel="Pedir cita" />
+<TodayScript />

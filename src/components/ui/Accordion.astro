@@ -1,0 +1,10 @@
+---
+// Accordion de shadcn/ui hecho con <details name>: sin JS, accesible y con un solo panel abierto.
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={['accordion', className]} data-slot="accordion"><slot /></div>

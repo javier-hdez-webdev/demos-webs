@@ -1,0 +1,48 @@
+---
+// Sheet de shadcn/ui (panel lateral) con <dialog>. Lo abre cualquier botón con data-sheet-open.
+import { X } from 'lucide-static';
+import Icon from '../Icon.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  side?: 'right' | 'top';
+}
+
+const { id, title, side = 'right' } = Astro.props;
+---
+
+<dialog id={id} class:list={['sheet', `sheet-${side}`]} aria-labelledby={`${id}-title`} data-slot="sheet">
+  <div class="sheet-inner">
+    <div class="sheet-header">
+      <p id={`${id}-title`} class="sheet-title">{title}</p>
+      <button type="button" class="sheet-close" data-sheet-close aria-label="Cerrar menú">
+        <Icon svg={X} />
+      </button>
+    </div>
+    <slot />
+  </div>
+</dialog>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-sheet-open]').forEach((button) => {
+    const sheet = document.getElementById(button.dataset.sheetOpen ?? '') as HTMLDialogElement | null;
+    if (!sheet || typeof sheet.showModal !== 'function') return;
+    const close = () => {
+      sheet.classList.add('is-closing');
+      window.setTimeout(() => {
+        sheet.classList.remove('is-closing');
+        sheet.close();
+      }, 220);
+    };
+    button.addEventListener('click', () => {
+      sheet.showModal();
+      button.setAttribute('aria-expanded', 'true');
+    });
+    sheet.addEventListener('close', () => button.setAttribute('aria-expanded', 'false'));
+    sheet.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement;
+      if (target === sheet || target.closest('[data-sheet-close]') || target.closest('a')) close();
+    });
+  });
+</script>

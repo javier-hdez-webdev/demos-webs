@@ -1,0 +1,19 @@
+---
+import { ChevronDown } from 'lucide-static';
+import Icon from '../Icon.astro';
+
+interface Props {
+  name: string;
+  open?: boolean;
+}
+
+const { name, open = false } = Astro.props;
+---
+
+<details class="accordion-item" name={name} open={open} data-slot="accordion-item">
+  <summary class="accordion-trigger" data-slot="accordion-trigger">
+    <span class="accordion-title"><slot name="trigger" /></span>
+    <Icon svg={ChevronDown} class="accordion-chevron" />
+  </summary>
+  <div class="accordion-content" data-slot="accordion-content"><slot /></div>
+</details>

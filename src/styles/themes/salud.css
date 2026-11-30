@@ -1,179 +1,428 @@
-/* Salud: clínica clara. Blanco, menta y verde azulado. Plus Jakarta Sans + Nunito Sans. */
+/*
+ * Salud: blanco cálido, tinta verde y un verde bosque. Newsreader ligera + Geist.
+ * Calma: radios suaves solo en fotos y botones, filetes finos, cursivas para el énfasis.
+ */
 [data-theme='salud'] {
-  --bg: #ffffff;
-  --surface: #f0f7f6;
-  --ink: #0d2b36;
-  --muted: #55707a;
-  --line: rgb(13 43 54 / 0.1);
-  --accent: #0e8577;
-  --accent-ink: #ffffff;
-  --accent-2: #0d2b36;
-  --mint: #dff2ee;
-  --radius: 1.5rem;
-  --radius-sm: 0.9rem;
-  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
-  --font-body: 'Nunito Sans', system-ui, sans-serif;
-  --shadow: 0 1px 2px rgb(13 43 54 / 0.05), 0 18px 40px -20px rgb(13 43 54 / 0.28);
+  --background: #f6f5f1;
+  --foreground: #15201c;
+  --muted-foreground: #5f6a65;
+  --border: rgb(21 32 28 / 0.13);
+  --primary: #2c5a4b;
+  --primary-foreground: #ffffff;
+  --accent: #2c5a4b;
+  --surface: #e8eae3;
+  --radius: 999px;
+  --font-display: 'Newsreader Variable', Georgia, serif;
+  --font-sans: 'Geist Variable', system-ui, sans-serif;
+  --font-mono: 'Geist Variable', system-ui, sans-serif;
 }
 
-[data-theme='salud'] h1,
-[data-theme='salud'] h2 {
-  font-weight: 800;
+[data-theme='salud'] .wordmark {
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+}
+
+[data-theme='salud'] .menu-trigger {
+  border-color: var(--border);
+  border-radius: 999px;
+}
+
+[data-theme='salud'] .sheet-close {
+  border-radius: 999px;
+}
+
+[data-theme='salud'] .sheet-link {
+  font-weight: 300;
+  font-size: 2.1rem;
+}
+
+/* Hero */
+.sal-hero {
+  display: grid;
+  gap: 2.5rem;
+  padding: 5.5rem var(--gutter) 0;
+}
+
+.sal-hero-copy {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+}
+
+.sal-badge {
+  font-size: 0.75rem;
+  padding: 0.3rem 0.75rem;
+  background: var(--surface);
+  border-color: transparent;
+}
+
+.sal-title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-variation-settings: 'opsz' 72;
+  font-size: clamp(3.4rem, 15vw, 7.5rem);
+  line-height: 0.92;
   letter-spacing: -0.035em;
 }
 
-[data-theme='salud'] h3,
-[data-theme='salud'] .brand {
-  font-weight: 700;
+.sal-lede {
+  max-width: 34ch;
+  font-size: 1.12rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
 }
 
-[data-theme='salud'] .hero {
-  border-radius: 0 0 2rem 2rem;
-  max-height: 52rem;
+.sal-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  width: 100%;
 }
 
-[data-theme='salud'] .hero-shade {
-  background:
-    linear-gradient(200deg, rgb(13 43 54 / 0.15) 0%, rgb(13 43 54 / 0.5) 45%, rgb(9 52 58 / 0.92) 100%);
+.sal-cta .btn {
+  flex: 1 1 9rem;
 }
 
-[data-theme='salud'] .hero-title {
-  font-size: clamp(2.8rem, 12vw, 5.8rem);
+.sal-facts {
+  display: grid;
+  width: 100%;
+  border-top: 1px solid var(--border);
 }
 
-[data-theme='salud'] .hero-kicker {
-  padding: 0.4rem 0.85rem;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.16);
-  border: 1px solid rgb(255 255 255 / 0.3);
-  backdrop-filter: blur(8px);
-  letter-spacing: 0.1em;
+.sal-facts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.92rem;
 }
 
-[data-theme='salud'] .hero-kicker::before {
-  content: '';
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 999px;
-  background: #6ee7d3;
-  box-shadow: 0 0 0 4px rgb(110 231 211 / 0.25);
+.sal-facts dt {
+  color: var(--muted-foreground);
 }
 
-[data-theme='salud'] .btn-primary {
-  background: #fff;
-  color: var(--accent-2);
-  box-shadow: 0 12px 30px -14px rgb(0 0 0 / 0.5);
+.sal-facts dd {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
-[data-theme='salud'] .location .btn-primary {
-  background: var(--accent);
-  color: #fff;
+.sal-hero-media {
+  aspect-ratio: 4 / 5;
+  border-radius: 1.25rem;
+  overflow: hidden;
 }
 
-[data-theme='salud'] .eyebrow {
-  display: inline-block;
-  padding: 0.3rem 0.75rem;
-  border-radius: 999px;
-  background: var(--mint);
-  letter-spacing: 0.1em;
+@media (min-width: 64rem) {
+  .sal-hero {
+    grid-template-columns: 6fr 5fr;
+    column-gap: 5rem;
+    align-items: end;
+    padding-top: 7rem;
+  }
+
+  .sal-hero-media {
+    aspect-ratio: 4 / 5;
+    max-height: calc(100svh - 9rem);
+    width: 100%;
+  }
 }
 
-/* Servicios */
-[data-theme='salud'] .service-card {
-  flex-direction: column;
-  align-items: flex-start;
-  background: #fff;
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow);
-  padding: 1.5rem;
+/* Secciones */
+.sal-sec {
+  padding: clamp(5rem, 14vw, 8.5rem) var(--gutter) 0;
 }
 
-[data-theme='salud'] .service-icon {
-  border-radius: 999px;
-  background: var(--mint);
+.sal-head {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 2.25rem;
+}
+
+.sal-num {
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
   color: var(--accent);
 }
 
-/* Pasos para pedir cita */
-[data-theme='salud'] .steps {
-  background: var(--surface);
-}
-
-[data-theme='salud'] .steps-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: 1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-[data-theme='salud'] .step {
-  position: relative;
-  padding: 1.5rem;
-  border-radius: var(--radius);
-  background: #fff;
-  box-shadow: var(--shadow);
-}
-
-[data-theme='salud'] .step-num {
-  position: absolute;
-  top: 1.1rem;
-  right: 1.3rem;
+.sal-h2 {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 2.6rem;
-  line-height: 1;
-  color: var(--mint);
+  font-weight: 300;
+  font-variation-settings: 'opsz' 60;
+  font-size: clamp(2.6rem, 11vw, 5rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
 }
 
-[data-theme='salud'] .step-icon {
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0.65rem;
-  border-radius: 999px;
-  background: var(--accent);
+.sal-h2 em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+@media (min-width: 64rem) {
+  .sal-trat,
+  .sal-donde {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    column-gap: 4rem;
+  }
+
+  .sal-head {
+    align-content: start;
+  }
+}
+
+/* Tratamientos */
+.sal-accordion,
+.sal-list {
+  border-top: 1px solid var(--border);
+}
+
+.sal-accordion .accordion-trigger {
+  padding: 1.3rem 0;
+}
+
+.sal-trigger,
+.sal-list li {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  align-items: baseline;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.45rem, 5.5vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.sal-list li {
+  padding: 1.3rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.sal-trigger-n {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0;
+  color: var(--muted-foreground);
+}
+
+.sal-accordion .accordion-content {
+  padding-left: 2.5rem;
+  font-size: 1.02rem;
+}
+
+.sal-accordion .accordion-item[open] .sal-trigger {
+  color: var(--accent);
+}
+
+/* La consulta */
+.sal-pics {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.sal-pic {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.sal-pic figcaption {
+  font-size: 0.82rem;
+  color: var(--muted-foreground);
+}
+
+.sal-pic-frame {
+  border-radius: 1.25rem;
+}
+
+.sal-pic-1 .sal-pic-frame {
+  aspect-ratio: 3 / 2;
+}
+
+.sal-pic-2 {
+  width: 72%;
+  margin-left: auto;
+}
+
+.sal-pic-2 .sal-pic-frame {
+  aspect-ratio: 4 / 5;
+}
+
+@media (min-width: 64rem) {
+  .sal-pics {
+    grid-template-columns: 7fr 4fr;
+    column-gap: 2rem;
+    align-items: end;
+  }
+
+  .sal-pic-2 {
+    width: 100%;
+    margin-bottom: -6rem;
+  }
+}
+
+/* Cita */
+.sal-cita-card {
+  padding: 2.25rem 1.5rem;
+  border-radius: 1.5rem;
+  background: var(--primary);
   color: #fff;
-  margin-bottom: 1rem;
+  --border: rgb(255 255 255 / 0.2);
+  --muted-foreground: rgb(255 255 255 / 0.7);
+  --accent: #cfe3d9;
 }
 
-[data-theme='salud'] .step h3 {
-  font-size: 1.25rem;
+.sal-cita-grid {
+  display: grid;
+  gap: 2.5rem;
 }
 
-[data-theme='salud'] .step p {
-  margin-top: 0.35rem;
-  color: var(--muted);
+.sal-cita-contact {
+  display: grid;
+  gap: 0.9rem;
+  justify-items: start;
 }
 
-/* Horario */
-[data-theme='salud'] .hours-card {
-  background: #fff;
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow);
+.sal-phone {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.6rem, 12vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
 }
 
-[data-theme='salud'] .today-badge {
-  background: var(--accent);
+.sal-cita-text {
+  max-width: 28ch;
+  color: var(--muted-foreground);
 }
 
-[data-theme='salud'] .hours-row.is-today {
-  background: var(--mint);
+.sal-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
 }
 
-[data-theme='salud'] .gallery-button {
-  border-radius: var(--radius);
+.sal-hours {
+  display: grid;
+  border-top: 1px solid var(--border);
 }
 
-[data-theme='salud'] .location-card {
+.sal-hours-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.sal-hours-row dt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sal-hours-row dd {
+  display: grid;
+  justify-items: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.sal-hours .today {
+  display: none;
+  background: #cfe3d9;
+  color: var(--primary);
+}
+
+.sal-hours-row.is-today .today {
+  display: inline-flex;
+}
+
+@media (min-width: 64rem) {
+  .sal-cita-card {
+    padding: 4rem;
+  }
+
+  .sal-cita-grid {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 4rem;
+  }
+}
+
+/* Dónde */
+.sal-loc {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.sal-loc-copy {
+  display: grid;
+  gap: 0.9rem;
+  justify-items: start;
+}
+
+.sal-loc-copy address {
+  display: grid;
+  font-style: normal;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  line-height: 1.15;
+}
+
+.sal-map {
+  aspect-ratio: 4 / 3;
+  border-radius: 1.25rem;
+}
+
+.sal-map iframe {
+  height: 100%;
+  filter: grayscale(0.6) contrast(0.95);
+}
+
+/* Pie */
+.sal-footer {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: clamp(5rem, 14vw, 8.5rem);
+  padding: 3rem var(--gutter) 2rem;
   background: var(--surface);
 }
 
-[data-theme='salud'] .social {
-  background: var(--surface);
+.sal-footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem 1.5rem;
 }
 
-[data-theme='salud'] .site-footer {
-  background: var(--surface);
-  border-top: 0;
+.sal-footer-grid > div {
+  display: grid;
+  gap: 0.3rem;
+  align-content: start;
+}
+
+.sal-footer-mark {
+  grid-column: 1 / -1;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.4rem, 10vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.sal-footer-label {
+  font-size: 0.78rem;
+  color: var(--muted-foreground);
+}
+
+@media (min-width: 64rem) {
+  .sal-footer-grid {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+
+  .sal-footer-mark {
+    grid-column: auto;
+  }
 }

@@ -1,0 +1,19 @@
+---
+import { resolveMap, type Demo } from '../../lib/demo';
+
+interface Props {
+  demo: Demo;
+  class?: string;
+}
+
+const { demo, class: className } = Astro.props;
+const map = await resolveMap(demo);
+---
+
+{
+  map && (
+    <div class:list={['map', className]}>
+      <iframe title={`Mapa de ${demo.nombre}`} src={map.embed} loading="lazy" referrerpolicy="no-referrer-when-downgrade" />
+    </div>
+  )
+}

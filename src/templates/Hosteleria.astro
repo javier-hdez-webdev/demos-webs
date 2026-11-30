@@ -1,14 +1,37 @@
 ---
-import Footer from '../components/Footer.astro';
-import Gallery from '../components/Gallery.astro';
-import Hero from '../components/Hero.astro';
-import Hours from '../components/Hours.astro';
-import Location from '../components/Location.astro';
-import Services from '../components/Services.astro';
-import SiteHeader from '../components/SiteHeader.astro';
-import Social from '../components/Social.astro';
-import StickyCta from '../components/StickyCta.astro';
-import { normalizeServicios, type Demo } from '../lib/demo';
+// Hostelería: casa de comidas editorial. Tipografía primero, foto grande, carta como lista impresa.
+// Referencias: Gucci Osteria (Adoratorio), Encyclopedia of the Farm (Studio Airport).
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource-variable/inter-tight/wght.css';
+import { ArrowUpRight } from 'lucide-static';
+import Icon from '../components/Icon.astro';
+import Button from '../components/ui/Button.astro';
+import Badge from '../components/ui/Badge.astro';
+import Header from '../components/shared/Header.astro';
+import Picture from '../components/shared/Picture.astro';
+import MapFrame from '../components/shared/MapFrame.astro';
+import TodayScript from '../components/shared/TodayScript.astro';
+import FooterNote from '../components/shared/FooterNote.astro';
+import StickyCta from '../components/shared/StickyCta.astro';
+import {
+  formatPhone,
+  galleryImages,
+  hasItems,
+  hasMap,
+  heroImage,
+  horasSlots,
+  ledeFromData,
+  mapsDirections,
+  normalizeServicios,
+  numerar,
+  parseDias,
+  redesLinks,
+  telHref,
+  tituloPartes,
+  waHref,
+  type Demo,
+} from '../lib/demo';
 import '../styles/themes/hosteleria.css';
 
 interface Props {
@@ -16,34 +39,235 @@ interface Props {
 }
 
 const { demo } = Astro.props;
-const lede =
-  demo.descripcion ??
-  `Buena mesa, buen ambiente y alguien que te recibe con una sonrisa. Te esperamos en ${demo.municipio}.`;
-const ribbon = normalizeServicios(demo.servicios).map((servicio) => servicio.nombre);
+const hero = heroImage(demo);
+const fotos = galleryImages(demo).slice(0, 3);
+const carta = normalizeServicios(demo.servicios);
+const redes = redesLinks(demo);
+const directions = mapsDirections(demo);
+const lede = ledeFromData(demo, `Un bar de los de siempre en ${demo.municipio}.`);
+const romanos = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii'];
+const s = numerar([
+  { id: 'carta', label: 'La carta', show: carta.length > 0 },
+  { id: 'sitio', label: 'El sitio', show: fotos.length > 0 },
+  { id: 'horario', label: 'Horario', show: hasItems(demo.horario) },
+  { id: 'donde', label: 'Dónde', show: hasMap(demo) || Boolean(demo.direccion) },
+]);
 ---
 
-<SiteHeader demo={demo} />
-<Hero demo={demo} kicker={`Bar en ${demo.municipio}`} lede={lede} />
+<Header demo={demo} secciones={s.list} />
 
-{
-  ribbon.length > 0 && (
-    <div class="ribbon" aria-hidden="true">
-      <div class="ribbon-track">
-        {[...ribbon, ...ribbon, ...ribbon, ...ribbon].map((item) => (
-          <span class="ribbon-item">{item}</span>
-        ))}
-      </div>
+<main id="inicio">
+  <section class="hos-hero">
+    <p class="hos-kicker">Bar · {demo.municipio}</p>
+    <h1 class="hos-title">
+      {tituloPartes(demo.nombre).map((p) => (p.soft ? <em>{p.text} </em> : <span>{p.text} </span>))}
+    </h1>
+    {
+      hero && (
+        <figure class="hos-hero-fig">
+          <div class="hos-hero-frame zoom" data-reveal>
+            <Picture imagen={hero} ratio={4 / 5} sizes="(min-width: 64rem) 46vw, 100vw" eager fallbackAlt={demo.nombre} />
+          </div>
+          <figcaption class="hos-cap">
+            <span>fig. 01</span>
+            <span>{hero.alt ?? demo.nombre}</span>
+          </figcaption>
+        </figure>
+      )
+    }
+    <div class="hos-hero-side">
+      <p class="hos-lede">{lede}</p>
+      {
+        (demo.telefono || demo.whatsapp) && (
+          <div class="hos-cta" data-hero-cta>
+            {demo.telefono && <Button href={telHref(demo.telefono)} size="lg">Llamar</Button>}
+            {demo.whatsapp && (
+              <Button href={waHref(demo.whatsapp)} variant="outline" size="lg" external>
+                WhatsApp
+              </Button>
+            )}
+          </div>
+        )
+      }
+      <dl class="hos-facts">
+        {
+          hasItems(demo.horario) && (
+            <div data-today-wrap hidden>
+              <dt>Hoy</dt>
+              <dd data-today-hours />
+            </div>
+          )
+        }
+        {
+          demo.direccion && (
+            <div>
+              <dt>Dónde</dt>
+              <dd>{demo.direccion}</dd>
+            </div>
+          )
+        }
+      </dl>
     </div>
-  )
-}
+  </section>
 
-<main>
-  <Services demo={demo} eyebrow="La carta" title="Lo que te ponemos" intro="Pásate cuando te apetezca: aquí siempre hay algo rico esperando." />
-  <Gallery demo={demo} eyebrow="Un vistazo" title="Así se está aquí" />
-  <Hours demo={demo} eyebrow="Horario" title="Cuándo abrimos" note="Te marcamos el horario de hoy para que no tengas que pensar." />
-  <Location demo={demo} eyebrow="Ven a vernos" title="Dónde estamos" />
-  <Social demo={demo} eyebrow="Síguenos" title="Lo último, en redes" />
+  {
+    s.carta && (
+      <section class="hos-sec hos-carta" id="carta">
+        <header class="hos-head">
+          <span class="hos-num">{s.carta.num}</span>
+          <h2 class="hos-h2">La carta</h2>
+        </header>
+        <ol class="carta-list">
+          {carta.map((item, i) => (
+            <li class="carta-item">
+              <span class="carta-i">{romanos[i] ?? i + 1}.</span>
+              <span class="carta-name">{item.nombre}</span>
+              {item.descripcion && <span class="carta-desc">{item.descripcion}</span>}
+            </li>
+          ))}
+        </ol>
+      </section>
+    )
+  }
+
+  {
+    s.sitio && (
+      <section class="hos-sec hos-sitio" id="sitio">
+        <header class="hos-head">
+          <span class="hos-num">{s.sitio.num}</span>
+          <h2 class="hos-h2">El sitio</h2>
+        </header>
+        <div class:list={['sitio-grid', `sitio-n${fotos.length}`]}>
+          {fotos.map((foto, i) => (
+            <figure class:list={['sitio-fig', `sitio-fig-${i + 1}`]}>
+              <div class="sitio-frame zoom" data-reveal>
+                <Picture
+                  imagen={foto}
+                  ratio={i === 0 ? 3 / 2 : i === 1 ? 4 / 5 : 1}
+                  sizes="(min-width: 64rem) 50vw, 100vw"
+                  fallbackAlt={`Foto de ${foto.autor}`}
+                />
+              </div>
+              <figcaption class="hos-cap">
+                <span>fig. 0{i + 2}</span>
+                <span>{foto.alt}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    s.horario && (
+      <section class="hos-sec hos-horario" id="horario">
+        <header class="hos-head">
+          <span class="hos-num">{s.horario.num}</span>
+          <h2 class="hos-h2">Horario</h2>
+        </header>
+        <table class="hos-table">
+          <caption class="visually-hidden">Horario de {demo.nombre}</caption>
+          <tbody>
+            {demo.horario!.map((h) => (
+              <tr data-days={parseDias(h.dia).join(',')} data-hours={h.horas}>
+                <th scope="row">
+                  {h.dia}
+                  <Badge variant="default" class="today">hoy</Badge>
+                </th>
+                <td>
+                  {horasSlots(h.horas).map((t) => (
+                    <span>{t}</span>
+                  ))}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    )
+  }
+
+  {
+    s.donde && (
+      <section class="hos-sec hos-donde" id="donde">
+        <header class="hos-head">
+          <span class="hos-num">{s.donde.num}</span>
+          <h2 class="hos-h2">Dónde</h2>
+        </header>
+        <div class="donde-grid">
+          <address class="donde-addr">
+            {demo.direccion && <span class="donde-street">{demo.direccion}</span>}
+            <span class="donde-town">{demo.municipio}</span>
+          </address>
+          <ul class="donde-links">
+            {directions && (
+              <li>
+                <a class="u-link" href={directions} rel="noopener noreferrer">
+                  Cómo llegar <Icon svg={ArrowUpRight} />
+                </a>
+              </li>
+            )}
+            {demo.telefono && (
+              <li>
+                <a class="u-link" href={telHref(demo.telefono)}>
+                  {formatPhone(demo.telefono)}
+                </a>
+              </li>
+            )}
+          </ul>
+          <MapFrame demo={demo} class="donde-map" />
+        </div>
+      </section>
+    )
+  }
 </main>
 
-<Footer demo={demo} />
+<footer class="site-footer hos-footer">
+  <p class="hos-footer-mark" aria-hidden="true">{demo.nombre}</p>
+  <div class="hos-footer-cols">
+    <div>
+      <p class="hos-footer-label">Visítanos</p>
+      <p>{[demo.direccion, demo.municipio].filter(Boolean).join(', ')}</p>
+    </div>
+    {
+      (demo.telefono || demo.whatsapp) && (
+        <div>
+          <p class="hos-footer-label">Contacto</p>
+          {demo.telefono && (
+            <p>
+              <a class="u-link" href={telHref(demo.telefono)}>
+                {formatPhone(demo.telefono)}
+              </a>
+            </p>
+          )}
+          {demo.whatsapp && (
+            <p>
+              <a class="u-link" href={waHref(demo.whatsapp)} rel="noopener noreferrer">
+                WhatsApp
+              </a>
+            </p>
+          )}
+        </div>
+      )
+    }
+    {
+      redes.length > 0 && (
+        <div>
+          <p class="hos-footer-label">Síguenos</p>
+          {redes.map((r) => (
+            <p>
+              <a class="u-link" href={r.href} rel="noopener noreferrer">
+                {r.label}
+              </a>
+            </p>
+          ))}
+        </div>
+      )
+    }
+  </div>
+  <FooterNote demo={demo} />
+</footer>
+
 <StickyCta demo={demo} />
+<TodayScript />

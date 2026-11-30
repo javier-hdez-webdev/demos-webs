@@ -1,230 +1,454 @@
-/* Belleza: editorial suave. Rosa empolvado, malva y dorado. Cormorant Garamond + Outfit. */
+/*
+ * Belleza: hueso, carbón y un toque arcilla. Bodoni Moda + Hanken Grotesk.
+ * Foto protagonista, mayúsculas espaciadas muy contadas, índice numerado entre paréntesis.
+ */
 [data-theme='belleza'] {
-  --bg: #fbf6f3;
-  --surface: #f4e8e3;
-  --ink: #2c2226;
-  --muted: #7b6a70;
-  --line: rgb(44 34 38 / 0.12);
-  --accent: #9e4f63;
-  --accent-ink: #fff;
-  --accent-2: #2c2226;
-  --gold: #b48a52;
-  --radius: 1.4rem;
-  --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-body: 'Outfit', system-ui, sans-serif;
-  font-weight: 300;
-}
-
-[data-theme='belleza'] strong,
-[data-theme='belleza'] .hours-day,
-[data-theme='belleza'] .btn,
-[data-theme='belleza'] .sticky-btn {
-  font-weight: 500;
-}
-
-[data-theme='belleza'] h1,
-[data-theme='belleza'] h2,
-[data-theme='belleza'] h3 {
-  font-weight: 600;
-}
-
-[data-theme='belleza'] .hero {
-  align-items: center;
-  text-align: center;
-}
-
-[data-theme='belleza'] .hero-copy {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-block: 8rem 5rem;
-}
-
-[data-theme='belleza'] .hero-shade {
-  background:
-    radial-gradient(ellipse at 50% 50%, rgb(70 30 45 / 0.5), rgb(70 30 45 / 0.15) 75%),
-    linear-gradient(180deg, rgb(44 24 32 / 0.45) 0%, rgb(44 24 32 / 0.1) 35%, rgb(44 24 32 / 0.7) 100%);
-}
-
-[data-theme='belleza'] .hero-title {
-  font-size: clamp(3.4rem, 15vw, 7.5rem);
-  font-weight: 500;
-  line-height: 0.95;
-  letter-spacing: -0.01em;
-}
-
-[data-theme='belleza'] .hero-kicker {
+  --background: #ece7e1;
+  --foreground: #1f1d1b;
+  --muted-foreground: #756e67;
+  --border: rgb(31 29 27 / 0.18);
+  --primary: #1f1d1b;
+  --primary-foreground: #ece7e1;
+  --accent: #8f5b45;
+  --radius: 0px;
+  --font-display: 'Bodoni Moda Variable', 'Didot', serif;
+  --font-sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --font-mono: 'Hanken Grotesk Variable', system-ui, sans-serif;
   font-weight: 400;
-  letter-spacing: 0.28em;
-  font-size: 0.74rem;
 }
 
-[data-theme='belleza'] .hero-kicker::before,
-[data-theme='belleza'] .hero-kicker::after {
-  content: '';
-  width: 1.8rem;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.7;
+[data-theme='belleza'] .site-header {
+  color: #fff;
 }
 
-[data-theme='belleza'] .hero-actions,
-[data-theme='belleza'] .hero-place {
-  justify-content: center;
+[data-theme='belleza'] .wordmark {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+[data-theme='belleza'] .menu-trigger {
+  border-color: rgb(255 255 255 / 0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+}
+
+[data-theme='belleza'] .sheet-link {
+  font-size: 2rem;
+  font-variation-settings: 'opsz' 60;
 }
 
 [data-theme='belleza'] .btn {
   text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-size: 0.82rem;
-}
-
-[data-theme='belleza'] .btn-primary {
-  background: #fff;
-  color: var(--ink);
-  box-shadow: none;
-}
-
-[data-theme='belleza'] .location .btn-primary {
-  background: var(--accent);
-  color: #fff;
-}
-
-[data-theme='belleza'] .eyebrow {
-  color: var(--gold);
-  font-weight: 500;
-  letter-spacing: 0.3em;
-}
-
-[data-theme='belleza'] .section-head {
-  text-align: center;
-  margin-inline: auto;
-}
-
-[data-theme='belleza'] .section-title {
-  font-size: clamp(2.6rem, 9vw, 4.2rem);
-  font-weight: 500;
-}
-
-/* Frase de presentación */
-[data-theme='belleza'] .intro-quote {
-  padding-block: clamp(4rem, 12vw, 7rem) 0;
-  text-align: center;
-}
-
-[data-theme='belleza'] .quote {
-  font-family: var(--font-display);
-  font-size: clamp(2.3rem, 9vw, 4rem);
-  line-height: 1.05;
-  font-weight: 500;
-}
-
-[data-theme='belleza'] .quote em {
-  color: var(--accent);
-}
-
-[data-theme='belleza'] .quote-sub {
-  max-width: 28rem;
-  margin: 1.1rem auto 0;
-  color: var(--muted);
-}
-
-/* Servicios numerados */
-[data-theme='belleza'] .service-grid {
-  counter-reset: servicio;
-}
-
-[data-theme='belleza'] .service-card {
-  position: relative;
-  counter-increment: servicio;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.4rem;
-  padding: 1.6rem 1.4rem 1.4rem;
-  background: #fff;
-  border: 1px solid var(--line);
-}
-
-[data-theme='belleza'] .service-card::after {
-  content: counter(servicio, decimal-leading-zero);
-  position: absolute;
-  top: 1.3rem;
-  right: 1.4rem;
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-style: italic;
-  color: var(--gold);
-}
-
-[data-theme='belleza'] .service-icon {
-  border-radius: 999px;
-  background: transparent;
-  color: var(--accent);
-  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
-}
-
-[data-theme='belleza'] .service-name {
-  font-size: 1.65rem;
-}
-
-/* Galería con arcos */
-[data-theme='belleza'] .gallery-grid {
-  grid-auto-rows: 11rem;
-}
-
-[data-theme='belleza'] .gallery-button {
-  border-radius: 999px 999px var(--radius) var(--radius);
-}
-
-[data-theme='belleza'] .gallery-item:first-child .gallery-button {
-  border-radius: 14rem 14rem var(--radius) var(--radius);
-}
-
-/* Horario */
-[data-theme='belleza'] .hours {
-  background: var(--surface);
-}
-
-[data-theme='belleza'] .hours-layout {
-  display: block;
-}
-
-[data-theme='belleza'] .hours-card {
-  max-width: 34rem;
-  margin-inline: auto;
-  background: #fff;
-}
-
-[data-theme='belleza'] .hours-icon {
-  background: var(--gold);
-}
-
-[data-theme='belleza'] .hours-time {
-  font-family: var(--font-display);
-  font-size: 1.3rem;
+  letter-spacing: 0.16em;
+  font-size: 0.75rem;
   font-weight: 600;
 }
 
-[data-theme='belleza'] .location-card,
-[data-theme='belleza'] .social-link {
-  background: #fff;
+[data-theme='belleza'] .btn-link {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.95rem;
+  font-weight: 400;
 }
 
-[data-theme='belleza'] .social-inner {
-  justify-items: center;
-  text-align: center;
-  grid-template-columns: 1fr;
+/* Hero */
+.bel-hero {
+  display: grid;
 }
 
-[data-theme='belleza'] .social-list {
-  justify-content: center;
+.bel-hero-media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  max-height: 88svh;
+  width: 100%;
+  overflow: hidden;
 }
 
-[data-theme='belleza'] .site-footer {
-  text-align: center;
+.bel-hero-media::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 7rem;
+  background: linear-gradient(rgb(0 0 0 / 0.35), transparent);
 }
 
-[data-theme='belleza'] .footer-brand {
+.bel-hero-copy {
+  display: grid;
+  gap: 1.5rem;
+  padding: 2rem var(--gutter) 0;
+}
+
+.bel-label,
+.bel-index-n,
+.bel-num {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.bel-title {
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-variation-settings: 'opsz' 96;
+  font-weight: 400;
+  font-size: clamp(3.6rem, 17vw, 9.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  margin-top: -0.5rem;
+}
+
+.bel-title em {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.bel-hero-foot {
+  display: grid;
+  gap: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.bel-lede {
+  max-width: 30ch;
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+.bel-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+@media (min-width: 64rem) {
+  [data-theme='belleza'] .site-header {
+    color: var(--foreground);
+  }
+
+  [data-theme='belleza'] .menu-trigger {
+    border-color: var(--border);
+  }
+
+  .bel-hero {
+    grid-template-columns: 7fr 5fr;
+    min-height: 100svh;
+  }
+
+  .bel-hero-media {
+    aspect-ratio: auto;
+    max-height: none;
+    height: 100%;
+    min-height: 100svh;
+  }
+
+  .bel-hero-media::after {
+    display: none;
+  }
+
+  .bel-hero-media .pic {
+    position: absolute;
+    inset: 0;
+  }
+
+  .bel-hero-copy {
+    align-content: center;
+    padding: 6rem var(--gutter) 3rem;
+  }
+
+  .bel-title {
+    font-size: clamp(4rem, 6.4vw, 7rem);
+  }
+}
+
+/* Secciones */
+.bel-sec {
+  padding: clamp(5rem, 14vw, 9rem) var(--gutter) 0;
+}
+
+.bel-head {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.bel-h2 {
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 72;
+  font-size: clamp(2.8rem, 12vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+@media (min-width: 64rem) {
+  .bel-sec {
+    display: grid;
+    grid-template-columns: 4fr 8fr;
+    column-gap: 3rem;
+  }
+
+  .bel-head {
+    align-content: start;
+    position: sticky;
+    top: 2rem;
+    align-self: start;
+  }
+}
+
+/* Índice de servicios */
+.bel-index {
+  border-top: 1px solid var(--foreground);
+}
+
+.bel-index-item {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  align-items: baseline;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.bel-index-name {
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 40;
+  font-size: clamp(1.6rem, 6.5vw, 2.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  transition: font-style 0.2s;
+}
+
+.bel-index-desc {
+  grid-column: 2;
+  margin-top: 0.35rem;
+  color: var(--muted-foreground);
+}
+
+@media (hover: hover) {
+  .bel-index-item:hover .bel-index-name {
+    font-style: italic;
+    color: var(--accent);
+  }
+}
+
+/* El salón */
+.bel-pics {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2rem 1rem;
+}
+
+.bel-pic {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.bel-pic figcaption {
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
+}
+
+.bel-pic-1 {
+  grid-column: 1 / 6;
+}
+
+.bel-pic-1 .bel-pic-frame {
+  aspect-ratio: 4 / 5;
+}
+
+.bel-pic-2 {
+  grid-column: 3 / -1;
+}
+
+.bel-pic-2 .bel-pic-frame {
+  aspect-ratio: 1;
+}
+
+.bel-pic-3 {
+  grid-column: 1 / 5;
+}
+
+.bel-pic-3 .bel-pic-frame {
+  aspect-ratio: 3 / 4;
+}
+
+@media (min-width: 64rem) {
+  .bel-pics {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .bel-pic-1 {
+    grid-column: 1 / 5;
+  }
+
+  .bel-pic-2 {
+    grid-column: 6 / -1;
+    margin-top: 10rem;
+  }
+
+  .bel-pic-3 {
+    grid-column: 3 / 6;
+  }
+}
+
+/* Cita */
+.bel-cita-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.bel-cita-intro {
+  color: var(--muted-foreground);
+}
+
+.bel-accordion {
+  border-top: 1px solid var(--foreground);
+}
+
+.bel-accordion .accordion-trigger {
+  padding: 1.4rem 0;
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 36;
+  font-size: 1.55rem;
+  line-height: 1.15;
+}
+
+.bel-accordion .accordion-content {
+  color: var(--foreground);
+  font-size: 1.05rem;
+  max-width: 40rem;
+}
+
+.bel-hours {
+  display: grid;
+}
+
+.bel-hours-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px dotted var(--border);
+}
+
+.bel-hours-row dd {
+  display: grid;
+  justify-items: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.bel-today {
+  display: none;
+  margin-left: 0.4rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.bel-hours-row.is-today {
+  color: var(--accent);
+}
+
+.bel-hours-row.is-today .bel-today {
+  display: inline;
+}
+
+/* Visítanos */
+.bel-visit-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.bel-map {
+  aspect-ratio: 1;
+}
+
+.bel-map iframe {
+  height: 100%;
+  filter: grayscale(1) contrast(0.9) brightness(1.03);
+}
+
+.bel-visit-copy {
+  display: grid;
+  gap: 1rem;
+}
+
+.bel-visit-copy address {
+  display: grid;
+  font-style: normal;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  line-height: 1.1;
+}
+
+.bel-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  justify-self: start;
+}
+
+@media (min-width: 64rem) {
+  .bel-visit-grid {
+    grid-template-columns: 5fr 3fr;
+    align-items: end;
+  }
+
+  .bel-map {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* Pie */
+.bel-footer {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: clamp(5rem, 14vw, 9rem);
+  padding: 3rem var(--gutter) 2rem;
+  background: var(--foreground);
+  color: var(--background);
+  --border: rgb(236 231 225 / 0.2);
+  --muted-foreground: rgb(236 231 225 / 0.55);
+}
+
+.bel-footer-top {
+  display: grid;
+  gap: 1rem;
+}
+
+.bel-footer-mark {
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 96;
+  font-size: clamp(2.8rem, 13vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.bel-footer-call {
+  justify-self: start;
+  font-size: 1.1rem;
+}
+
+.bel-footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.bel-footer-social {
+  display: flex;
+  gap: 1.25rem;
+}
+
+[data-theme='belleza'] .sticky-btn {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
