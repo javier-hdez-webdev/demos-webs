@@ -7,6 +7,8 @@ import Salud from '../templates/Salud.astro';
 import Talleres from '../templates/Talleres.astro';
 import { heroImage } from '../lib/demo';
 import { HERO, heroPreloads } from '../lib/images';
+import archivoWdth from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import plexMono400 from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
 
 export async function getStaticPaths() {
   const demos = await getCollection('demos');
@@ -30,10 +32,15 @@ const templates = {
 const Template = templates[demo.data.sector];
 const description = `${demo.data.nombre}, en ${demo.data.municipio}.`;
 const hero = heroImage(demo.data);
+// Fuentes del hero que cambian el alto del bloque al cargar (evita CLS).
+const fontPreloads: Partial<Record<typeof demo.data.sector, string[]>> = {
+  talleres: [archivoWdth, plexMono400],
+};
 const preloads = hero ? await heroPreloads(hero, HERO[demo.data.sector]) : [];
 ---
 
 <Base title={`${demo.data.nombre} · ${demo.data.municipio}`} description={description} theme={demo.data.sector}>
   {preloads.map((p) => <link slot="head" rel="preload" as="image" fetchpriority="high" {...p} />)}
+  {(fontPreloads[demo.data.sector] ?? []).map((href) => <link slot="head" rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
   <Template demo={demo.data} />
 </Base>
