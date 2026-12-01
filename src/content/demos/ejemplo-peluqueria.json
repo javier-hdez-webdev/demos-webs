@@ -25,12 +25,30 @@
     }
   ],
   "servicios": [
-    "Corte y peinado",
-    "Color y mechas",
-    "Tratamientos de keratina",
-    "Recogidos para eventos",
-    "Manicura",
-    "Cejas y pestañas"
+    {
+      "nombre": "Corte y peinado",
+      "descripcion": "Te escuchamos antes de coger la tijera."
+    },
+    {
+      "nombre": "Color y mechas",
+      "descripcion": "Desde un retoque de raíz hasta un cambio completo."
+    },
+    {
+      "nombre": "Tratamientos de keratina",
+      "descripcion": "Para un pelo más suave y fácil de peinar."
+    },
+    {
+      "nombre": "Recogidos para eventos",
+      "descripcion": "Bodas, comuniones o una noche especial."
+    },
+    {
+      "nombre": "Manicura",
+      "descripcion": "Uñas cuidadas, con o sin esmalte."
+    },
+    {
+      "nombre": "Cejas y pestañas",
+      "descripcion": "Diseño de cejas y lifting de pestañas."
+    }
   ],
   "redes": {
     "instagram": "https://instagram.com/peluqueriadeejemplo",
@@ -65,6 +83,62 @@
       "autor": "Greg Trowman",
       "enlace": "https://unsplash.com/@gregtrow",
       "alt": "Espejos redondos y sillones negros"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1700760934268-8aa0ef52ce0a?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Farhad Ibrahimzade",
+      "enlace": "https://unsplash.com/@ferhadd",
+      "alt": "Corte con tijera"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1734111719430-fe4a3973f8af?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Jenna Oslin",
+      "enlace": "https://unsplash.com/@jennaoslin",
+      "alt": "Secado con cepillo redondo"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1695527081848-1e46c06e6458?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Daniel",
+      "enlace": "https://unsplash.com/@unsplashbydan",
+      "alt": "Peinando a una clienta en el salón"
     }
+  ],
+  "sobre": {
+    "titulo": "Un salón tranquilo, sin prisas",
+    "texto": "Aquí vienes a desconectar un rato. Te preguntamos qué quieres, te contamos qué le va a tu pelo y lo hacemos con calma. Sin agobios y sin salir con algo que no te esperabas.",
+    "imagen": {
+      "url": "https://images.unsplash.com/photo-1626379501846-0df4067b8bb9?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Giorgio Trovato",
+      "enlace": "https://unsplash.com/@giorgiotrovato",
+      "alt": "Tocador con espejo y productos"
+    }
+  },
+  "destacados": [
+    {
+      "titulo": "Cita por WhatsApp",
+      "texto": "Escríbenos y te buscamos hueco."
+    },
+    {
+      "titulo": "Asesoramiento",
+      "texto": "Te decimos qué le va a tu pelo antes de empezar."
+    },
+    {
+      "titulo": "Eventos",
+      "texto": "Recogidos y peinados para ese día."
+    }
+  ],
+  "faq": [
+    {
+      "pregunta": "¿Hace falta cita?",
+      "respuesta": "Es lo mejor para no esperar. Pídela por teléfono o WhatsApp."
+    },
+    {
+      "pregunta": "¿Hacéis pruebas para novias?",
+      "respuesta": "Sí, cuéntanos la fecha y organizamos la prueba con tiempo."
+    }
+  ],
+  "llegar": [
+    "Aparcamiento en zona azul cercana",
+    "A un paseo del centro"
   ]
 }

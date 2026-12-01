@@ -1,21 +1,80 @@
 ---
-// Marca la fila de horario de hoy (hora de Madrid) y rellena los huecos [data-today-hours].
+// Marca la fila de horario de hoy (hora de Madrid), rellena [data-today-hours] y calcula
+// si ahora está abierto o cerrado, y cuándo cierra o abre, para [data-open-status].
 ---
 
 <script>
-  const names = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-  const short = new Intl.DateTimeFormat('en-GB', { weekday: 'short', timeZone: 'Europe/Madrid' }).format(new Date());
-  const today = names.indexOf(short);
-  let horas = '';
-  document.querySelectorAll<HTMLElement>('[data-days]').forEach((row) => {
+  const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const NAMES = ['el lunes', 'el martes', 'el miércoles', 'el jueves', 'el viernes', 'el sábado', 'el domingo'];
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    weekday: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+    timeZone: 'Europe/Madrid',
+  }).formatToParts(new Date());
+  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
+  const today = DAYS.indexOf(get('weekday'));
+  const now = Number(get('hour')) * 60 + Number(get('minute'));
+
+  // Intervalos [inicio, fin) en minutos por día. Si cierra pasada la medianoche, fin > 1440.
+  const week: Array<Array<[number, number]>> = DAYS.map(() => []);
+  const rows = [...document.querySelectorAll<HTMLElement>('[data-days]')];
+  const seen = new Set<string>();
+  rows.forEach((row) => {
     const days = (row.dataset.days ?? '').split(',').filter(Boolean).map(Number);
-    if (!days.includes(today)) return;
-    row.classList.add('is-today');
-    horas ||= row.dataset.hours ?? '';
+    const hours = row.dataset.hours ?? '';
+    const key = `${row.dataset.days}|${hours}`;
+    if (days.includes(today)) row.classList.add('is-today');
+    if (seen.has(key)) return;
+    seen.add(key);
+    const re = /(\d{1,2})(?:[:.h](\d{2}))?\s*(?:–|-|—|a)\s*(\d{1,2})(?:[:.h](\d{2}))?/g;
+    for (const m of hours.matchAll(re)) {
+      const start = Number(m[1]) * 60 + Number(m[2] ?? 0);
+      let end = Number(m[3]) * 60 + Number(m[4] ?? 0);
+      if (end <= start) end += 1440;
+      days.forEach((d) => week[d]?.push([start, end]));
+    }
   });
+
+  const todayHours = rows.find((row) => row.classList.contains('is-today'))?.dataset.hours ?? '';
   document.querySelectorAll<HTMLElement>('[data-today-hours]').forEach((slot) => {
-    if (!horas) return;
-    slot.textContent = horas;
+    if (!todayHours) return;
+    slot.textContent = todayHours;
     slot.closest<HTMLElement>('[data-today-wrap]')?.removeAttribute('hidden');
   });
+
+  const fmt = (m: number) => `${Math.floor((m % 1440) / 60)}:${String(m % 60).padStart(2, '0')}`;
+  const hasData = week.some((d) => d.length > 0);
+  if (today >= 0 && hasData) {
+    const yesterday = (today + 6) % 7;
+    const openNow =
+      week[today].find(([s, e]) => now >= s && now < e) ??
+      week[yesterday].filter(([, e]) => e > 1440).map(([s, e]) => [s - 1440, e - 1440] as [number, number]).find(([, e]) => now < e);
+    let label = '';
+    let detail = '';
+    if (openNow) {
+      label = 'Abierto ahora';
+      detail = `cierra a las ${fmt(openNow[1])}`;
+    } else {
+      label = 'Cerrado ahora';
+      const later = week[today].filter(([s]) => s > now).sort((a, b) => a[0] - b[0])[0];
+      if (later) detail = `abre hoy a las ${fmt(later[0])}`;
+      else {
+        for (let k = 1; k <= 7; k++) {
+          const d = (today + k) % 7;
+          const first = [...week[d]].sort((a, b) => a[0] - b[0])[0];
+          if (!first) continue;
+          detail = `abre ${k === 1 ? 'mañana' : NAMES[d]} a las ${fmt(first[0])}`;
+          break;
+        }
+      }
+    }
+    document.querySelectorAll<HTMLElement>('[data-open-status]').forEach((el) => {
+      el.dataset.state = openNow ? 'open' : 'closed';
+      el.querySelector('[data-open-label]')!.textContent = label;
+      el.querySelector('[data-open-detail]')!.textContent = detail;
+      el.removeAttribute('hidden');
+    });
+  }
 </script>

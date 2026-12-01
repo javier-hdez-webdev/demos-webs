@@ -8,11 +8,15 @@ import { ArrowUpRight } from 'lucide-static';
 import Icon from '../components/Icon.astro';
 import Button from '../components/ui/Button.astro';
 import Badge from '../components/ui/Badge.astro';
+import Accordion from '../components/ui/Accordion.astro';
+import AccordionItem from '../components/ui/AccordionItem.astro';
 import Header from '../components/shared/Header.astro';
 import Picture from '../components/shared/Picture.astro';
+import Gallery from '../components/shared/Gallery.astro';
 import MapFrame from '../components/shared/MapFrame.astro';
+import OpenStatus from '../components/shared/OpenStatus.astro';
 import TodayScript from '../components/shared/TodayScript.astro';
-import FooterNote from '../components/shared/FooterNote.astro';
+import SiteFooter from '../components/shared/SiteFooter.astro';
 import StickyCta from '../components/shared/StickyCta.astro';
 import {
   formatPhone,
@@ -23,15 +27,16 @@ import {
   horasSlots,
   ledeFromData,
   mapsDirections,
+  normalizeDestacados,
   normalizeServicios,
   numerar,
   parseDias,
-  redesLinks,
   telHref,
   tituloPartes,
   waHref,
   type Demo,
 } from '../lib/demo';
+import { HERO } from '../lib/images';
 import '../styles/themes/hosteleria.css';
 
 interface Props {
@@ -40,21 +45,28 @@ interface Props {
 
 const { demo } = Astro.props;
 const hero = heroImage(demo);
-const fotos = galleryImages(demo).slice(0, 3);
+const fotos = galleryImages(demo).slice(0, 8);
 const carta = normalizeServicios(demo.servicios);
-const redes = redesLinks(demo);
+const destacados = normalizeDestacados(demo).slice(0, 4);
 const directions = mapsDirections(demo);
 const lede = ledeFromData(demo, `Un bar de los de siempre en ${demo.municipio}.`);
+const canContact = Boolean(demo.telefono || demo.whatsapp);
 const romanos = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii'];
 const s = numerar([
+  { id: 'casa', label: 'La casa', show: Boolean(demo.sobre) },
   { id: 'carta', label: 'La carta', show: carta.length > 0 },
+  { id: 'porque', label: 'Por qué venir', show: destacados.length > 0 },
   { id: 'sitio', label: 'El sitio', show: fotos.length > 0 },
   { id: 'horario', label: 'Horario', show: hasItems(demo.horario) },
   { id: 'donde', label: 'Dónde', show: hasMap(demo) || Boolean(demo.direccion) },
+  { id: 'preguntas', label: 'Preguntas', show: hasItems(demo.faq) },
 ]);
+const cierreTitulo = demo.cierre?.titulo ?? 'Pásate cuando quieras.';
+const cierreTexto = demo.cierre?.texto ?? (canContact ? 'Para una mesa, un grupo o lo que necesites, llámanos o escríbenos.' : undefined);
+const tituloSobre = demo.sobre?.titulo ?? `${demo.nombre}, en ${demo.municipio}`;
 ---
 
-<Header demo={demo} secciones={s.list} />
+<Header demo={demo} secciones={s.list} navIds={['carta', 'sitio', 'horario', 'donde']} />
 
 <main id="inicio">
   <section class="hos-hero">
@@ -65,8 +77,8 @@ const s = numerar([
     {
       hero && (
         <figure class="hos-hero-fig">
-          <div class="hos-hero-frame zoom" data-reveal>
-            <Picture imagen={hero} ratio={4 / 5} sizes="(min-width: 64rem) 46vw, 100vw" eager fallbackAlt={demo.nombre} />
+          <div class="hos-hero-frame">
+            <Picture imagen={hero} {...HERO.hosteleria} eager fallbackAlt={demo.nombre} />
           </div>
           <figcaption class="hos-cap">
             <span>fig. 01</span>
@@ -78,7 +90,7 @@ const s = numerar([
     <div class="hos-hero-side">
       <p class="hos-lede">{lede}</p>
       {
-        (demo.telefono || demo.whatsapp) && (
+        canContact && (
           <div class="hos-cta" data-hero-cta>
             {demo.telefono && <Button href={telHref(demo.telefono)} size="lg">Llamar</Button>}
             {demo.whatsapp && (
@@ -92,9 +104,11 @@ const s = numerar([
       <dl class="hos-facts">
         {
           hasItems(demo.horario) && (
-            <div data-today-wrap hidden>
-              <dt>Hoy</dt>
-              <dd data-today-hours />
+            <div>
+              <dt>Ahora</dt>
+              <dd>
+                <OpenStatus stacked />
+              </dd>
             </div>
           )
         }
@@ -111,21 +125,72 @@ const s = numerar([
   </section>
 
   {
+    s.casa && demo.sobre && (
+      <section class="hos-sec hos-casa" id="casa">
+        <header class="hos-head">
+          <span class="hos-num">{s.casa.num}</span>
+          <h2 class="hos-h2">La casa</h2>
+        </header>
+        <div class="casa-grid">
+          <div class="casa-copy">
+            <p class="casa-title">{tituloSobre}</p>
+            <p class="casa-text">{demo.sobre.texto}</p>
+          </div>
+          {demo.sobre.imagen && (
+            <figure class="casa-fig">
+              <div class="casa-frame zoom" data-reveal>
+                <Picture imagen={demo.sobre.imagen} ratio={3 / 4} sizes="(min-width: 64rem) 34vw, 72vw" fallbackAlt={demo.nombre} />
+              </div>
+              <figcaption class="hos-cap">
+                <span>fig. 02</span>
+                <span>{demo.sobre.imagen.alt}</span>
+              </figcaption>
+            </figure>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  {
     s.carta && (
       <section class="hos-sec hos-carta" id="carta">
         <header class="hos-head">
           <span class="hos-num">{s.carta.num}</span>
           <h2 class="hos-h2">La carta</h2>
         </header>
-        <ol class="carta-list">
-          {carta.map((item, i) => (
-            <li class="carta-item">
-              <span class="carta-i">{romanos[i] ?? i + 1}.</span>
-              <span class="carta-name">{item.nombre}</span>
-              {item.descripcion && <span class="carta-desc">{item.descripcion}</span>}
+        <div class="carta-wrap">
+          <p class="carta-aside">Lo que encontrarás en casa.</p>
+          <ol class="carta-list">
+            {carta.map((item, i) => (
+              <li class="carta-item">
+                <span class="carta-i">{romanos[i] ?? i + 1}.</span>
+                <span class="carta-name">{item.nombre}</span>
+                {item.descripcion && <span class="carta-desc">{item.descripcion}</span>}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    s.porque && (
+      <section class="hos-sec hos-porque" id="porque">
+        <header class="hos-head">
+          <span class="hos-num">{s.porque.num}</span>
+          <h2 class="hos-h2">Por qué venir</h2>
+        </header>
+        <ul class:list={['porque-list', `porque-n${destacados.length}`]}>
+          {destacados.map((d, i) => (
+            <li class="porque-item">
+              <span class="porque-n">{String(i + 1).padStart(2, '0')}</span>
+              <p class="porque-title">{d.titulo}</p>
+              {d.texto && <p class="porque-text">{d.texto}</p>}
             </li>
           ))}
-        </ol>
+        </ul>
       </section>
     )
   }
@@ -136,25 +201,15 @@ const s = numerar([
         <header class="hos-head">
           <span class="hos-num">{s.sitio.num}</span>
           <h2 class="hos-h2">El sitio</h2>
+          <span class="hos-head-aside">{fotos.length} fotos · pulsa para ampliar</span>
         </header>
-        <div class:list={['sitio-grid', `sitio-n${fotos.length}`]}>
-          {fotos.map((foto, i) => (
-            <figure class:list={['sitio-fig', `sitio-fig-${i + 1}`]}>
-              <div class="sitio-frame zoom" data-reveal>
-                <Picture
-                  imagen={foto}
-                  ratio={i === 0 ? 3 / 2 : i === 1 ? 4 / 5 : 1}
-                  sizes="(min-width: 64rem) 50vw, 100vw"
-                  fallbackAlt={`Foto de ${foto.autor}`}
-                />
-              </div>
-              <figcaption class="hos-cap">
-                <span>fig. 0{i + 2}</span>
-                <span>{foto.alt}</span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+        <Gallery
+          imagenes={fotos}
+          class="hos-mosaic"
+          ratios={[3 / 2, 4 / 5, 1, 4 / 5, 3 / 2, 1, 4 / 5, 1]}
+          sizes={['(min-width: 64rem) 58vw, 100vw', '(min-width: 64rem) 30vw, 50vw', '(min-width: 64rem) 30vw, 50vw', '(min-width: 64rem) 30vw, 50vw', '(min-width: 64rem) 58vw, 100vw', '(min-width: 64rem) 30vw, 50vw']}
+          numbered={(i) => `fig. ${String(i + (demo.sobre?.imagen ? 3 : 2)).padStart(2, '0')}`}
+        />
       </section>
     )
   }
@@ -166,24 +221,30 @@ const s = numerar([
           <span class="hos-num">{s.horario.num}</span>
           <h2 class="hos-h2">Horario</h2>
         </header>
-        <table class="hos-table">
-          <caption class="visually-hidden">Horario de {demo.nombre}</caption>
-          <tbody>
-            {demo.horario!.map((h) => (
-              <tr data-days={parseDias(h.dia).join(',')} data-hours={h.horas}>
-                <th scope="row">
-                  {h.dia}
-                  <Badge variant="default" class="today">hoy</Badge>
-                </th>
-                <td>
-                  {horasSlots(h.horas).map((t) => (
-                    <span>{t}</span>
-                  ))}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <div class="horario-grid">
+          <div class="horario-now">
+            <OpenStatus class="hos-status" stacked />
+            <p class="horario-note">Hora de {demo.municipio}.</p>
+          </div>
+          <table class="hos-table">
+            <caption class="visually-hidden">Horario de {demo.nombre}</caption>
+            <tbody>
+              {demo.horario!.map((h) => (
+                <tr data-days={parseDias(h.dia).join(',')} data-hours={h.horas}>
+                  <th scope="row">
+                    {h.dia}
+                    <Badge variant="default" class="today">hoy</Badge>
+                  </th>
+                  <td>
+                    {horasSlots(h.horas).map((t) => (
+                      <span>{t}</span>
+                    ))}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
     )
   }
@@ -196,78 +257,80 @@ const s = numerar([
           <h2 class="hos-h2">Dónde</h2>
         </header>
         <div class="donde-grid">
-          <address class="donde-addr">
-            {demo.direccion && <span class="donde-street">{demo.direccion}</span>}
-            <span class="donde-town">{demo.municipio}</span>
-          </address>
-          <ul class="donde-links">
-            {directions && (
-              <li>
-                <a class="u-link" href={directions} rel="noopener noreferrer">
-                  Cómo llegar <Icon svg={ArrowUpRight} />
-                </a>
-              </li>
+          <div class="donde-copy">
+            <address class="donde-addr">
+              {demo.direccion && <span class="donde-street">{demo.direccion}</span>}
+              <span class="donde-town">{demo.municipio}</span>
+            </address>
+            {hasItems(demo.llegar) && (
+              <ul class="donde-llegar">
+                {demo.llegar!.map((x) => (
+                  <li>{x}</li>
+                ))}
+              </ul>
             )}
-            {demo.telefono && (
-              <li>
+            <div class="donde-links">
+              {directions && (
+                <Button href={directions} variant="outline" external>
+                  Cómo llegar <Icon svg={ArrowUpRight} />
+                </Button>
+              )}
+              {demo.telefono && (
                 <a class="u-link" href={telHref(demo.telefono)}>
                   {formatPhone(demo.telefono)}
                 </a>
-              </li>
-            )}
-          </ul>
+              )}
+            </div>
+          </div>
           <MapFrame demo={demo} class="donde-map" />
         </div>
       </section>
     )
   }
-</main>
 
-<footer class="site-footer hos-footer">
-  <p class="hos-footer-mark" aria-hidden="true">{demo.nombre}</p>
-  <div class="hos-footer-cols">
-    <div>
-      <p class="hos-footer-label">Visítanos</p>
-      <p>{[demo.direccion, demo.municipio].filter(Boolean).join(', ')}</p>
-    </div>
+  {
+    s.preguntas && (
+      <section class="hos-sec hos-faq" id="preguntas">
+        <header class="hos-head">
+          <span class="hos-num">{s.preguntas.num}</span>
+          <h2 class="hos-h2">Preguntas</h2>
+        </header>
+        <Accordion class="hos-accordion">
+          {demo.faq!.map((f, i) => (
+            <AccordionItem name="faq" open={i === 0}>
+              <span slot="trigger">{f.pregunta}</span>
+              <p>{f.respuesta}</p>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </section>
+    )
+  }
+
+  <section class="hos-cierre" aria-label="Contacto">
+    <p class="hos-cierre-kicker">{demo.nombre} · {demo.municipio}</p>
+    <p class="hos-cierre-title">{cierreTitulo}</p>
+    {cierreTexto && <p class="hos-cierre-text">{cierreTexto}</p>}
     {
-      (demo.telefono || demo.whatsapp) && (
-        <div>
-          <p class="hos-footer-label">Contacto</p>
+      canContact && (
+        <div class="hos-cierre-cta">
           {demo.telefono && (
-            <p>
-              <a class="u-link" href={telHref(demo.telefono)}>
-                {formatPhone(demo.telefono)}
-              </a>
-            </p>
+            <Button href={telHref(demo.telefono)} size="lg">
+              Llamar · {formatPhone(demo.telefono)}
+            </Button>
           )}
           {demo.whatsapp && (
-            <p>
-              <a class="u-link" href={waHref(demo.whatsapp)} rel="noopener noreferrer">
-                WhatsApp
-              </a>
-            </p>
+            <Button href={waHref(demo.whatsapp)} variant="outline" size="lg" external>
+              Escribir por WhatsApp
+            </Button>
           )}
         </div>
       )
     }
-    {
-      redes.length > 0 && (
-        <div>
-          <p class="hos-footer-label">Síguenos</p>
-          {redes.map((r) => (
-            <p>
-              <a class="u-link" href={r.href} rel="noopener noreferrer">
-                {r.label}
-              </a>
-            </p>
-          ))}
-        </div>
-      )
-    }
-  </div>
-  <FooterNote demo={demo} />
-</footer>
+  </section>
+</main>
+
+<SiteFooter demo={demo} secciones={s.list} class="hos-foot" tagline={demo.sobre?.titulo} labels={{ direccion: 'Visítanos' }} />
 
 <StickyCta demo={demo} />
 <TodayScript />

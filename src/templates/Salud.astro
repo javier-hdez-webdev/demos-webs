@@ -4,7 +4,7 @@
 import '@fontsource-variable/newsreader/opsz.css';
 import '@fontsource-variable/newsreader/opsz-italic.css';
 import '@fontsource-variable/geist/wght.css';
-import { ArrowUpRight } from 'lucide-static';
+import { ArrowUpRight, Check } from 'lucide-static';
 import Icon from '../components/Icon.astro';
 import Button from '../components/ui/Button.astro';
 import Badge from '../components/ui/Badge.astro';
@@ -12,9 +12,11 @@ import Accordion from '../components/ui/Accordion.astro';
 import AccordionItem from '../components/ui/AccordionItem.astro';
 import Header from '../components/shared/Header.astro';
 import Picture from '../components/shared/Picture.astro';
+import Gallery from '../components/shared/Gallery.astro';
 import MapFrame from '../components/shared/MapFrame.astro';
+import OpenStatus from '../components/shared/OpenStatus.astro';
 import TodayScript from '../components/shared/TodayScript.astro';
-import FooterNote from '../components/shared/FooterNote.astro';
+import SiteFooter from '../components/shared/SiteFooter.astro';
 import StickyCta from '../components/shared/StickyCta.astro';
 import {
   formatPhone,
@@ -23,16 +25,16 @@ import {
   hasMap,
   heroImage,
   horasSlots,
-  lugar,
   mapsDirections,
+  normalizeDestacados,
   normalizeServicios,
   numerar,
   parseDias,
-  redesLinks,
   telHref,
   waHref,
   type Demo,
 } from '../lib/demo';
+import { HERO } from '../lib/images';
 import '../styles/themes/salud.css';
 
 interface Props {
@@ -41,22 +43,26 @@ interface Props {
 
 const { demo } = Astro.props;
 const hero = heroImage(demo);
-const fotos = galleryImages(demo).slice(0, 2);
+const fotos = galleryImages(demo).slice(0, 6);
 const servicios = normalizeServicios(demo.servicios);
-const conDescripcion = servicios.some((x) => x.descripcion);
-const redes = redesLinks(demo);
+const destacados = normalizeDestacados(demo).slice(0, 4);
 const directions = mapsDirections(demo);
 const lede = demo.descripcion ?? `Te escuchamos y te atendemos con calma, en ${demo.municipio}.`;
 const canBook = Boolean(demo.telefono || demo.whatsapp);
 const s = numerar([
+  { id: 'nosotros', label: 'Nosotros', show: Boolean(demo.sobre) },
   { id: 'tratamientos', label: 'Tratamientos', show: servicios.length > 0 },
+  { id: 'porque', label: 'Por qué venir', show: destacados.length > 0 },
   { id: 'consulta', label: 'La consulta', show: fotos.length > 0 },
-  { id: 'cita', label: 'Pedir cita', show: canBook || hasItems(demo.horario) },
   { id: 'donde', label: 'Dónde', show: hasMap(demo) },
+  { id: 'preguntas', label: 'Preguntas', show: hasItems(demo.faq) },
+  { id: 'cita', label: 'Pedir cita', show: canBook || hasItems(demo.horario) },
 ]);
+const cierreTitulo = demo.cierre?.titulo ?? 'Cuéntanos qué te pasa';
+const cierreTexto = demo.cierre?.texto ?? 'Llámanos o escríbenos y buscamos juntos el día y la hora.';
 ---
 
-<Header demo={demo} secciones={s.list} />
+<Header demo={demo} secciones={s.list} navIds={['tratamientos', 'consulta', 'donde', 'cita']} />
 
 <main id="inicio">
   <section class="sal-hero">
@@ -79,9 +85,11 @@ const s = numerar([
       <dl class="sal-facts">
         {
           hasItems(demo.horario) && (
-            <div data-today-wrap hidden>
-              <dt>Hoy</dt>
-              <dd data-today-hours />
+            <div>
+              <dt>Ahora</dt>
+              <dd>
+                <OpenStatus stacked />
+              </dd>
             </div>
           )
         }
@@ -105,44 +113,78 @@ const s = numerar([
     </div>
     {
       hero && (
-        <div class="sal-hero-media" data-reveal>
-          <Picture imagen={hero} ratio={4 / 5} focus={{ x: 0.45, y: 0.4 }} sizes="(min-width: 64rem) 45vw, 100vw" eager fallbackAlt={demo.nombre} />
+        <div class="sal-hero-media">
+          <Picture imagen={hero} {...HERO.salud} eager fallbackAlt={demo.nombre} />
         </div>
       )
     }
   </section>
 
   {
+    s.nosotros && demo.sobre && (
+      <section class="sal-sec sal-about" id="nosotros">
+        <header class="sal-head">
+          <p class="sal-num">{s.nosotros.num} — Nosotros</p>
+        </header>
+        <div class="sal-about-grid">
+          <p class="sal-about-title">{demo.sobre.titulo ?? demo.nombre}</p>
+          <p class="sal-about-text">{demo.sobre.texto}</p>
+          {demo.sobre.imagen && (
+            <div class="sal-about-frame zoom" data-reveal>
+              <Picture imagen={demo.sobre.imagen} ratio={3 / 4} sizes="(min-width: 64rem) 28vw, 60vw" fallbackAlt={demo.nombre} />
+            </div>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  {
     s.tratamientos && (
       <section class="sal-sec sal-trat" id="tratamientos">
         <header class="sal-head">
-          <p class="sal-num">{s.tratamientos.num}</p>
+          <p class="sal-num">{s.tratamientos.num} — Tratamientos</p>
           <h2 class="sal-h2">
             Cómo te <em>ayudamos</em>
           </h2>
         </header>
-        {conDescripcion ? (
-          <Accordion class="sal-accordion">
-            {servicios.map((item, i) => (
-              <AccordionItem name="tratamientos" open={i === 0}>
-                <span slot="trigger" class="sal-trigger">
-                  <span class="sal-trigger-n">{String(i + 1).padStart(2, '0')}</span>
-                  <span>{item.nombre}</span>
-                </span>
-                {item.descripcion && <p>{item.descripcion}</p>}
-              </AccordionItem>
-            ))}
-          </Accordion>
-        ) : (
-          <ol class="sal-list">
-            {servicios.map((item, i) => (
+        <ol class="sal-trat-list">
+          {servicios.map((item, i) => (
+            <li class="sal-trat-item">
+              <span class="sal-trat-n">{String(i + 1).padStart(2, '0')}</span>
+              <p class="sal-trat-name">{item.nombre}</p>
+              {item.descripcion && <p class="sal-trat-desc">{item.descripcion}</p>}
+            </li>
+          ))}
+        </ol>
+      </section>
+    )
+  }
+
+  {
+    s.porque && (
+      <section class="sal-sec sal-porque" id="porque">
+        <div class="sal-porque-panel">
+          <header class="sal-head">
+            <p class="sal-num">{s.porque.num} — Por qué venir</p>
+            <h2 class="sal-h2">
+              Lo que <em>notarás</em>
+            </h2>
+          </header>
+          <ul class="sal-porque-list">
+            {destacados.map((d) => (
               <li>
-                <span class="sal-trigger-n">{String(i + 1).padStart(2, '0')}</span>
-                <span>{item.nombre}</span>
+                <span class="sal-check" aria-hidden="true">
+                  <Icon svg={Check} />
+                </span>
+                <div>
+                  <p class="sal-porque-title">{d.titulo}</p>
+                  {d.texto && <p class="sal-porque-text">{d.texto}</p>}
+                </div>
               </li>
             ))}
-          </ol>
-        )}
+          </ul>
+        </div>
       </section>
     )
   }
@@ -150,71 +192,21 @@ const s = numerar([
   {
     s.consulta && (
       <section class="sal-sec sal-consulta" id="consulta">
-        <header class="sal-head">
-          <p class="sal-num">{s.consulta.num}</p>
-          <h2 class="sal-h2">
-            La <em>consulta</em>
-          </h2>
-        </header>
-        <div class="sal-pics">
-          {fotos.map((foto, i) => (
-            <figure class:list={['sal-pic', `sal-pic-${i + 1}`]}>
-              <div class="sal-pic-frame zoom" data-reveal>
-                <Picture imagen={foto} ratio={i === 0 ? 3 / 2 : 4 / 5} sizes="(min-width: 64rem) 50vw, 100vw" fallbackAlt={`Foto de ${foto.autor}`} />
-              </div>
-              {foto.alt && <figcaption>{foto.alt}</figcaption>}
-            </figure>
-          ))}
-        </div>
-      </section>
-    )
-  }
-
-  {
-    s.cita && (
-      <section class="sal-sec sal-cita" id="cita">
-        <div class="sal-cita-card">
-          <header class="sal-head">
-            <p class="sal-num">{s.cita.num}</p>
+        <header class="sal-head sal-head-row">
+          <div>
+            <p class="sal-num">{s.consulta.num} — La consulta</p>
             <h2 class="sal-h2">
-              Pide tu <em>cita</em>
+              Un sitio <em>tranquilo</em>
             </h2>
-          </header>
-          <div class="sal-cita-grid">
-            {canBook && (
-              <div class="sal-cita-contact">
-                {demo.telefono && (
-                  <a class="sal-phone" href={telHref(demo.telefono)}>
-                    {formatPhone(demo.telefono)}
-                  </a>
-                )}
-                <p class="sal-cita-text">Llámanos o escríbenos y buscamos juntos el día y la hora.</p>
-                {demo.whatsapp && (
-                  <a class="u-link sal-arrow" href={waHref(demo.whatsapp)} rel="noopener noreferrer">
-                    Escribir por WhatsApp <Icon svg={ArrowUpRight} />
-                  </a>
-                )}
-              </div>
-            )}
-            {hasItems(demo.horario) && (
-              <dl class="sal-hours">
-                {demo.horario!.map((h) => (
-                  <div class="sal-hours-row" data-days={parseDias(h.dia).join(',')} data-hours={h.horas}>
-                    <dt>
-                      {h.dia}
-                      <Badge variant="default" class="today">hoy</Badge>
-                    </dt>
-                    <dd>
-                      {horasSlots(h.horas).map((t) => (
-                        <span>{t}</span>
-                      ))}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            )}
           </div>
-        </div>
+          <p class="sal-head-note">Pulsa una foto para ampliarla.</p>
+        </header>
+        <Gallery
+          imagenes={fotos}
+          class="sal-mosaic"
+          ratios={[3 / 2, 4 / 5, 4 / 5, 1, 3 / 2, 1]}
+          sizes={['(min-width: 64rem) 58vw, 100vw', '(min-width: 64rem) 30vw, 50vw', '(min-width: 64rem) 30vw, 50vw']}
+        />
       </section>
     )
   }
@@ -223,7 +215,7 @@ const s = numerar([
     s.donde && (
       <section class="sal-sec sal-donde" id="donde">
         <header class="sal-head">
-          <p class="sal-num">{s.donde.num}</p>
+          <p class="sal-num">{s.donde.num} — Dónde</p>
           <h2 class="sal-h2">
             Dónde <em>estamos</em>
           </h2>
@@ -234,10 +226,17 @@ const s = numerar([
               {demo.direccion && <span>{demo.direccion}</span>}
               <span>{demo.municipio}</span>
             </address>
+            {hasItems(demo.llegar) && (
+              <ul class="sal-llegar">
+                {demo.llegar!.map((x) => (
+                  <li>{x}</li>
+                ))}
+              </ul>
+            )}
             {directions && (
-              <a class="u-link sal-arrow" href={directions} rel="noopener noreferrer">
+              <Button href={directions} variant="outline" external>
                 Cómo llegar <Icon svg={ArrowUpRight} />
-              </a>
+              </Button>
             )}
           </div>
           <MapFrame demo={demo} class="sal-map" />
@@ -245,33 +244,87 @@ const s = numerar([
       </section>
     )
   }
+
+  {
+    s.preguntas && (
+      <section class="sal-sec sal-faq" id="preguntas">
+        <header class="sal-head">
+          <p class="sal-num">{s.preguntas.num} — Preguntas</p>
+          <h2 class="sal-h2">
+            Antes de la <em>primera cita</em>
+          </h2>
+        </header>
+        <Accordion class="sal-accordion">
+          {demo.faq!.map((f, i) => (
+            <AccordionItem name="faq" open={i === 0}>
+              <span slot="trigger" class="sal-trigger">
+                {f.pregunta}
+              </span>
+              <p>{f.respuesta}</p>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </section>
+    )
+  }
+
+  {
+    s.cita && (
+      <section class="sal-sec sal-cita" id="cita">
+        <div class="sal-cita-card">
+          <header class="sal-head">
+            <p class="sal-num">{s.cita.num} — Pedir cita</p>
+            <h2 class="sal-h2">{cierreTitulo}</h2>
+          </header>
+          <div class="sal-cita-grid">
+            <div class="sal-cita-contact">
+              {demo.telefono && (
+                <a class="sal-phone" href={telHref(demo.telefono)}>
+                  {formatPhone(demo.telefono)}
+                </a>
+              )}
+              <p class="sal-cita-text">{cierreTexto}</p>
+              <div class="sal-cita-btns">
+                {demo.telefono && (
+                  <Button href={telHref(demo.telefono)} size="lg">
+                    Llamar
+                  </Button>
+                )}
+                {demo.whatsapp && (
+                  <Button href={waHref(demo.whatsapp)} variant="outline" size="lg" external>
+                    WhatsApp
+                  </Button>
+                )}
+              </div>
+            </div>
+            {hasItems(demo.horario) && (
+              <div class="sal-cita-hours">
+                <OpenStatus class="sal-status" />
+                <dl class="sal-hours">
+                  {demo.horario!.map((h) => (
+                    <div class="sal-hours-row" data-days={parseDias(h.dia).join(',')} data-hours={h.horas}>
+                      <dt>
+                        {h.dia}
+                        <Badge variant="default" class="today">hoy</Badge>
+                      </dt>
+                      <dd>
+                        {horasSlots(h.horas).map((t) => (
+                          <span>{t}</span>
+                        ))}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    )
+  }
 </main>
 
-<footer class="site-footer sal-footer">
-  <div class="sal-footer-grid">
-    <p class="sal-footer-mark">{demo.nombre}</p>
-    <div>
-      <p class="sal-footer-label">Contacto</p>
-      {demo.telefono && <p><a class="u-link" href={telHref(demo.telefono)}>{formatPhone(demo.telefono)}</a></p>}
-      <p>{lugar(demo)}</p>
-    </div>
-    {
-      redes.length > 0 && (
-        <div>
-          <p class="sal-footer-label">Redes</p>
-          {redes.map((r) => (
-            <p>
-              <a class="u-link" href={r.href} rel="noopener noreferrer">
-                {r.label}
-              </a>
-            </p>
-          ))}
-        </div>
-      )
-    }
-  </div>
-  <FooterNote demo={demo} />
-</footer>
+<SiteFooter demo={demo} secciones={s.list} class="sal-foot" tagline={lede} />
 
 <StickyCta demo={demo} callLabel="Pedir cita" />
 <TodayScript />

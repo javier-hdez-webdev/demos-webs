@@ -9,9 +9,12 @@ interface Props {
   secciones: Seccion[];
   class?: string;
   menuLabel?: string;
+  // Secciones que se ven en la barra de escritorio; el menú lateral las muestra todas.
+  navIds?: string[];
 }
 
-const { demo, secciones, class: className, menuLabel = 'Menú' } = Astro.props;
+const { demo, secciones, class: className, menuLabel = 'Menú', navIds } = Astro.props;
+const desktop = navIds ? secciones.filter((s) => navIds.includes(s.id)) : secciones.slice(0, 5);
 const sheetId = 'menu-movil';
 ---
 
@@ -19,7 +22,7 @@ const sheetId = 'menu-movil';
   <div class="header-inner">
     <a class="wordmark" href="#inicio">{demo.nombre}</a>
     <nav class="header-nav" aria-label="Secciones">
-      {secciones.map((s) => <a class="nav-link" href={`#${s.id}`}>{s.label}</a>)}
+      {desktop.map((s) => <a class="nav-link" href={`#${s.id}`}>{s.label}</a>)}
     </nav>
     <div class="header-actions">
       {demo.telefono && <a class="header-call" href={telHref(demo.telefono)}>{formatPhone(demo.telefono)}</a>}

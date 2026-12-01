@@ -9,12 +9,13 @@ import Icon from '../components/Icon.astro';
 import Button from '../components/ui/Button.astro';
 import Accordion from '../components/ui/Accordion.astro';
 import AccordionItem from '../components/ui/AccordionItem.astro';
-import Separator from '../components/ui/Separator.astro';
 import Header from '../components/shared/Header.astro';
 import Picture from '../components/shared/Picture.astro';
+import Gallery from '../components/shared/Gallery.astro';
 import MapFrame from '../components/shared/MapFrame.astro';
+import OpenStatus from '../components/shared/OpenStatus.astro';
 import TodayScript from '../components/shared/TodayScript.astro';
-import FooterNote from '../components/shared/FooterNote.astro';
+import SiteFooter from '../components/shared/SiteFooter.astro';
 import StickyCta from '../components/shared/StickyCta.astro';
 import {
   formatPhone,
@@ -25,15 +26,16 @@ import {
   horasSlots,
   lugar,
   mapsDirections,
+  normalizeDestacados,
   normalizeServicios,
   numerar,
   parseDias,
-  redesLinks,
   telHref,
   tituloPartes,
   waHref,
   type Demo,
 } from '../lib/demo';
+import { HERO } from '../lib/images';
 import '../styles/themes/belleza.css';
 
 interface Props {
@@ -42,31 +44,36 @@ interface Props {
 
 const { demo } = Astro.props;
 const hero = heroImage(demo);
-const fotos = galleryImages(demo).slice(0, 3);
+const fotos = galleryImages(demo).slice(0, 7);
 const servicios = normalizeServicios(demo.servicios);
-const redes = redesLinks(demo);
+const destacados = normalizeDestacados(demo).slice(0, 4);
 const directions = mapsDirections(demo);
 const lede = demo.descripcion ?? 'Un rato para ti, sin prisas. Cuéntanos qué te apetece y lo vemos con calma.';
 const canBook = Boolean(demo.telefono || demo.whatsapp);
 const via = [demo.telefono && `llámanos al ${formatPhone(demo.telefono)}`, demo.whatsapp && 'escríbenos por WhatsApp']
   .filter(Boolean)
   .join(' o ');
+const romanos = ['i', 'ii', 'iii', 'iv', 'v', 'vi'];
 const s = numerar([
+  { id: 'salon', label: 'El salón', show: Boolean(demo.sobre) },
   { id: 'servicios', label: 'Servicios', show: servicios.length > 0 },
-  { id: 'estudio', label: 'El salón', show: fotos.length > 0 },
-  { id: 'cita', label: 'Cita', show: canBook || hasItems(demo.horario) || Boolean(demo.direccion) },
+  { id: 'porque', label: 'Por qué venir', show: destacados.length > 0 },
+  { id: 'trabajos', label: 'Galería', show: fotos.length > 0 },
+  { id: 'cita', label: 'Cita y horario', show: canBook || hasItems(demo.horario) || hasItems(demo.faq) },
   { id: 'visitanos', label: 'Visítanos', show: hasMap(demo) },
 ]);
+const cierreTitulo = demo.cierre?.titulo ?? '¿Te buscamos hueco?';
+const cierreTexto = demo.cierre?.texto ?? (canBook ? `Para pedir cita, ${via}.` : undefined);
 ---
 
-<Header demo={demo} secciones={s.list} />
+<Header demo={demo} secciones={s.list} navIds={['servicios', 'trabajos', 'cita', 'visitanos']} />
 
 <main id="inicio">
   <section class="bel-hero">
     {
       hero && (
-        <div class="bel-hero-media" data-reveal>
-          <Picture imagen={hero} ratio={3 / 4} focus={{ x: 0.5, y: 0.4 }} sizes="(min-width: 64rem) 55vw, 100vw" eager fallbackAlt={demo.nombre} />
+        <div class="bel-hero-media">
+          <Picture imagen={hero} {...HERO.belleza} eager fallbackAlt={demo.nombre} />
         </div>
       )
     }
@@ -89,9 +96,34 @@ const s = numerar([
             </div>
           )
         }
+        {hasItems(demo.horario) && <OpenStatus class="bel-hero-status" />}
       </div>
     </div>
   </section>
+
+  {
+    s.salon && demo.sobre && (
+      <section class="bel-sec bel-salon" id="salon">
+        <header class="bel-head">
+          <span class="bel-num">({s.salon.num})</span>
+          <h2 class="bel-h2">El salón</h2>
+        </header>
+        <div class="bel-salon-body">
+          {demo.sobre.titulo && <p class="bel-salon-title">{demo.sobre.titulo}</p>}
+          <div class="bel-salon-row">
+            {demo.sobre.imagen && (
+              <figure class="bel-salon-fig">
+                <div class="bel-salon-frame zoom" data-reveal>
+                  <Picture imagen={demo.sobre.imagen} ratio={4 / 5} sizes="(min-width: 64rem) 26vw, 60vw" fallbackAlt={demo.nombre} />
+                </div>
+              </figure>
+            )}
+            <p class="bel-salon-text">{demo.sobre.texto}</p>
+          </div>
+        </div>
+      </section>
+    )
+  }
 
   {
     s.servicios && (
@@ -99,6 +131,7 @@ const s = numerar([
         <header class="bel-head">
           <span class="bel-num">({s.servicios.num})</span>
           <h2 class="bel-h2">Servicios</h2>
+          {canBook && <p class="bel-head-note">Cuéntanos qué quieres al pedir cita y te decimos cuánto tiempo reservarte.</p>}
         </header>
         <ol class="bel-index">
           {servicios.map((item, i) => (
@@ -114,22 +147,39 @@ const s = numerar([
   }
 
   {
-    s.estudio && (
-      <section class="bel-sec bel-estudio" id="estudio">
-        <header class="bel-head">
-          <span class="bel-num">({s.estudio.num})</span>
-          <h2 class="bel-h2">El salón</h2>
-        </header>
-        <div class:list={['bel-pics', `bel-pics-${fotos.length}`]}>
-          {fotos.map((foto, i) => (
-            <figure class:list={['bel-pic', `bel-pic-${i + 1}`]}>
-              <div class="bel-pic-frame zoom" data-reveal>
-                <Picture imagen={foto} ratio={i === 0 ? 4 / 5 : i === 1 ? 1 : 3 / 4} sizes="(min-width: 64rem) 40vw, 80vw" fallbackAlt={`Foto de ${foto.autor}`} />
-              </div>
-              {foto.alt && <figcaption>{foto.alt}</figcaption>}
-            </figure>
+    s.porque && (
+      <section class="bel-porque" id="porque" aria-labelledby="porque-h">
+        <p class="bel-num">({s.porque.num}) Por qué venir</p>
+        <h2 class="visually-hidden" id="porque-h">
+          Por qué venir
+        </h2>
+        <ul class="bel-porque-list">
+          {destacados.map((d, i) => (
+            <li>
+              <span class="bel-porque-n">{romanos[i]}.</span>
+              <p class="bel-porque-title">{d.titulo}</p>
+              {d.texto && <p class="bel-porque-text">{d.texto}</p>}
+            </li>
           ))}
-        </div>
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    s.trabajos && (
+      <section class="bel-sec bel-trabajos" id="trabajos">
+        <header class="bel-head">
+          <span class="bel-num">({s.trabajos.num})</span>
+          <h2 class="bel-h2">Galería</h2>
+          <p class="bel-head-note">Pulsa una foto para verla en grande.</p>
+        </header>
+        <Gallery
+          imagenes={fotos}
+          class="bel-mosaic"
+          ratios={[4 / 5, 1, 3 / 4, 4 / 5, 3 / 4, 1, 4 / 5]}
+          sizes={['(min-width: 64rem) 30vw, 60vw', '(min-width: 64rem) 26vw, 50vw']}
+        />
       </section>
     )
   }
@@ -139,38 +189,39 @@ const s = numerar([
       <section class="bel-sec bel-cita" id="cita">
         <header class="bel-head">
           <span class="bel-num">({s.cita.num})</span>
-          <h2 class="bel-h2">Cita</h2>
+          <h2 class="bel-h2">Cita y horario</h2>
+          {hasItems(demo.horario) && <OpenStatus class="bel-cita-status" />}
         </header>
         <div class="bel-cita-grid">
-          <p class="bel-cita-intro">Lo que más nos preguntáis, en corto.</p>
+          {hasItems(demo.horario) && (
+            <dl class="bel-hours">
+              {demo.horario!.map((h) => (
+                <div class="bel-hours-row" data-days={parseDias(h.dia).join(',')} data-hours={h.horas}>
+                  <dt>
+                    {h.dia} <span class="bel-today">hoy</span>
+                  </dt>
+                  <dd>
+                    {horasSlots(h.horas).map((t) => (
+                      <span>{t}</span>
+                    ))}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
           <Accordion class="bel-accordion">
             {canBook && (
               <AccordionItem name="faq" open>
                 <span slot="trigger">¿Cómo pido cita?</span>
-                <p>
-                  Muy fácil: {via}. Te buscamos el hueco que mejor te venga.
-                </p>
+                <p>Muy fácil: {via}. Te buscamos el hueco que mejor te venga.</p>
               </AccordionItem>
             )}
-            {hasItems(demo.horario) && (
-              <AccordionItem name="faq">
-                <span slot="trigger">¿Qué horario tenéis?</span>
-                <dl class="bel-hours">
-                  {demo.horario!.map((h) => (
-                    <div class="bel-hours-row" data-days={parseDias(h.dia).join(',')} data-hours={h.horas}>
-                      <dt>
-                        {h.dia} <span class="bel-today">hoy</span>
-                      </dt>
-                      <dd>
-                        {horasSlots(h.horas).map((t) => (
-                          <span>{t}</span>
-                        ))}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
+            {demo.faq?.map((f, i) => (
+              <AccordionItem name="faq" open={!canBook && i === 0}>
+                <span slot="trigger">{f.pregunta}</span>
+                <p>{f.respuesta}</p>
               </AccordionItem>
-            )}
+            ))}
             {demo.direccion && (
               <AccordionItem name="faq">
                 <span slot="trigger">¿Dónde estáis?</span>
@@ -204,6 +255,13 @@ const s = numerar([
               {demo.direccion && <span>{demo.direccion}</span>}
               <span>{demo.municipio}</span>
             </address>
+            {hasItems(demo.llegar) && (
+              <ul class="bel-llegar">
+                {demo.llegar!.map((x) => (
+                  <li>{x}</li>
+                ))}
+              </ul>
+            )}
             {directions && (
               <a class="u-link bel-arrow" href={directions} rel="noopener noreferrer">
                 Cómo llegar <Icon svg={ArrowUpRight} />
@@ -214,36 +272,32 @@ const s = numerar([
       </section>
     )
   }
-</main>
 
-<footer class="site-footer bel-footer">
-  <div class="bel-footer-top">
-    <p class="bel-footer-mark">{demo.nombre}</p>
-    {canBook && demo.telefono && (
-      <a class="bel-footer-call u-link" href={telHref(demo.telefono)}>
-        {formatPhone(demo.telefono)}
-      </a>
-    )}
-  </div>
-  <Separator />
-  <div class="bel-footer-row">
-    <p>{lugar(demo)}</p>
+  <section class="bel-cierre" aria-label="Pedir cita">
+    <p class="bel-cierre-title">
+      {cierreTitulo}
+    </p>
+    {cierreTexto && <p class="bel-cierre-text">{cierreTexto}</p>}
     {
-      redes.length > 0 && (
-        <ul class="bel-footer-social">
-          {redes.map((r) => (
-            <li>
-              <a class="u-link" href={r.href} rel="noopener noreferrer">
-                {r.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+      canBook && (
+        <div class="bel-cierre-cta">
+          {demo.telefono && (
+            <Button href={telHref(demo.telefono)} size="lg">
+              Pedir cita
+            </Button>
+          )}
+          {demo.whatsapp && (
+            <Button href={waHref(demo.whatsapp)} variant="outline" size="lg" external>
+              WhatsApp
+            </Button>
+          )}
+        </div>
       )
     }
-  </div>
-  <FooterNote demo={demo} />
-</footer>
+  </section>
+</main>
+
+<SiteFooter demo={demo} secciones={s.list} class="bel-foot" tagline={demo.sobre?.titulo} labels={{ contacto: 'Pide cita' }} />
 
 <StickyCta demo={demo} callLabel="Pedir cita" />
 <TodayScript />

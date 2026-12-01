@@ -5,6 +5,8 @@ import Belleza from '../templates/Belleza.astro';
 import Hosteleria from '../templates/Hosteleria.astro';
 import Salud from '../templates/Salud.astro';
 import Talleres from '../templates/Talleres.astro';
+import { heroImage } from '../lib/demo';
+import { HERO, heroPreloads } from '../lib/images';
 
 export async function getStaticPaths() {
   const demos = await getCollection('demos');
@@ -27,8 +29,11 @@ const templates = {
 } as const;
 const Template = templates[demo.data.sector];
 const description = `${demo.data.nombre}, en ${demo.data.municipio}.`;
+const hero = heroImage(demo.data);
+const preloads = hero ? await heroPreloads(hero, HERO[demo.data.sector]) : [];
 ---
 
 <Base title={`${demo.data.nombre} · ${demo.data.municipio}`} description={description} theme={demo.data.sector}>
+  {preloads.map((p) => <link slot="head" rel="preload" as="image" fetchpriority="high" {...p} />)}
   <Template demo={demo.data} />
 </Base>

@@ -1,30 +1,37 @@
 ---
-import { cropped, type Imagen } from '../../lib/demo';
+// Foto responsive: AVIF y WebP en varios anchos, tamaño explícito (sin saltos de maquetación),
+// color dominante y miniatura borrosa de fondo mientras carga. Solo el hero va con prioridad.
+import { pictureSources, type Focus } from '../../lib/images';
+import type { Imagen } from '../../lib/demo';
 
 interface Props {
   imagen: Imagen;
   ratio?: number;
-  focus?: { x: number; y: number };
+  focus?: Focus;
   sizes?: string;
   eager?: boolean;
   class?: string;
   fallbackAlt?: string;
+  widths?: number[];
+  mobileRatio?: number;
+  mobileSizes?: string;
 }
 
-const { imagen, ratio, focus, sizes = '100vw', eager = false, class: className, fallbackAlt = '' } = Astro.props;
-const widths = [480, 800, 1200, 1600, 2000];
-const w = 1200;
+const { imagen, ratio, focus, sizes = '100vw', eager = false, class: className, fallbackAlt = '', widths, mobileRatio, mobileSizes } = Astro.props;
+const s = await pictureSources(imagen, { ratio, focus, widths, mobileRatio, mobileSizes });
 ---
 
-<img
-  class:list={['pic', className]}
-  src={cropped(imagen.url, w, ratio, focus)}
-  srcset={widths.map((width) => `${cropped(imagen.url, width, ratio, focus)} ${width}w`).join(', ')}
-  sizes={sizes}
-  alt={imagen.alt ?? fallbackAlt}
-  width={w}
-  height={ratio ? Math.round(w / ratio) : 800}
-  loading={eager ? 'eager' : 'lazy'}
-  fetchpriority={eager ? 'high' : undefined}
-  decoding="async"
-/>
+<picture>
+  {s.sources.map((source) => <source type={source.type || undefined} media={source.media} srcset={source.srcset} sizes={source.sizes ?? sizes} />)}
+  <img
+    class:list={['pic', className]}
+    src={s.src}
+    alt={imagen.alt ?? fallbackAlt}
+    width={s.width}
+    height={s.height}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
+    decoding={eager ? 'sync' : 'async'}
+    style={s.placeholder}
+  />
+</picture>

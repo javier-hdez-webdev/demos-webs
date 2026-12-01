@@ -8,11 +8,15 @@ import { ArrowUpRight } from 'lucide-static';
 import Icon from '../components/Icon.astro';
 import Button from '../components/ui/Button.astro';
 import Badge from '../components/ui/Badge.astro';
+import Accordion from '../components/ui/Accordion.astro';
+import AccordionItem from '../components/ui/AccordionItem.astro';
 import Header from '../components/shared/Header.astro';
 import Picture from '../components/shared/Picture.astro';
+import Gallery from '../components/shared/Gallery.astro';
 import MapFrame from '../components/shared/MapFrame.astro';
+import OpenStatus from '../components/shared/OpenStatus.astro';
 import TodayScript from '../components/shared/TodayScript.astro';
-import FooterNote from '../components/shared/FooterNote.astro';
+import SiteFooter from '../components/shared/SiteFooter.astro';
 import StickyCta from '../components/shared/StickyCta.astro';
 import {
   formatPhone,
@@ -23,14 +27,15 @@ import {
   horasSlots,
   lugar,
   mapsDirections,
+  normalizeDestacados,
   normalizeServicios,
   numerar,
   parseDias,
-  redesLinks,
   telHref,
   waHref,
   type Demo,
 } from '../lib/demo';
+import { HERO } from '../lib/images';
 import '../styles/themes/talleres.css';
 
 interface Props {
@@ -39,27 +44,34 @@ interface Props {
 
 const { demo } = Astro.props;
 const hero = heroImage(demo);
-const fotos = galleryImages(demo).slice(0, 3);
+const fotos = galleryImages(demo).slice(0, 7);
 const servicios = normalizeServicios(demo.servicios);
-const redes = redesLinks(demo);
+const destacados = normalizeDestacados(demo).slice(0, 4);
 const directions = mapsDirections(demo);
+const canContact = Boolean(demo.telefono || demo.whatsapp);
 const lede = demo.descripcion ?? `Mecánica para el día a día en ${demo.municipio}. Nos cuentas qué le pasa al coche y te decimos cuándo traerlo.`;
+const code = (prefix: string, i: number) => `${prefix}-${String(i + 1).padStart(2, '0')}`;
 const s = numerar([
+  { id: 'taller', label: 'El taller', show: Boolean(demo.sobre) },
   { id: 'servicios', label: 'Servicios', show: servicios.length > 0 },
-  { id: 'taller', label: 'Taller', show: fotos.length > 0 },
+  { id: 'porque', label: 'Por qué venir', show: destacados.length > 0 },
+  { id: 'fotos', label: 'Fotos', show: fotos.length > 0 },
   { id: 'horario', label: 'Horario', show: hasItems(demo.horario) },
   { id: 'ubicacion', label: 'Ubicación', show: hasMap(demo) },
+  { id: 'preguntas', label: 'Preguntas', show: hasItems(demo.faq) },
 ]);
+const cierreTitulo = demo.cierre?.titulo ?? '¿Qué le pasa al coche?';
+const cierreTexto = demo.cierre?.texto ?? 'Llámanos o mándanos un WhatsApp, nos lo cuentas y te decimos cuándo traerlo.';
 ---
 
-<Header demo={demo} secciones={s.list} />
+<Header demo={demo} secciones={s.list} navIds={['servicios', 'fotos', 'horario', 'ubicacion']} />
 
 <main id="inicio">
   <section class="tal-hero">
     {
       hero && (
         <div class="tal-hero-media">
-          <Picture imagen={hero} sizes="100vw" eager fallbackAlt={demo.nombre} />
+          <Picture imagen={hero} {...HERO.talleres} eager fallbackAlt={demo.nombre} />
         </div>
       )
     }
@@ -68,7 +80,7 @@ const s = numerar([
       <h1 class="tal-title">{demo.nombre}</h1>
       <p class="tal-lede">{lede}</p>
       {
-        (demo.telefono || demo.whatsapp) && (
+        canContact && (
           <div class="tal-cta" data-hero-cta>
             {demo.telefono && <Button href={telHref(demo.telefono)} size="lg">Llamar al taller</Button>}
             {demo.whatsapp && (
@@ -95,9 +107,11 @@ const s = numerar([
       }
       {
         hasItems(demo.horario) && (
-          <div class="tal-spec-today" data-today-wrap hidden>
-            <dt>Hoy</dt>
-            <dd data-today-hours />
+          <div class="tal-spec-today">
+            <dt>Estado</dt>
+            <dd>
+              <OpenStatus stacked />
+            </dd>
           </div>
         )
       }
@@ -105,16 +119,39 @@ const s = numerar([
   </section>
 
   {
+    s.taller && demo.sobre && (
+      <section class="tal-sec tal-about" id="taller">
+        <header class="tal-head">
+          <p class="tal-mono">{s.taller.num} / El taller</p>
+          <h2 class="tal-h2">{demo.sobre.titulo ?? 'El taller'}</h2>
+        </header>
+        <div class="tal-about-body">
+          <p class="tal-about-text">{demo.sobre.texto}</p>
+          {demo.sobre.imagen && (
+            <figure class="tal-about-fig">
+              <div class="tal-about-frame zoom" data-reveal>
+                <Picture imagen={demo.sobre.imagen} ratio={16 / 10} sizes="(min-width: 64rem) 60vw, 100vw" fallbackAlt={demo.nombre} />
+              </div>
+              <figcaption class="tal-mono">Fig. 00 — {demo.sobre.imagen.alt}</figcaption>
+            </figure>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  {
     s.servicios && (
       <section class="tal-sec" id="servicios">
         <header class="tal-head">
           <p class="tal-mono">{s.servicios.num} / Servicios</p>
           <h2 class="tal-h2">Qué hacemos</h2>
+          <p class="tal-head-note">{servicios.length} servicios</p>
         </header>
         <ol class="tal-list">
           {servicios.map((item, i) => (
             <li class="tal-row">
-              <span class="tal-code">S-{String(i + 1).padStart(2, '0')}</span>
+              <span class="tal-code">{code('S', i)}</span>
               <span class="tal-row-name">{item.nombre}</span>
               {item.descripcion && <span class="tal-row-desc">{item.descripcion}</span>}
             </li>
@@ -125,38 +162,40 @@ const s = numerar([
   }
 
   {
-    demo.telefono && (
-      <section class="tal-call" aria-label="Llamar al taller">
-        <p class="tal-mono">¿Qué le pasa al coche?</p>
-        <a class="tal-call-number" href={telHref(demo.telefono)}>
-          {formatPhone(demo.telefono)}
-          <Icon svg={ArrowUpRight} />
-        </a>
-        <p class="tal-call-text">Llámanos, nos lo cuentas y lo vemos.</p>
+    s.porque && (
+      <section class="tal-sec tal-porque" id="porque">
+        <header class="tal-head">
+          <p class="tal-mono">{s.porque.num} / Por qué venir</p>
+          <h2 class="tal-h2">Cómo trabajamos</h2>
+        </header>
+        <ul class:list={['tal-cells', `tal-cells-${destacados.length}`]}>
+          {destacados.map((d, i) => (
+            <li class="tal-cell">
+              <span class="tal-code">{code('P', i)}</span>
+              <p class="tal-cell-title">{d.titulo}</p>
+              {d.texto && <p class="tal-cell-text">{d.texto}</p>}
+            </li>
+          ))}
+        </ul>
       </section>
     )
   }
 
   {
-    s.taller && (
-      <section class="tal-sec" id="taller">
+    s.fotos && (
+      <section class="tal-sec tal-fotos" id="fotos">
         <header class="tal-head">
-          <p class="tal-mono">{s.taller.num} / Taller</p>
+          <p class="tal-mono">{s.fotos.num} / Fotos</p>
           <h2 class="tal-h2">Manos a la obra</h2>
+          <p class="tal-head-note">Pulsa para ampliar</p>
         </header>
-        <div class:list={['tal-pics', `tal-pics-${fotos.length}`]}>
-          {fotos.map((foto, i) => (
-            <figure class:list={['tal-pic', `tal-pic-${i + 1}`]}>
-              <div class="tal-pic-frame zoom" data-reveal>
-                <Picture imagen={foto} ratio={i === 0 ? 16 / 10 : 1} sizes="(min-width: 64rem) 50vw, 100vw" fallbackAlt={`Foto de ${foto.autor}`} />
-              </div>
-              <figcaption class="tal-mono">
-                Fig. {String(i + 1).padStart(2, '0')}
-                {foto.alt && ` — ${foto.alt}`}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+        <Gallery
+          imagenes={fotos}
+          class="tal-mosaic"
+          ratios={[16 / 10, 1, 1, 4 / 5, 4 / 5, 1, 1]}
+          sizes={['(min-width: 64rem) 60vw, 100vw', '(min-width: 64rem) 30vw, 50vw', '(min-width: 64rem) 30vw, 50vw']}
+          numbered={(i) => `Fig. ${String(i + 1).padStart(2, '0')}`}
+        />
       </section>
     )
   }
@@ -167,6 +206,7 @@ const s = numerar([
         <header class="tal-head">
           <p class="tal-mono">{s.horario.num} / Horario</p>
           <h2 class="tal-h2">Cuándo estamos</h2>
+          <OpenStatus class="tal-status" />
         </header>
         <table class="tal-table">
           <caption class="visually-hidden">Horario de {demo.nombre}</caption>
@@ -207,48 +247,74 @@ const s = numerar([
               </a>
             )}
           </div>
+          {hasItems(demo.llegar) && (
+            <ul class="tal-llegar">
+              {demo.llegar!.map((x, i) => (
+                <li>
+                  <span class="tal-code">{code('A', i)}</span>
+                  <span>{x}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </section>
     )
   }
+
+  {
+    s.preguntas && (
+      <section class="tal-sec tal-faq" id="preguntas">
+        <header class="tal-head">
+          <p class="tal-mono">{s.preguntas.num} / Preguntas</p>
+          <h2 class="tal-h2">Antes de venir</h2>
+        </header>
+        <Accordion class="tal-accordion">
+          {demo.faq!.map((f, i) => (
+            <AccordionItem name="faq" open={i === 0}>
+              <span slot="trigger" class="tal-q">
+                <span class="tal-code">{code('Q', i)}</span>
+                <span>{f.pregunta}</span>
+              </span>
+              <p>{f.respuesta}</p>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </section>
+    )
+  }
+
+  <section class="tal-call" aria-label="Contactar con el taller">
+    <p class="tal-mono">{cierreTitulo}</p>
+    {
+      demo.telefono ? (
+        <a class="tal-call-number" href={telHref(demo.telefono)}>
+          {formatPhone(demo.telefono)}
+          <Icon svg={ArrowUpRight} />
+        </a>
+      ) : (
+        <p class="tal-call-number">{lugar(demo)}</p>
+      )
+    }
+    <div class="tal-call-foot">
+      <p class="tal-call-text">{cierreTexto}</p>
+      {
+        demo.whatsapp && (
+          <Button href={waHref(demo.whatsapp)} size="lg" external>
+            Escribir por WhatsApp
+          </Button>
+        )
+      }
+    </div>
+  </section>
 </main>
 
-<footer class="site-footer tal-footer">
-  <div class="tal-footer-grid">
-    <div>
-      <p class="tal-mono">Dirección</p>
-      <p>{lugar(demo)}</p>
-    </div>
-    {
-      demo.telefono && (
-        <div>
-          <p class="tal-mono">Teléfono</p>
-          <p>
-            <a class="u-link" href={telHref(demo.telefono)}>
-              {formatPhone(demo.telefono)}
-            </a>
-          </p>
-        </div>
-      )
-    }
-    {
-      redes.length > 0 && (
-        <div>
-          <p class="tal-mono">Redes</p>
-          {redes.map((r) => (
-            <p>
-              <a class="u-link" href={r.href} rel="noopener noreferrer">
-                {r.label}
-              </a>
-            </p>
-          ))}
-        </div>
-      )
-    }
-  </div>
-  <p class="tal-footer-mark" aria-hidden="true">{demo.nombre}</p>
-  <FooterNote demo={demo} />
-</footer>
+<SiteFooter
+  demo={demo}
+  secciones={s.list}
+  class="tal-foot"
+  labels={{ contacto: '[ Contacto ]', direccion: '[ Dirección ]', horario: '[ Horario ]', secciones: '[ Índice ]', redes: '[ Redes ]' }}
+/>
 
 <StickyCta demo={demo} />
 <TodayScript />

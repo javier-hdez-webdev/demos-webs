@@ -1,0 +1,96 @@
+---
+// Visor de fotos con <dialog>: flechas, teclado (← → Esc), deslizar en móvil y cierre al pulsar fuera.
+import { ArrowLeft, ArrowRight, X } from 'lucide-static';
+import Icon from '../Icon.astro';
+
+interface Props {
+  total: string;
+}
+
+const { total } = Astro.props;
+---
+
+<dialog class="lightbox" aria-label="Fotos" data-lightbox-dialog>
+  <div class="lightbox-inner">
+    <div class="lightbox-bar">
+      <p class="lightbox-count"><span data-lb-index>01</span> / {total}</p>
+      <button type="button" class="lightbox-btn" data-lb-close aria-label="Cerrar">
+        <Icon svg={X} />
+      </button>
+    </div>
+    <figure class="lightbox-fig">
+      <img data-lb-img alt="" decoding="async" />
+      <figcaption class="lightbox-cap">
+        <span data-lb-caption></span>
+        <span class="lightbox-credit" data-lb-credit></span>
+      </figcaption>
+    </figure>
+    <div class="lightbox-nav">
+      <button type="button" class="lightbox-btn" data-lb-prev aria-label="Foto anterior">
+        <Icon svg={ArrowLeft} />
+      </button>
+      <button type="button" class="lightbox-btn" data-lb-next aria-label="Foto siguiente">
+        <Icon svg={ArrowRight} />
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox-dialog]');
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-lightbox]')];
+  if (dialog && links.length && typeof dialog.showModal === 'function') {
+    const img = dialog.querySelector<HTMLImageElement>('[data-lb-img]')!;
+    const caption = dialog.querySelector<HTMLElement>('[data-lb-caption]')!;
+    const credit = dialog.querySelector<HTMLElement>('[data-lb-credit]')!;
+    const index = dialog.querySelector<HTMLElement>('[data-lb-index]')!;
+    let current = 0;
+    let lastFocus: HTMLElement | null = null;
+
+    const show = (i: number) => {
+      current = (i + links.length) % links.length;
+      const link = links[current];
+      img.classList.remove('is-loaded');
+      img.onload = () => img.classList.add('is-loaded');
+      img.src = link.href;
+      img.alt = link.dataset.caption ?? '';
+      caption.textContent = link.dataset.caption ?? '';
+      credit.textContent = link.dataset.credit ? `Foto: ${link.dataset.credit} / Unsplash` : '';
+      index.textContent = String(current + 1).padStart(2, '0');
+      const next = links[(current + 1) % links.length];
+      new Image().src = next.href;
+    };
+
+    links.forEach((link, i) =>
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        lastFocus = link;
+        show(i);
+        dialog.showModal();
+        document.documentElement.classList.add('lb-open');
+      }),
+    );
+
+    const close = () => dialog.close();
+    dialog.addEventListener('close', () => {
+      document.documentElement.classList.remove('lb-open');
+      lastFocus?.focus();
+    });
+    dialog.querySelector('[data-lb-close]')?.addEventListener('click', close);
+    dialog.querySelector('[data-lb-prev]')?.addEventListener('click', () => show(current - 1));
+    dialog.querySelector('[data-lb-next]')?.addEventListener('click', () => show(current + 1));
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog || (event.target as HTMLElement).classList.contains('lightbox-fig')) close();
+    });
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') show(current + 1);
+      if (event.key === 'ArrowLeft') show(current - 1);
+    });
+    let startX = 0;
+    dialog.addEventListener('pointerdown', (event) => (startX = event.clientX));
+    dialog.addEventListener('pointerup', (event) => {
+      const dx = event.clientX - startX;
+      if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+    });
+  }
+</script>

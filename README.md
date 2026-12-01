@@ -36,3 +36,25 @@ Cada sector tiene su propia plantilla en `src/templates/`, con estilos en `src/s
 - Salud: Newsreader + Geist. Los tratamientos van en acordeón.
 
 Las primitivas de `src/components/ui/` (Button, Badge, Separator, Accordion, Sheet) siguen la API y los tokens de shadcn/ui, pero son HTML estático: no hay React y el JS es mínimo.
+
+## Secciones opcionales (v3)
+
+Todas son opcionales. Si falta un campo, su sección no se pinta.
+
+- `sobre`: `{ titulo?, texto, imagen? }`. Es el bloque de presentación.
+- `destacados`: 3 o 4 puntos de «Por qué venir». Pueden ir como texto suelto o como `{ titulo, texto? }`. Tienen que ser datos reales y comprobables: aparcamiento, accesibilidad, cita por WhatsApp…
+- `faq`: `[{ pregunta, respuesta }]`.
+- `llegar`: lista de indicaciones para llegar (aparcamiento, transporte).
+- `cierre`: `{ titulo?, texto? }`. Es la llamada final. Si falta, se usa una frase del sector.
+- Los servicios pueden llevar `descripcion`.
+
+El horario marca el día de hoy y calcula «Abierto ahora / Cerrado» con la hora de Madrid. Lo hace en el navegador, en `TodayScript.astro`.
+
+## Fotos
+
+`npm run build` ejecuta antes `scripts/fetch-images.mjs`. Este script:
+
+1. Descarga cada foto de Unsplash de las demos a `src/assets/demos/<slug>/`.
+2. Guarda en `manifest.json` el color dominante y una miniatura borrosa de cada foto.
+
+Después, `src/lib/images.ts` genera AVIF y WebP en varios anchos, con el recorte de cada hueco, `width` y `height` explícitos y `loading="lazy"` en todo lo que queda por debajo del hero. El hero va con `fetchpriority="high"` y precarga. Los créditos salen en el pie y en el visor de la galería.

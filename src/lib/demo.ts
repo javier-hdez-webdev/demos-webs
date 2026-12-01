@@ -37,6 +37,11 @@ export type Demo = {
   lon?: number;
   imagenes?: Imagen[];
   galeria?: Imagen[];
+  sobre?: { titulo?: string; texto: string; imagen?: Imagen };
+  destacados?: Array<string | { titulo: string; texto?: string }>;
+  faq?: Array<{ pregunta: string; respuesta: string }>;
+  llegar?: string[];
+  cierre?: { titulo?: string; texto?: string };
 };
 
 export function hasItems<T>(items?: T[] | null): items is T[] {
@@ -134,7 +139,8 @@ export function galleryImages(demo: Demo): Imagen[] {
 // Todas las fotos usadas en la página, sin repetir, para los créditos.
 export function allImages(demo: Demo): Imagen[] {
   const seen = new Set<string>();
-  return [...(demo.imagenes ?? []), ...(demo.galeria ?? [])].filter((imagen) => {
+  const sobre = demo.sobre?.imagen ? [demo.sobre.imagen] : [];
+  return [...(demo.imagenes ?? []), ...sobre, ...(demo.galeria ?? [])].filter((imagen) => {
     if (seen.has(imagen.url)) return false;
     seen.add(imagen.url);
     return true;
@@ -299,4 +305,13 @@ export function redesLinks(demo: Demo): Array<{ label: string; href: string }> {
 
 export function horasSlots(horas: string): string[] {
   return horas.split(/\s*[·|]\s*|\s*,\s*|\s+y\s+/).filter(Boolean);
+}
+
+export function normalizeDestacados(demo: Demo): Array<{ titulo: string; texto?: string }> {
+  return (demo.destacados ?? []).map((d) => (typeof d === 'string' ? { titulo: d } : d));
+}
+
+// Resumen de horario para el pie: agrupa en filas cortas «Lun–Jue · 8:00 – 00:00».
+export function horarioResumen(demo: Demo): Array<{ dia: string; horas: string }> {
+  return (demo.horario ?? []).map((h) => ({ dia: h.dia, horas: horasSlots(h.horas).join(' / ') }));
 }

@@ -53,6 +53,35 @@ const demos = defineCollection({
     imagenes: z.array(imagen).optional(),
     // Galería opcional. Si falta, se usan las imágenes a partir de la segunda.
     galeria: z.array(imagen).optional(),
+    // Bloque «sobre nosotros»: un párrafo corto y, si hay, una foto.
+    sobre: z
+      .object({
+        titulo: z.string().optional(),
+        texto: z.string(),
+        imagen: imagen.optional(),
+      })
+      .optional(),
+    // «Por qué venir»: 3 o 4 puntos cortos y comprobables (aparcamiento, accesible, cita por WhatsApp…).
+    destacados: z
+      .array(
+        z.union([
+          z.string(),
+          z.object({ titulo: z.string(), texto: z.string().optional() }),
+        ]),
+      )
+      .max(6)
+      .optional(),
+    // Preguntas frecuentes reales del negocio.
+    faq: z.array(z.object({ pregunta: z.string(), respuesta: z.string() })).optional(),
+    // Cómo llegar: aparcamiento, transporte, accesos.
+    llegar: z.array(z.string()).optional(),
+    // Texto propio para la llamada final. Si falta, se usa una frase del sector.
+    cierre: z
+      .object({
+        titulo: z.string().optional(),
+        texto: z.string().optional(),
+      })
+      .optional(),
   }),
 });
 

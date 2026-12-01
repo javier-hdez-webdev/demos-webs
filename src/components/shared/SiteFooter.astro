@@ -1,0 +1,152 @@
+---
+// Pie completo: nombre grande, columnas que solo salen si hay datos (contacto, dirección,
+// horario, secciones, redes), volver arriba y letra pequeña con los créditos de Unsplash.
+import { ArrowUp, ArrowUpRight } from 'lucide-static';
+import Icon from '../Icon.astro';
+import {
+  allImages,
+  formatPhone,
+  hasItems,
+  horarioResumen,
+  mapsDirections,
+  parseDias,
+  redesLinks,
+  telHref,
+  waHref,
+  type Demo,
+  type Seccion,
+} from '../../lib/demo';
+
+interface Props {
+  demo: Demo;
+  secciones: Seccion[];
+  class?: string;
+  tagline?: string;
+  labels?: Partial<Record<'contacto' | 'direccion' | 'horario' | 'secciones' | 'redes', string>>;
+}
+
+const { demo, secciones, class: className, tagline, labels = {} } = Astro.props;
+const l = { contacto: 'Contacto', direccion: 'Dirección', horario: 'Horario', secciones: 'En esta página', redes: 'Síguenos', ...labels };
+const redes = redesLinks(demo);
+const directions = mapsDirections(demo);
+const horario = horarioResumen(demo);
+const creditos = allImages(demo).filter((img, i, list) => list.findIndex((o) => o.enlace === img.enlace) === i);
+---
+
+<footer class:list={['site-footer', 'foot', className]}>
+  <div class="foot-top">
+    <p class="foot-mark">{demo.nombre}</p>
+    {tagline && <p class="foot-tagline">{tagline}</p>}
+  </div>
+
+  <div class="foot-cols">
+    {
+      (demo.telefono || demo.whatsapp) && (
+        <div class="foot-col foot-col-contacto">
+          <p class="foot-label">{l.contacto}</p>
+          <ul>
+            {demo.telefono && (
+              <li>
+                <a class="u-link foot-big" href={telHref(demo.telefono)}>
+                  {formatPhone(demo.telefono)}
+                </a>
+              </li>
+            )}
+            {demo.whatsapp && (
+              <li>
+                <a class="u-link" href={waHref(demo.whatsapp)} rel="noopener noreferrer">
+                  WhatsApp
+                </a>
+              </li>
+            )}
+          </ul>
+        </div>
+      )
+    }
+    <div class="foot-col foot-col-direccion">
+      <p class="foot-label">{l.direccion}</p>
+      <address>
+        {demo.direccion && <span>{demo.direccion}</span>}
+        <span>{demo.municipio}</span>
+      </address>
+      {
+        directions && (
+          <a class="u-link foot-arrow" href={directions} rel="noopener noreferrer">
+            Cómo llegar <Icon svg={ArrowUpRight} />
+          </a>
+        )
+      }
+    </div>
+    {
+      hasItems(horario) && (
+        <div class="foot-col foot-col-horario">
+          <p class="foot-label">{l.horario}</p>
+          <dl class="foot-hours">
+            {horario.map((h) => (
+              <div data-days={parseDias(h.dia).join(',')} data-hours={demo.horario!.find((x) => x.dia === h.dia)?.horas}>
+                <dt>{h.dia}</dt>
+                <dd>{h.horas}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )
+    }
+    {
+      secciones.length > 0 && (
+        <nav class="foot-col foot-col-nav" aria-label="Secciones">
+          <p class="foot-label">{l.secciones}</p>
+          <ul>
+            {secciones.map((s) => (
+              <li>
+                <a class="u-link" href={`#${s.id}`}>
+                  {s.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+    {
+      redes.length > 0 && (
+        <div class="foot-col foot-col-redes">
+          <p class="foot-label">{l.redes}</p>
+          <ul>
+            {redes.map((r) => (
+              <li>
+                <a class="u-link foot-arrow" href={r.href} rel="noopener noreferrer">
+                  {r.label} <Icon svg={ArrowUpRight} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </div>
+
+  <div class="foot-bottom">
+    <p class="foot-demo">demo preparada por Javier, sin compromiso</p>
+    {
+      creditos.length > 0 && (
+        <details class="foot-credits">
+          <summary>Fotos de Unsplash</summary>
+          <p>
+            {creditos.map((img, i) => (
+              <>
+                <a href={img.enlace} rel="noopener noreferrer">
+                  {img.autor}
+                </a>
+                {i < creditos.length - 1 ? ', ' : '.'}
+              </>
+            ))}
+          </p>
+        </details>
+      )
+    }
+    <a class="foot-up" href="#inicio">
+      Volver arriba <Icon svg={ArrowUp} />
+    </a>
+  </div>
+</footer>

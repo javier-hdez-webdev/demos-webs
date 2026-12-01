@@ -21,11 +21,26 @@
     }
   ],
   "servicios": [
-    "Desayunos",
-    "Cañas y vinos",
-    "Tapas y raciones",
-    "Menú del día",
-    "Terraza"
+    {
+      "nombre": "Desayunos",
+      "descripcion": "Tostadas, bollería y café desde primera hora."
+    },
+    {
+      "nombre": "Cañas y vinos",
+      "descripcion": "Cerveza bien tirada y vinos por copa."
+    },
+    {
+      "nombre": "Tapas y raciones",
+      "descripcion": "Para picar en la barra o compartir en la mesa."
+    },
+    {
+      "nombre": "Menú del día",
+      "descripcion": "Primero, segundo y postre entre semana."
+    },
+    {
+      "nombre": "Terraza",
+      "descripcion": "Mesas fuera para cuando acompaña el tiempo."
+    }
   ],
   "redes": {
     "instagram": "https://instagram.com/bardeejemplo",
@@ -61,6 +76,76 @@
       "autor": "Veronika Hradilová",
       "enlace": "https://unsplash.com/@vrsh",
       "alt": "La pizarra del día"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1709740198353-df155e1acf36?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Dina Spencer",
+      "enlace": "https://unsplash.com/@dinaspencer",
+      "alt": "Pimientos de Padrón en cazuela de barro"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1565599837634-134bc3aadce8?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Nacho Carretero Molero",
+      "enlace": "https://unsplash.com/@carreteromolero",
+      "alt": "Patatas bravas"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1762922425277-52f62cac2916?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Jessie Maxwell",
+      "enlace": "https://unsplash.com/@jessiemaxwellphotography",
+      "alt": "Sirviendo una copa de tinto"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1530268430791-f7d3be9b5f52?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Anshu A",
+      "enlace": "https://unsplash.com/@anshu18",
+      "alt": "Café con galletas"
     }
+  ],
+  "sobre": {
+    "titulo": "Un bar de barrio, de los de toda la vida",
+    "texto": "Abrimos temprano para el café y cerramos con la última caña. Cocina sencilla, de mercado, y una barra donde siempre hay sitio para uno más. Ven a desayunar, a comer o a lo que surja.",
+    "imagen": {
+      "url": "https://images.unsplash.com/photo-1580929753530-ef52238116c5?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Janko Ferlič",
+      "enlace": "https://unsplash.com/@itfeelslikefilm",
+      "alt": "Botella de vino y vela sobre la mesa de madera"
+    }
+  },
+  "destacados": [
+    {
+      "titulo": "Terraza",
+      "texto": "Mesas fuera en la misma calle."
+    },
+    {
+      "titulo": "Menú del día",
+      "texto": "De lunes a viernes, a mediodía."
+    },
+    {
+      "titulo": "Grupos",
+      "texto": "Avísanos por WhatsApp y preparamos la mesa."
+    },
+    {
+      "titulo": "Desde primera hora",
+      "texto": "Café y desayunos desde que abrimos."
+    }
+  ],
+  "faq": [
+    {
+      "pregunta": "¿Se puede reservar mesa?",
+      "respuesta": "Sí. Llámanos o escríbenos por WhatsApp y te la guardamos."
+    },
+    {
+      "pregunta": "¿Venís bien para grupos?",
+      "respuesta": "Sí, avísanos con un poco de antelación para juntar mesas."
+    },
+    {
+      "pregunta": "¿Se puede pagar con tarjeta?",
+      "respuesta": "Sí, con tarjeta o en efectivo, como prefieras."
+    }
+  ],
+  "llegar": [
+    "Aparcamiento público a pocos minutos andando",
+    "Parada de autobús en la misma calle"
   ]
 }

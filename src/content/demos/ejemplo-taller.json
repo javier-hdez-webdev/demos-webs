@@ -21,14 +21,38 @@
     }
   ],
   "servicios": [
-    "Mecánica general",
-    "Cambio de aceite y filtros",
-    "Frenos",
-    "Neumáticos",
-    "Pre-ITV",
-    "Diagnosis electrónica",
-    "Aire acondicionado",
-    "Batería y electricidad"
+    {
+      "nombre": "Mecánica general",
+      "descripcion": "Revisiones y averías del día a día."
+    },
+    {
+      "nombre": "Cambio de aceite y filtros",
+      "descripcion": "Con el aceite que pide tu coche."
+    },
+    {
+      "nombre": "Frenos",
+      "descripcion": "Pastillas, discos y líquido de frenos."
+    },
+    {
+      "nombre": "Neumáticos",
+      "descripcion": "Cambio, equilibrado y pinchazos."
+    },
+    {
+      "nombre": "Pre-ITV",
+      "descripcion": "Lo revisamos antes para que pases a la primera."
+    },
+    {
+      "nombre": "Diagnosis electrónica",
+      "descripcion": "Leemos los fallos de la centralita."
+    },
+    {
+      "nombre": "Aire acondicionado",
+      "descripcion": "Carga de gas y revisión del circuito."
+    },
+    {
+      "nombre": "Batería y electricidad",
+      "descripcion": "Arranque, luces y carga."
+    }
   ],
   "redes": {
     "instagram": "https://instagram.com/tallerdeejemplo",
@@ -62,6 +86,72 @@
       "autor": "Christian Buehner",
       "enlace": "https://unsplash.com/@christianbuehner",
       "alt": "Llave inglesa sobre el motor"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1618312980096-873bd19759a0?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Anastasiia Krutota",
+      "enlace": "https://unsplash.com/@krutota",
+      "alt": "Coche rojo en el elevador"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1632733711679-529326f6db12?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Maxim Hopman",
+      "enlace": "https://unsplash.com/@nampoh",
+      "alt": "Revisando la caja de fusibles"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1619765617659-f3dcb700c27f?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Artiom Vallat",
+      "enlace": "https://unsplash.com/@virussinside",
+      "alt": "Juego de llaves"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1643701079732-3b1c7a797e3d?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Jimmy Nilsson Masth",
+      "enlace": "https://unsplash.com/@jimmynilssonmasth",
+      "alt": "Trabajando bajo el coche"
     }
+  ],
+  "sobre": {
+    "titulo": "Un taller de confianza, de trato directo",
+    "texto": "Antes de tocar nada te explicamos qué le pasa al coche y cuánto va a costar. Sin sorpresas en la factura. Si se puede arreglar en vez de cambiar la pieza, te lo decimos.",
+    "imagen": {
+      "url": "https://images.unsplash.com/photo-1676018366904-c083ed678e60?auto=format&fit=crop&w=1600&q=80",
+      "autor": "Kato Blackmore",
+      "enlace": "https://unsplash.com/@katoblackmore",
+      "alt": "Banco de trabajo del taller"
+    }
+  },
+  "destacados": [
+    {
+      "titulo": "Presupuesto antes",
+      "texto": "Te decimos el precio antes de empezar."
+    },
+    {
+      "titulo": "Cita por WhatsApp",
+      "texto": "Mándanos un mensaje y te damos día."
+    },
+    {
+      "titulo": "Te avisamos",
+      "texto": "Te llamamos cuando el coche está listo."
+    }
+  ],
+  "faq": [
+    {
+      "pregunta": "¿Tengo que pedir cita?",
+      "respuesta": "Para revisiones, sí. Para una urgencia, llámanos y vemos cómo hacerle hueco."
+    },
+    {
+      "pregunta": "¿Me dais presupuesto antes?",
+      "respuesta": "Siempre. No empezamos sin que sepas lo que vas a pagar."
+    },
+    {
+      "pregunta": "¿Trabajáis con todas las marcas?",
+      "respuesta": "Sí, con turismos de cualquier marca."
+    }
+  ],
+  "llegar": [
+    "Fácil aparcamiento en la puerta",
+    "Salida directa a la carretera principal"
   ]
 }

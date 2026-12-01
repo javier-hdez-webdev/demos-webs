@@ -1,0 +1,16 @@
+---
+// «Abierto ahora / Cerrado» calculado en hora de Madrid a partir del horario. Lo rellena TodayScript.
+interface Props {
+  class?: string;
+  // El detalle («cierra a las…») en su propia línea.
+  stacked?: boolean;
+}
+
+const { class: className, stacked = false } = Astro.props;
+---
+
+<p class:list={['open-status', stacked && 'is-stacked', className]} data-open-status hidden>
+  <span class="open-dot" aria-hidden="true"></span>
+  <span class="open-label" data-open-label></span>
+  <span class="open-detail" data-open-detail></span>
+</p>

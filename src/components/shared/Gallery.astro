@@ -1,0 +1,49 @@
+---
+// Galería en mosaico editorial. Cada foto abre el visor (Lightbox); sin JS, el enlace abre la foto grande.
+import Picture from './Picture.astro';
+import Lightbox from './Lightbox.astro';
+import { largeSrc } from '../../lib/images';
+import type { Imagen } from '../../lib/demo';
+
+interface Props {
+  imagenes: Imagen[];
+  // Proporción de cada foto según su posición en el mosaico; se repite si hay más fotos.
+  ratios: number[];
+  sizes?: string[];
+  class?: string;
+  numbered?: (i: number) => string;
+}
+
+const { imagenes, ratios, sizes = ['(min-width: 64rem) 50vw, 100vw'], class: className, numbered } = Astro.props;
+const items = await Promise.all(imagenes.map(async (imagen) => ({ imagen, large: await largeSrc(imagen) })));
+const total = String(items.length).padStart(2, '0');
+---
+
+<ul class:list={['mosaic', `mosaic-n${items.length}`, className]} data-gallery>
+  {
+    items.map(({ imagen, large }, i) => (
+      <li class:list={['mosaic-item', `mosaic-item-${i + 1}`]}>
+        <a
+          class="mosaic-link zoom"
+          href={large}
+          data-lightbox={i}
+          data-caption={imagen.alt ?? ''}
+          data-credit={imagen.autor}
+          aria-label={`Ampliar foto ${i + 1} de ${items.length}${imagen.alt ? `: ${imagen.alt}` : ''}`}
+        >
+          <span class="mosaic-frame" data-reveal>
+            <Picture imagen={imagen} ratio={ratios[i % ratios.length]} sizes={sizes[i % sizes.length]} fallbackAlt={`Foto de ${imagen.autor}`} />
+          </span>
+        </a>
+        {(imagen.alt || numbered) && (
+          <p class="mosaic-cap">
+            {numbered && <span class="mosaic-cap-n">{numbered(i)}</span>}
+            {imagen.alt && <span>{imagen.alt}</span>}
+          </p>
+        )}
+      </li>
+    ))
+  }
+</ul>
+
+<Lightbox total={total} />
