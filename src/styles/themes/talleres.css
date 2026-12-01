@@ -765,3 +765,8 @@
 [data-theme='talleres'] .sticky-secondary {
   background: #1a1a1a;
 }
+
+/* Reserva el alto del estado (lo rellena JS) para que el hero no se mueva */
+.tal-spec-today dd {
+  min-height: 2.7em;
+}

@@ -876,3 +876,8 @@
 [data-theme='hosteleria'] .sticky-primary {
   background: var(--foreground);
 }
+
+/* Reserva el alto del estado (lo rellena JS) */
+.hos-facts dd {
+  min-height: 2.9em;
+}
